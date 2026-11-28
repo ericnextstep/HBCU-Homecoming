@@ -142,10 +142,12 @@ table.res td.n,table.res th.n{text-align:right;white-space:nowrap}
 .slam{position:fixed;inset:0;z-index:44;background:rgba(8,10,12,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:all;animation:slambg .25s ease-out both}
 .slam.out{opacity:0;transition:opacity .25s}
 .slamwho{text-align:center;font-size:26px;line-height:1;color:var(--cr);text-shadow:0 3px 0 #000;animation:wfade .3s .15s both}.slamwho b{font-size:46px;color:var(--mg)}
-.slamcard{animation:slamin 1.15s cubic-bezier(.2,.9,.3,1) both}
+.slamcard{animation:slamin .9s cubic-bezier(.2,.9,.3,1) both}
 .slamcard .lc{pointer-events:none;box-shadow:0 30px 60px rgba(0,0,0,.7)}
 @keyframes slambg{from{opacity:0}to{opacity:1}}
-@keyframes slamin{0%{transform:translateY(60vh) scale(.25) rotate(8deg);opacity:0}35%{transform:translateY(3vh) scale(1.08) rotate(-4deg);opacity:1}70%{transform:translateY(2vh) scale(1.12) rotate(-2deg)}88%{transform:translateY(0) scale(.94) rotate(0)}94%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes slamin{0%{transform:translateY(60vh) scale(.25) rotate(8deg);opacity:0}45%{transform:translateY(0) scale(1.12) rotate(-4deg);opacity:1}75%{transform:scale(1.06) rotate(-1deg)}100%{transform:scale(1.08) rotate(-2deg)}}
+.slamring{position:fixed;z-index:45;transform:translate(-50%,-50%);border:4px solid #F4B223;border-radius:16px;pointer-events:none;animation:slamring .55s ease-out forwards}
+@keyframes slamring{from{opacity:.9;transform:translate(-50%,-50%) scale(.9)}to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
 .app.shake{animation:tshake .35s ease-out}
 @keyframes tshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
 .slam.rm *{animation:none!important}
@@ -597,6 +599,7 @@ function fly(fromEl,toEl,html,ms,cb,arc){
   setTimeout(fin,ms+250);}
 const seatEl=p=>p===0?$('hand'):(document.querySelector('#seat'+p+' .av'));
 function animatePlay(p,c,cb){react(p,c.t==='base'?'play':'hype');
+  if(S.hands[p].length===1&&S.hands[p][0]===c){cb();return;}
   S.busy=true;let from=seatEl(p);
   if(p===0){const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){from=el;el.style.visibility='hidden';}}
   fly(from,$('pile'),cardHTML(c,110),620,()=>{S.busy=false;cb();});}
@@ -773,8 +776,18 @@ function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').
   const o=document.createElement('div');o.className='slam'+(rm?' rm':'');
   o.innerHTML=`<div class="slamwho wm">${p===0?(myName()?esc(myName()).toUpperCase():'YOU'):esc(NAMES[p]).toUpperCase()}<br><b>LAST CARD</b></div><div class="slamcard">${cardHTML(c,'min(84vw,440px)','tabindex="-1"')}</div>`;
   document.body.appendChild(o);document.body.classList.add('slamming');
-  setTimeout(()=>{const a=document.querySelector('.app');if(a&&!rm){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}},rm?0:1050);
-  setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();document.body.classList.remove('slamming');done();},250);},rm?900:1700);}
+  const fin=()=>{o.remove();document.body.classList.remove('slamming');done();};
+  if(rm){setTimeout(()=>{o.classList.add('out');setTimeout(fin,250);},900);return;}
+  const sc=o.querySelector('.slamcard'),who=o.querySelector('.slamwho');
+  setTimeout(()=>{const pile=$('pile');const cr=sc.getBoundingClientRect(),pr=pile.getBoundingClientRect();
+    const pw=pr.width||110,sx=Math.max(.15,pw/cr.width),dx=(pr.left+pr.width/2)-(cr.left+cr.width/2),dy=(pr.top+pr.height/2)-(cr.top+cr.height/2);
+    sc.style.animation='none';who.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+    o.animate([{background:'rgba(8,10,12,.78)'},{background:'rgba(8,10,12,.25)'}],{duration:320,fill:'forwards'});
+    const a=sc.animate([{transform:'translate(0,0) scale(1.08) rotate(-2deg)'},{transform:`translate(${dx}px,${dy-30}px) scale(${sx*1.25}) rotate(-6deg)`,offset:.7},{transform:`translate(${dx}px,${dy}px) scale(${sx}) rotate(-3deg)`}],{duration:340,easing:'cubic-bezier(.55,0,1,.45)',fill:'forwards'});
+    a.onfinish=()=>{const ap=document.querySelector('.app');if(ap){ap.classList.remove('shake');void ap.offsetWidth;ap.classList.add('shake');}
+      const ring=document.createElement('div');ring.className='slamring';ring.style.left=(pr.left+pr.width/2)+'px';ring.style.top=(pr.top+pr.height/2)+'px';ring.style.width=pw*1.3+'px';ring.style.height=pr.height*1.3+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),600);
+      o.animate([{background:'rgba(8,10,12,.25)'},{background:'rgba(8,10,12,0)'}],{duration:250,fill:'forwards'});
+      setTimeout(fin,450);};},1250);}
 const IDLE_MS=15*60*1000;let lastAct=Date.now();
 function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
   clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;
