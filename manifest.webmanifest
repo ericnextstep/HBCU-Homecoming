@@ -1,0 +1,22 @@
+{
+ "name": "HBCU Homecoming: The Card Game",
+ "short_name": "Homecoming",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1F2125",
+ "theme_color": "#1F2125",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
