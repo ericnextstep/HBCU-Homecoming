@@ -439,6 +439,12 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 @keyframes rxpop{0%{transform:scale(1)}30%{transform:scale(1.22)}60%{transform:scale(.96)}100%{transform:scale(1)}}
 @keyframes rxshake{0%,100%{transform:none}15%{transform:translateX(-7px) rotate(-4deg)}35%{transform:translateX(7px) rotate(4deg)}55%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(3px)}}
 @keyframes rxbounce{0%,100%{transform:none}25%{transform:translateY(-14px)}45%{transform:translateY(0)}65%{transform:translateY(-6px)}85%{transform:translateY(0)}}
+.end{bottom:auto!important;height:100vh;height:100svh;overflow-y:auto;justify-content:safe center!important;padding-top:max(14px,env(safe-area-inset-top))!important;padding-bottom:max(18px,env(safe-area-inset-bottom))!important;box-sizing:border-box}
+.end .big{font-size:clamp(26px,5.5svh,46px)!important}
+.end .num{font-size:clamp(52px,11svh,110px)!important}
+@media(max-height:720px){.end .row{padding:3px 12px!important}.end .row .av{width:36px!important;height:36px!important}.end .rows{gap:6px!important}.end .row .rk,.end .row .p{font-size:22px!important}.end .row .n{font-size:19px!important;line-height:1}}
+.win{bottom:auto!important;height:100vh;height:100svh;justify-content:safe center!important}
+.win .zero{font-size:clamp(90px,20svh,150px)}.win .wav .av{width:clamp(80px,15svh,120px)!important;height:clamp(80px,15svh,120px)!important}
 </style>
 </head>
 <body>
