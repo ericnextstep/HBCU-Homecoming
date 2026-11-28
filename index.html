@@ -139,6 +139,16 @@ table.res td.n,table.res th.n{text-align:right;white-space:nowrap}
 .end.show{display:flex}
 .end .big{font:800 italic 46px/1 'Barlow Condensed',sans-serif;color:var(--cr);text-shadow:0 4px 0 #000;transform:rotate(-4deg)}
 .end .num{font:800 italic 120px/.9 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 6px 0 #000}
+.slam{position:fixed;inset:0;z-index:44;background:rgba(8,10,12,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:all;animation:slambg .25s ease-out both}
+.slam.out{opacity:0;transition:opacity .25s}
+.slamwho{text-align:center;font-size:26px;line-height:1;color:var(--cr);text-shadow:0 3px 0 #000;animation:wfade .3s .15s both}.slamwho b{font-size:46px;color:var(--mg)}
+.slamcard{animation:slamin 1.15s cubic-bezier(.2,.9,.3,1) both}
+.slamcard .lc{pointer-events:none;box-shadow:0 30px 60px rgba(0,0,0,.7)}
+@keyframes slambg{from{opacity:0}to{opacity:1}}
+@keyframes slamin{0%{transform:translateY(60vh) scale(.25) rotate(8deg);opacity:0}35%{transform:translateY(3vh) scale(1.08) rotate(-4deg);opacity:1}70%{transform:translateY(2vh) scale(1.12) rotate(-2deg)}88%{transform:translateY(0) scale(.94) rotate(0)}94%{transform:scale(1.03)}100%{transform:scale(1)}}
+.app.shake{animation:tshake .35s ease-out}
+@keyframes tshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
+.slam.rm *{animation:none!important}
 .pname{display:block;font:700 13px 'Inter',sans-serif;color:#555;margin:4px 0 10px}.pname input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border:2px solid #d9cfbd;border-radius:12px;font:800 italic 22px 'Barlow Condensed',sans-serif;color:#202124;background:#fff}.pname input:focus{outline:none;border-color:var(--mg)}
 .win{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 42%,#2a7a3f 0,#0B3F1D 55%,#061f0e 100%);overflow:hidden;text-align:center;padding:20px}
 .win .zero{font:800 italic 150px/.85 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 8px 0 #000;animation:wzoom .7s cubic-bezier(.2,1.5,.4,1) both}
@@ -653,6 +663,7 @@ function startTurn(){clearTimeout(idleT);if(S.over)return;
 
 function play(p,c,choice,target){
   if(S.over)return;
+  if(S.hands[p].length===1&&S.hands[p][0]===c&&!c._slam){c._slam=true;S.busy=true;slam(p,c,()=>{S.busy=false;play(p,c,choice,target);});return;}
   const hand=S.hands[p];hand.splice(hand.indexOf(c),1);S.turns[p]++;
   const prev=S.match,wasFree=S.free;S.free=false;S.drew=null;
   S.discard.push(c);
@@ -757,6 +768,12 @@ function keep(){if(!S.drew)return;S.turns[0]++;S.drew=null;endTurn();}
 
 function openSheet(html,onclick){$('sheet').innerHTML=html;$('sheet').onclick=onclick;$('ov').classList.add('show');const f=$('sheet').querySelector('button');if(f)f.focus();}
 function closeSheet(){$('ov').classList.remove('show');}
+function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const o=document.createElement('div');o.className='slam'+(rm?' rm':'');
+  o.innerHTML=`<div class="slamwho wm">${p===0?(myName()?esc(myName()).toUpperCase():'YOU'):esc(NAMES[p]).toUpperCase()}<br><b>LAST CARD</b></div><div class="slamcard">${cardHTML(c,'min(84vw,440px)','tabindex="-1"')}</div>`;
+  document.body.appendChild(o);
+  setTimeout(()=>{const a=document.querySelector('.app');if(a&&!rm){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}},rm?0:1050);
+  setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();done();},250);},rm?900:1700);}
 const IDLE_MS=15*60*1000;let lastAct=Date.now();
 function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
   clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;
