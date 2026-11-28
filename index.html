@@ -799,9 +799,15 @@ let hapEl=null;function buzz(kind){if(!buzzOn)return;const pat=kind==='draw'?[60
   try{if(navigator.vibrate){navigator.vibrate(pat);return;}}catch(e){}
   try{if(!hapEl){hapEl=document.createElement('label');hapEl.style.cssText='position:fixed;left:-99px;top:0;opacity:0;pointer-events:none';hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hapEl);}
     hapEl.click();if(kind==='draw')setTimeout(()=>hapEl.click(),130);}catch(e){}}
+let wakeLock=null;
+async function keepAwake(){try{if(!('wakeLock' in navigator)||wakeLock||document.visibilityState!=='visible')return;wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}catch(e){wakeLock=null;}}
+function letSleep(){try{if(wakeLock)wakeLock.release();}catch(e){}wakeLock=null;}
+const inGame=()=>S&&!S.over&&$('start').classList.contains('hide');
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&inGame())keepAwake();});
+document.addEventListener('pointerdown',()=>{if(inGame())keepAwake();else if(!S||S.over)letSleep();},true);
 const IDLE_MS=15*60*1000;let lastAct=Date.now();
 function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
-  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;
+  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;letSleep();
   ['pick','end'].forEach(id=>{const el=$(id);if(el)el.classList.remove('show');});document.querySelectorAll('.win').forEach(w=>w.remove());
   $('start').classList.remove('hide');const m=Math.round(gap/60000);
   openSheet(`<h2>Game timed out</h2><p>You were away ${m>=60?'over an hour':m+' minutes'}, so your last game was ended. Tap Play to start a fresh one.</p><div style="margin-top:14px"><button class="btn" type="button" data-cancel>OK</button></div>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});return true;}
@@ -1036,7 +1042,7 @@ function runIntro(){
   T(7700,()=>{A(st.querySelector('.startbar'),[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:650});});
   T(8500,finish);}
 runIntro();
-$('playBtn').addEventListener('click',()=>{const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);});
+$('playBtn').addEventListener('click',()=>{keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);});
 $('howBtn').addEventListener('click',()=>showGuide());
 function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw('Y','#9E1B32',48);$('meName').textContent=myName()||(r?r[0]:'Default');}
 showMe();
