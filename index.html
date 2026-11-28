@@ -750,6 +750,15 @@ function keep(){if(!S.drew)return;S.turns[0]++;S.drew=null;endTurn();}
 
 function openSheet(html,onclick){$('sheet').innerHTML=html;$('sheet').onclick=onclick;$('ov').classList.add('show');const f=$('sheet').querySelector('button');if(f)f.focus();}
 function closeSheet(){$('ov').classList.remove('show');}
+const IDLE_MS=15*60*1000;let lastAct=Date.now();
+function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
+  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;
+  ['pick','end'].forEach(id=>{const el=$(id);if(el)el.classList.remove('show');});document.querySelectorAll('.win').forEach(w=>w.remove());
+  $('start').classList.remove('hide');const m=Math.round(gap/60000);
+  openSheet(`<h2>Game timed out</h2><p>You were away ${m>=60?'over an hour':m+' minutes'}, so your last game was ended. Tap Play to start a fresh one.</p><div style="margin-top:14px"><button class="btn" type="button" data-cancel>OK</button></div>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});return true;}
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{if(idleCheck()){e.stopPropagation();e.preventDefault();}lastAct=Date.now();},true));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')idleCheck();});
+setInterval(()=>{if(document.visibilityState==='visible')idleCheck();},60000);
 const cancel='<div style="margin-top:14px"><button class="btn alt" type="button" data-cancel style="color:#202124;border-color:#CFC6B6">Cancel</button></div>';
 function askCall(c){
   const cats=S.cats.map(n=>`<button class="opt" type="button" data-cat="${esc(n)}">${esc(n)}</button>`).join('');
