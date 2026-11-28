@@ -829,8 +829,9 @@ function askTarget(c){
     if(b.dataset.t){closeSheet();animatePlay(0,c,()=>play(0,c,null,+b.dataset.t));}});}
 function showRules(){
   openSheet(`<h2>How to play</h2><ol class="rules">
+<li>Plays like UNO: match the top card by <b>color</b> (always works), or by its <b>hidden category</b>. The 6 categories for the game are shown at the top. The cards never say the category.</li>
+<li>3 kinds of cards: <b>color</b> cards are regular, <b>gray</b> cards are actions (like skip, reverse, +2), <b>black</b> cards are wild.</li>
 <li>The first player leads with any card.</li>
-<li>Each game uses 6 categories, shown at the top: HBCU bands, classics, mascots, grads, and Divine Nine orgs by their letters. Match the top card by <b>color</b>, or by its <b>hidden category</b>. The cards never say the category. You have to know it.</li>
 <li>Nothing to play? Tap the deck. Play a card that doesn't match? You draw 1 automatically. Either way, play the drawn card if it matches, or pass and it goes in your hand.</li>
 <li>Called Out +2: you pick who draws 2, and that player also sits out their next turn.</li>
 <li>Every game deals a mix: 3 of the 5 power card types and 8 of the 16 special cards, so most of the deck is answer cards and the mix changes game to game.</li>
@@ -902,7 +903,7 @@ function moveSpot(){const sp=$('spot');if(!sp||!S)return;const on=S.phase==='pla
   sp.style.transform=`translate(${a.left-t.left+a.width/2-80}px,${a.top-t.top+a.height/2-80}px)`;}
 const myName=()=>(store('yardName')||'').trim();
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}};
-const tourDone=()=>store('yardGuide')==='done';
+const tourDone=()=>store('yardGuide2')==='done';
 const FX={};POWER.forEach(([k,f])=>FX[k]=f);SPECIAL.forEach(([k,f])=>FX[k]=f);
 function runTour(done){
   const steps=[['#cats',"These are this game's 6 categories. Match the top card by color or by its category."],
@@ -924,10 +925,11 @@ function showGuide(done){
   const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:'HBCU Bands',id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const slides=[
-    ['Match the top card',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Human Jukebox',color:'B',id:-1})}</div><p>Play a card that matches the top card by <b>color</b>, or by its <b>hidden category</b>. These two are both HBCU bands, so they match even though the colors don't. The cards never say the category. You have to know it.</p>`],
-    ['6 categories a game',`<p>Each game picks 6 categories and lists them at the top of the screen: HBCU bands, classics, mascots, grads, and Divine Nine orgs by their letters. They change every game.</p>`],
-    ['Gray power cards',`<p>Play on their category, or on the same power from any category. Each game deals 3 of these 5 types.</p><div class="glist">${pw}</div>`],
-    ['Black special cards',`<p>Play on anything. Each game deals 8 of the 16 in the box.</p><div class="glist">${sp}</div>`],
+    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both HBCU bands, so they match even though the colors don't.</p><p>The 6 categories for the game are listed at the top of the screen. Know the culture, get more moves.</p>`],
+    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
+    ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
+    ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
     ['Draw, stack, win',`<p>Nothing to play? Tap the deck. A wrong card costs you a draw.</p><p>+2 stacks on +2, and +4 stacks on either. Nothing to stack? You take them all.</p><p>Empty your hand to win. If moves run out, the lowest score wins.</p>`]];
   g.innerHTML=`<div class="gtrack" id="gtrack">${slides.map(([h,b])=>`<section class="gslide"><h2>${h}</h2>${b}</section>`).join('')}</div>
     <div class="gfoot"><button class="btn alt" type="button" data-skip>Skip</button><div class="gdots">${slides.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="btn" type="button" data-next>Next</button></div>`;
@@ -935,7 +937,7 @@ function showGuide(done){
   const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
   const upd=()=>{const i=idx();dots.forEach((d,j)=>d.classList.toggle('on',j===i));nx.textContent=i===slides.length-1?"Let's play":'Next';};
   tr.addEventListener('scroll',upd,{passive:true});
-  const finish=()=>{g.classList.remove('show');g.innerHTML='';store('yardGuide','done');store('yardSeen',JSON.stringify([...POWER,...SPECIAL].map(x=>x[0])));done&&done();};
+  const finish=()=>{g.classList.remove('show');g.innerHTML='';store('yardGuide2','done');store('yardSeen',JSON.stringify([...POWER,...SPECIAL].map(x=>x[0])));done&&done();};
   g.onclick=e=>{if(e.target.closest('[data-skip]'))finish();else if(e.target.closest('[data-next]')){const i=idx();if(i>=slides.length-1)finish();else tr.scrollTo({left:(i+1)*tr.clientWidth,behavior:'smooth'});}};}
 function introCards(){
   if(!S||S.over||S.cur!==0||S.phase!=='play'||!tourDone()||$('ov').classList.contains('show')||$('pick').classList.contains('show'))return;
