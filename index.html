@@ -445,6 +445,8 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 @media(max-height:720px){.end .row{padding:3px 12px!important}.end .row .av{width:36px!important;height:36px!important}.end .rows{gap:6px!important}.end .row .rk,.end .row .p{font-size:22px!important}.end .row .n{font-size:19px!important;line-height:1}}
 .win{bottom:auto!important;height:100vh;height:100svh;justify-content:safe center!important}
 .win .zero{font-size:clamp(90px,20svh,150px)}.win .wav .av{width:clamp(80px,15svh,120px)!important;height:clamp(80px,15svh,120px)!important}
+#cats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px!important}
+#cats .ct{display:flex;align-items:center;justify-content:center;min-height:22px;padding:1px 3px;background:#2A2B30;border:1px solid #4A4B52;border-radius:6px;line-height:1.02;color:#EDE6D8;overflow:hidden;text-align:center}
 </style>
 </head>
 <body>
@@ -632,7 +634,7 @@ function newGame(){
   const cats=pickCats();
   S={cats,deck:shuffle(build(cats)),discard:[],hands:[[],[],[],[]],cur:starter,dir:1,match:null,stack:{n:0,top:null},free:false,reshuffled:false,over:false,drew:null,turns:[0,0,0,0],flash:[null,null,null,null],bub:[null,null,null,null],sat:[],skipNext:[],phase:'deal',dealt:0,moves:60,boost:dealBoosts()};
   for(let r=0;r<7;r++)for(let p=0;p<4;p++)S.hands[p].push(S.deck.pop());
-  $('cats').innerHTML=[cats.slice(0,3),cats.slice(3)].map(r=>{const n=r.map(c=>SHORT[c]||c);const len=n.join(' | ').length;return `<div style="white-space:nowrap;font-size:${Math.min(1,28/len).toFixed(2)}em">${n.map(esc).join('<i>|</i>')}</div>`;}).join('');
+  $('cats').innerHTML=cats.map(c=>{const n=SHORT[c]||c,l=n.length;return `<span class="ct" style="font-size:${l<=9?1:l<=12?.86:.74}em">${esc(n)}</span>`;}).join('');
   render();
   const at=(ms,f)=>introT.push(setTimeout(()=>{if(S&&!S.over)f();},ms));
   for(let i=1;i<=7;i++)at(i*140,()=>{S.dealt=i;render();});
@@ -926,7 +928,7 @@ function showGuide(done){
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const slides=[
     ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
-    ['Or match the category',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both HBCU bands, so they match even though the colors don't.</p><p>The 6 categories for the game are listed at the top of the screen. Know the culture, get more moves.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both HBCU bands, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. Each fraternity and sorority is its own category, so a Sigma card only matches Sigma. Know the culture, get more moves.</p>`],
     ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
