@@ -395,13 +395,20 @@ table.res td.n,table.res th.n{text-align:right;white-space:nowrap}
 .wcard{order:2;transform:none!important;border-width:3px!important;border-radius:14px!important;height:min(34vh,310px)!important}
 .wtag{order:3;margin-top:10px;display:flex;flex-direction:column;align-items:center;line-height:1.05;font-size:22px!important;text-transform:uppercase;font-family:'Barlow Condensed',sans-serif!important;font-style:italic!important;font-weight:800!important}
 .wtag span:first-child{color:var(--cr)}.wtag span:last-child{color:var(--mg)}
+.welcome{justify-content:safe center}
+.wcard{height:max(110px,min(34svh,310px,calc(100svh - 390px)))!important}
+.wtitle span:first-child{font-size:clamp(36px,min(14vw,8.5svh),72px)}
+.wtitle span:last-child{font-size:clamp(26px,min(10vw,6.2svh),52px)}
+.wtag{font-size:clamp(16px,3.4svh,22px)!important}
+.startbar .play{min-height:clamp(50px,9svh,64px);font-size:clamp(30px,6svh,40px)}
+@media(max-height:600px){.startbar{gap:7px;padding:10px 20px 14px}.startbar p{display:none}.me-pick{padding-top:4px;padding-bottom:4px}}
 .ihc{top:20%!important;transform:none!important}
 .wstripe{opacity:.28!important}
 .wtitle{display:flex;flex-direction:column;align-items:center;line-height:.86!important}
 .wtitle span:first-child{font-size:clamp(48px,14vw,72px);color:var(--mg)}
 .wtitle span:last-child{font-size:clamp(34px,10vw,52px);color:var(--cr)}
 .wsub{margin-top:4px}
-.wcard{height:min(30vh,290px)!important}
+.wcard{height:max(110px,min(30svh,290px,calc(100svh - 390px)))!important}
 .avw .av{animation:idlebob 3.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
 .seat.on .avw .av{animation:turnpulse 1.2s ease-in-out infinite,idlebob 3.2s ease-in-out infinite}
 @keyframes idlebob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -3px;rotate:-1.5deg}}
