@@ -149,6 +149,7 @@ table.res td.n,table.res th.n{text-align:right;white-space:nowrap}
 .app.shake{animation:tshake .35s ease-out}
 @keyframes tshake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
 .slam.rm *{animation:none!important}
+body.slamming #hand,body.slamming .fly{visibility:hidden}
 .pname{display:block;font:700 13px 'Inter',sans-serif;color:#555;margin:4px 0 10px}.pname input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px 14px;border:2px solid #d9cfbd;border-radius:12px;font:800 italic 22px 'Barlow Condensed',sans-serif;color:#202124;background:#fff}.pname input:focus{outline:none;border-color:var(--mg)}
 .win{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 42%,#2a7a3f 0,#0B3F1D 55%,#061f0e 100%);overflow:hidden;text-align:center;padding:20px}
 .win .zero{font:800 italic 150px/.85 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 8px 0 #000;animation:wzoom .7s cubic-bezier(.2,1.5,.4,1) both}
@@ -771,9 +772,9 @@ function closeSheet(){$('ov').classList.remove('show');}
 function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const o=document.createElement('div');o.className='slam'+(rm?' rm':'');
   o.innerHTML=`<div class="slamwho wm">${p===0?(myName()?esc(myName()).toUpperCase():'YOU'):esc(NAMES[p]).toUpperCase()}<br><b>LAST CARD</b></div><div class="slamcard">${cardHTML(c,'min(84vw,440px)','tabindex="-1"')}</div>`;
-  document.body.appendChild(o);
+  document.body.appendChild(o);document.body.classList.add('slamming');
   setTimeout(()=>{const a=document.querySelector('.app');if(a&&!rm){a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');}},rm?0:1050);
-  setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();done();},250);},rm?900:1700);}
+  setTimeout(()=>{o.classList.add('out');setTimeout(()=>{o.remove();document.body.classList.remove('slamming');done();},250);},rm?900:1700);}
 const IDLE_MS=15*60*1000;let lastAct=Date.now();
 function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
   clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;
