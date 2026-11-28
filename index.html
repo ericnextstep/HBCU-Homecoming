@@ -532,7 +532,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={'HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+const SHORT={'HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
 const k=t=>{const n=t.length,lw=Math.max(...t.split(/\s+/).map(w=>w.length));return Math.min(n<=6?.25:n<=10?.2:n<=16?.16:n<=24?.13:n<=34?.105:.088,1.38/lw)};
 const shp=c=>`<svg class="sh" viewBox="0 0 18 18" aria-hidden="true">${COL[c].sh}</svg>`;
 function label(c){return c.t==='base'?(c.img?c.cat+' hand sign':c.face):(c.t==='power'?c.cat+' '+c.kind:c.kind);}
@@ -604,7 +604,7 @@ function newGame(){
   const cats=pickCats();
   S={cats,deck:shuffle(build(cats)),discard:[],hands:[[],[],[],[]],cur:starter,dir:1,match:null,stack:{n:0,top:null},free:false,reshuffled:false,over:false,drew:null,turns:[0,0,0,0],flash:[null,null,null,null],bub:[null,null,null,null],sat:[],skipNext:[],phase:'deal',dealt:0,moves:60,boost:dealBoosts()};
   for(let r=0;r<7;r++)for(let p=0;p<4;p++)S.hands[p].push(S.deck.pop());
-  $('cats').innerHTML=cats.map(c=>esc(SHORT[c]||c)).reduce((a,c,i)=>a+(i===0?'':i===3?'<br>':'<i>|</i>')+c,'');
+  $('cats').innerHTML=[cats.slice(0,3),cats.slice(3)].map(r=>{const n=r.map(c=>SHORT[c]||c);const len=n.join(' | ').length;return `<div style="white-space:nowrap;font-size:${Math.min(1,28/len).toFixed(2)}em">${n.map(esc).join('<i>|</i>')}</div>`;}).join('');
   render();
   const at=(ms,f)=>introT.push(setTimeout(()=>{if(S&&!S.over)f();},ms));
   for(let i=1;i<=7;i++)at(i*140,()=>{S.dealt=i;render();});
