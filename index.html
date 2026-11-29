@@ -542,6 +542,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 
+const KAPPA_CATS=[
+['Kappa Founders',['Elder Watson Diggs','Byron K. Armstrong','John M. Lee','Guy L. Grant','Paul W. Caine','Edward G. Irvin']],
+['Famous Kappas',['Arthur Ashe','Cedric the Entertainer','John Singleton','Wilt Chamberlain','Colin Kaepernick','Mike Tomlin']],
+['Kappa Officers',['Polemarch','Vice Polemarch','Keeper of Records','Keeper of Exchequer','Strategus','Lieutenant Strategus']],
+['Kappa History',['Indiana University','Jan. 5, 1911','Bloomington','Kappa Alpha Nu','Alpha Chapter','The Kappa Journal']],
+['Kappa Service',['Guide Right','Kappa League','Kappa Kamp','St. Jude','Sunday of Hope','Kappa Alpha Psi Foundation']],
+['Kappa Lingo',['Nupe','Phi Nu Pi','Pretty Boys','Shimmy','Crimson & Cream','Achievement in Every Field']]];
+const EDITION=(()=>{try{return (new URLSearchParams(location.search).get('deck')||'').toLowerCase();}catch(e){return '';}})();
+if(EDITION==='kappa')CATS.splice(0,CATS.length,...KAPPA_CATS);
 const GAME_CATS=6,GAME_POWER=3,GAME_SPECIAL=8;
 function pickCats(){return shuffle(CATS.map(c=>c[0])).slice(0,GAME_CATS).sort((a,b)=>CATS.findIndex(c=>c[0]===a)-CATS.findIndex(c=>c[0]===b));}
 function build(use){let i=0,id=0;const d=[],on=new Set(use||CATS.map(c=>c[0]));
@@ -561,7 +570,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={'HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+const SHORT={'Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
 const k=t=>{const n=t.length,lw=Math.max(...t.split(/\s+/).map(w=>w.length));return Math.min(n<=6?.25:n<=10?.2:n<=16?.16:n<=24?.13:n<=34?.105:.088,1.38/lw)};
 const shp=c=>`<svg class="sh" viewBox="0 0 18 18" aria-hidden="true">${COL[c].sh}</svg>`;
 function label(c){return c.t==='base'?(c.img?c.cat+' hand sign':c.face):(c.t==='power'?c.cat+' '+c.kind:c.kind);}
@@ -882,6 +891,7 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
     else if(e.target.closest('[data-again]')){end.classList.remove('show');vsThenPlay();}
     else if(e.target.closest('[data-home]')){end.classList.remove('show');$('start').classList.remove('hide');}};}
 
+try{if(EDITION==='kappa'){const w=document.querySelector('.wsub');if(w)w.textContent='Kappa Edition';document.title='HBCU Homecoming: Kappa Edition';}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
@@ -926,10 +936,11 @@ function showGuide(done){
   const g=$('guide');const ex=(o,w=96)=>cardHTML(o,w,'tabindex="-1"');
   const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:'HBCU Bands',id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
+  const K=EDITION==='kappa';
   const slides=[
-    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
-    ['Or match the category',`<div class="gcards">${ex({t:'base',face:'Marching 100',color:'C',id:-1})}${ex({t:'base',face:'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both HBCU bands, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. Each fraternity and sorority is its own category, so a Sigma card only matches Sigma. Know the culture, get more moves.</p>`],
-    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
+    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K?'Each tile is its own category, so a Founders card only matches Founders.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
+    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
     ['Draw, stack, win',`<p>Nothing to play? Tap the deck. A wrong card costs you a draw.</p><p>+2 stacks on +2, and +4 stacks on either. Nothing to stack? You take them all.</p><p>Empty your hand to win. If moves run out, the lowest score wins.</p>`]];
