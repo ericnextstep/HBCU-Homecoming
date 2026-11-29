@@ -454,12 +454,14 @@ body.kappa .ihc span:first-child{font-size:clamp(40px,12.5vw,72px);color:#EFE4CC
 body.kappa .ihc span:last-child{font-size:clamp(80px,28vw,150px);color:#EFE4CC}
 body.kappa .wcard{border-color:#EFE4CC!important}
 body.kappa .wtag span:last-child{color:#EFE4CC}
-body.howard .wtitle span:first-child{font-size:clamp(26px,min(10vw,6.2svh),52px);color:#F2F4F8}
-body.howard .wtitle span:last-child{font-size:clamp(52px,min(20vw,11svh),100px);color:#F2F4F8}
-body.howard .ihc span:first-child{font-size:clamp(40px,12.5vw,72px);color:#F2F4F8}
-body.howard .ihc span:last-child{font-size:clamp(90px,32vw,170px);color:#F2F4F8}
-body.howard .wcard{border-color:#F2F4F8!important}
-body.howard .wtag span:last-child{color:#F2F4F8}
+body.howard .wtitle span:first-child{font-size:clamp(44px,min(17vw,10svh),88px);color:#FDF1CF}
+body.howard .wtitle span:last-child{font-size:clamp(28px,min(10.5vw,6.4svh),56px);color:#FDF1CF}
+body.howard .ihc span:first-child{font-size:clamp(70px,24vw,130px);color:#FDF1CF}
+body.howard .ihc span:last-child{font-size:clamp(40px,12.5vw,72px);color:#FDF1CF}
+body.howard .wcard{border-color:#FDF1CF!important}
+body.howard .wtag span:last-child{color:#FDF1CF}
+body.howard #start,body.howard .intro{background:#16243F}
+body.howard .lc.back .bk{background-image:url(art/hu_back.jpg)}
 </style>
 </head>
 <body>
@@ -922,10 +924,12 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
   document.title='In the Kut: Kappa Alpha Psi';}
   if(EDITION==='howard'){document.body.classList.add('howard');
     const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
-    sw('.wtitle','REAL','HU');sw('.ihc','REAL','HU');
-    const ws=document.querySelector('.wsub');if(ws)ws.textContent='Howard University';
-    document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2F4F8');else if(f==='#D85D49')r.setAttribute('fill','#C8102E');});
-    document.title='Real HU: Howard University';}}catch(e){}
+    sw('.wtitle','HOWARD','UNIVERSITY');sw('.ihc','HOWARD','UNIVERSITY');
+    const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Card Game';
+    const wi=document.querySelector('#wcard img');if(wi){wi.src='art/hu_poster.jpg';wi.alt='Howard drum major with a mace';}
+    const ii=$('iimg');if(ii)ii.src='art/hu_poster.jpg';
+    document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#FDF1CF');else if(f==='#D85D49')r.setAttribute('fill','#D2263A');});
+    document.title='Howard University: The Card Game';}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
@@ -1080,7 +1084,7 @@ function runIntro(){
   // pull back into the card
   T(4700,()=>{const r=$('wcard').getBoundingClientRect(),im=$('iimg');
     A(ov.querySelector('.istripe'),[{opacity:1},{opacity:0}],{duration:900});
-    A(ov,[{backgroundColor:'rgba(32,33,36,1)'},{backgroundColor:'rgba(32,33,36,0)'}],{duration:1100,delay:400});
+    {const bc=getComputedStyle(ov).backgroundColor,m=bc.match(/\d+/g)||[32,33,36];A(ov,[{backgroundColor:`rgba(${m[0]},${m[1]},${m[2]},1)`},{backgroundColor:`rgba(${m[0]},${m[1]},${m[2]},0)`}],{duration:1100,delay:400});}
     st.classList.remove('pre');['.wtitle','.wsub','.wtag','.startbar','.wcard'].forEach(q=>st.querySelector(q).style.opacity='0');
     A(im,[{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px',borderWidth:'0px',transform:'scale(1.04) rotate(0deg)',opacity:1},
           {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'14px',borderWidth:'3px',transform:'scale(1) rotate(0deg)',opacity:1}],{duration:1300,easing:'cubic-bezier(.65,0,.25,1)'});});
