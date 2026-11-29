@@ -447,6 +447,13 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 .win .zero{font-size:clamp(90px,20svh,150px)}.win .wav .av{width:clamp(80px,15svh,120px)!important;height:clamp(80px,15svh,120px)!important}
 #cats{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px!important}
 #cats .ct{display:flex;align-items:center;justify-content:center;min-height:22px;padding:1px 3px;background:#2A2B30;border:1px solid #4A4B52;border-radius:6px;line-height:1.02;color:#EDE6D8;overflow:hidden;text-align:center}
+body.kappa .lc.back .bk{background-image:url(art/kut_back.jpg)}
+body.kappa .wtitle span:first-child{font-size:clamp(26px,min(10vw,6.2svh),52px);color:#EFE4CC}
+body.kappa .wtitle span:last-child{font-size:clamp(48px,min(18vw,10.5svh),92px);color:#EFE4CC}
+body.kappa .ihc span:first-child{font-size:clamp(40px,12.5vw,72px);color:#EFE4CC}
+body.kappa .ihc span:last-child{font-size:clamp(80px,28vw,150px);color:#EFE4CC}
+body.kappa .wcard{border-color:#EFE4CC!important}
+body.kappa .wtag span:last-child{color:#EFE4CC}
 </style>
 </head>
 <body>
@@ -891,7 +898,14 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
     else if(e.target.closest('[data-again]')){end.classList.remove('show');vsThenPlay();}
     else if(e.target.closest('[data-home]')){end.classList.remove('show');$('start').classList.remove('hide');}};}
 
-try{if(EDITION==='kappa'){const w=document.querySelector('.wsub');if(w)w.textContent='Kappa Edition';document.title='HBCU Homecoming: Kappa Edition';}}catch(e){}
+try{if(EDITION==='kappa'){document.body.classList.add('kappa');
+  const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
+  sw('.wtitle','IN THE','KUT');sw('.ihc','IN THE','KUT');
+  const ws=document.querySelector('.wsub');if(ws)ws.textContent='Kappa Alpha Psi';
+  const wi=document.querySelector('#wcard img');if(wi){wi.src='art/kut_poster.jpg';wi.alt='Kappa stepper with a crimson and cream cane';}
+  const ii=$('iimg');if(ii)ii.src='art/kut_poster.jpg';
+  document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#EFE4CC');else if(f==='#D85D49')r.setAttribute('fill','#B3122E');});
+  document.title='In the Kut: Kappa Alpha Psi';}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
