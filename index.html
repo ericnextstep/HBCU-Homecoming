@@ -462,6 +462,8 @@ body.howard .wcard{border-color:#FDF1CF!important}
 body.howard .wtag span:last-child{color:#FDF1CF}
 body.howard #start,body.howard .intro{background:#16243F}
 body.howard .lc.back .bk{background-image:url(art/hu_back.jpg)}
+#pv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,12,.55);pointer-events:none;animation:wfade .12s both}#pv .lc{box-shadow:0 24px 50px rgba(0,0,0,.6)}
+#hand .lc{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
@@ -594,6 +596,12 @@ const ICO={
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
 const SHORT={'Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+function fitFace(t){const ws=t.split(/\s+/);let best={k:0,lines:[t]};
+  const split=(L)=>{if(L===1)return [ws.join(' ')];let bestL=null,bm=1e9;
+    const rec=(i,acc)=>{if(acc.length===L-1){const l=acc.concat([ws.slice(i).join(' ')]);if(!l[l.length-1]||l.some(x=>x.length<=2))return;const m=Math.max(...l.map(x=>x.length));if(m<bm){bm=m;bestL=l;}return;}
+      for(let j=i+1;j<ws.length;j++)rec(j,acc.concat([ws.slice(i,j).join(' ')]));};rec(0,[]);return bestL;};
+  for(let L=1;L<=Math.min(3,ws.length);L++){const l=split(L);if(!l)continue;const m=Math.max(...l.map(x=>x.length));const kk=Math.min(1.45/m,.46/L,.26);if(kk>best.k+.004)best={k:kk,lines:l};}
+  return best;}
 const k=t=>{const n=t.length,lw=Math.max(...t.split(/\s+/).map(w=>w.length));return Math.min(n<=6?.25:n<=10?.2:n<=16?.16:n<=24?.13:n<=34?.105:.088,1.38/lw)};
 const shp=c=>`<svg class="sh" viewBox="0 0 18 18" aria-hidden="true">${COL[c].sh}</svg>`;
 function label(c){return c.t==='base'?(c.img?c.cat+' hand sign':c.face):(c.t==='power'?c.cat+' '+c.kind:c.kind);}
@@ -608,7 +616,7 @@ function cardHTML(c,w,extra=''){
   if(false)mid=`<svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${c.color==='G'?'#C88A06':b}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${ICO[c.kind]}</g></svg><span class="pw">${esc(c.kind)}${c.kind==='Pop Quiz'?' +2':''}</span>`;
   else if(c.img)mid=`<span class="hsw pic hs"><img src="art/${c.img}_flat.jpg" alt=""></span>`;
   else if(c.pic)mid=`<span class="hsw pic"><img src="art/${c.pic}.jpg" alt=""></span>`;
-  else mid=`<span class="tx" style="--k:${k(c.face)}">${esc(c.face)}</span>`;
+  else{const f=fitFace(c.face);mid=`<span class="tx" style="--k:${f.k.toFixed(3)}">${f.lines.map(esc).join('<br>')}</span>`;}
   return `<button type="button" class="lc" style="${st};--b:${b}" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}${shp(c.color)}${mid}</button>`;}
 
 let S,timer=null,toastT=null,flashT={};
@@ -1039,7 +1047,13 @@ function vsThenPlay(){
     vsT.push(setTimeout(()=>{clearInterval(ivs[p]);$('vav'+p).innerHTML=avImg(AV[p][2],84,'lock');$('vlb'+p).innerHTML=esc(NAMES[p].toUpperCase())+`<small>${esc(ROLES[p])}</small>`;found++;$('found').textContent=found<4?`Finding players… ${found}/4`:'Table full!';},t));}
   vsT.push(setTimeout(()=>{v.classList.remove('show');newGame();},t+1100));}
 
-$('hand').addEventListener('click',e=>{const b=e.target.closest('.lc');if(b)tapCard(+b.dataset.id);});
+let pvT=null,pvOn=false;
+function pvShow(id){const c=S&&S.hands[0].find(x=>x.id===id);if(!c)return;pvOn=true;const o=document.createElement('div');o.id='pv';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}
+function pvHide(){clearTimeout(pvT);const o=$('pv');if(o)o.remove();}
+$('hand').addEventListener('pointerdown',e=>{const b=e.target.closest('.lc');if(!b)return;pvOn=false;clearTimeout(pvT);pvT=setTimeout(()=>pvShow(+b.dataset.id),380);});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('hand').addEventListener(t,pvHide));
+$('hand').addEventListener('contextmenu',e=>e.preventDefault());
+$('hand').addEventListener('click',e=>{if(pvOn){pvOn=false;e.preventDefault();return;}const b=e.target.closest('.lc');if(b)tapCard(+b.dataset.id);});
 $('actions').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.b)useBoost(b.dataset.b);});
 function useBoost(k){
   if(S.over||S.cur!==0||S.phase!=='play'||S.drew||S.busy||!S.boost[k])return;
