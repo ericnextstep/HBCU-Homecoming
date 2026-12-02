@@ -845,13 +845,13 @@ function botTurn(){
     if(d[0]&&canPlay(d[0])){timer=setTimeout(()=>go(d[0]),600);}
     else{S.turns[p]++;flash(p,'Drew 1');timer=setTimeout(()=>endTurn(),700);}});}
 function why(c){const m=S.match||{},sn=k=>SHORT[k]||k,cn=k=>COL[k]?COL[k].name:'';
-  const what=c.t==='base'?`${c.img?'That hand sign':c.pic?'That picture':c.face} is ${sn(c.cat)}.`:`That ${KN(c.kind)} is ${sn(c.cat)}.`;
+  const name=c.t==='base'?(c.img?'That hand sign':c.pic?'That picture':c.face):'That '+KN(c.kind);
   let need;
-  if(m.mode==='cat')need=`a ${sn(m.cat)} card`;
-  else if(m.mode==='color')need=`a ${cn(m.color)} card`;
-  else if(m.kind)need=`a ${sn(m.cat)} card or another ${KN(m.kind)}`;
-  else need=`a ${cn(m.color)} card or a ${sn(m.cat)} card`;
-  return `${what} You needed ${need}. Draw 1.`;}
+  if(m.mode==='cat')need=sn(m.cat);
+  else if(m.mode==='color')need=cn(m.color);
+  else if(m.kind)need=sn(m.cat)+' or '+KN(m.kind);
+  else need=cn(m.color)+' or '+sn(m.cat);
+  return `Wrong move. ${name} isn't ${need}. Draw 1.`;}
 function tapCard(id){
   if(S.over||S.cur!==0||S.phase!=='play'||S.busy)return;
   const c=S.hands[0].find(x=>x.id===id);if(!c)return;
