@@ -3,19 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HBCU Homecoming: The Card Game</title>
-<meta name="description" content="HBCU Homecoming: The Card Game. Match the bands, the classics, the mascots and the Divine Nine. Empty your hand to run the Yard.">
-<meta name="theme-color" content="#1F2125">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Homecoming">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta property="og:title" content="HBCU Homecoming: The Card Game">
-<meta property="og:description" content="Play your cards to run the Yard.">
-<meta property="og:image" content="art/hero2.jpg">
+<title>HBCU Homecoming: The Card Game - Play v10.7</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: homecoming game night, loud and warm
@@ -464,6 +452,13 @@ body.howard #start,body.howard .intro{background:#16243F}
 body.howard .lc.back .bk{background-image:url(art/hu_back.jpg)}
 #pv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,12,.55);pointer-events:none;animation:wfade .12s both}#pv .lc{box-shadow:0 24px 50px rgba(0,0,0,.6)}
 #hand .lc{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+body.gamecocks .wtitle span:first-child{font-size:clamp(26px,min(10vw,6svh),50px);color:#F4F1EA}
+body.gamecocks .wtitle span:last-child{font-size:clamp(40px,min(15vw,9svh),80px);color:#F4F1EA}
+body.gamecocks .ihc span:first-child{font-size:clamp(34px,11vw,64px);color:#F4F1EA}
+body.gamecocks .ihc span:last-child{font-size:clamp(52px,17vw,96px);color:#F4F1EA}
+body.gamecocks .wcard{border-color:#73000A!important}
+body.gamecocks .wtag span:last-child{color:#F4F1EA}
+body.gamecocks #start,body.gamecocks .intro{background:#141012}
 </style>
 </head>
 <body>
@@ -576,6 +571,14 @@ const HOWARD_CATS=[
 ['Howard Life',['The Mecca','H-U! You Know!','The Herd','The Hilltop','WHUR','Bison']]];
 if(EDITION==='kappa')CATS.splice(0,CATS.length,...KAPPA_CATS);
 if(EDITION==='howard')CATS.splice(0,CATS.length,...HOWARD_CATS);
+const GAMECOCK_CATS=[
+['Gamecock Gameday',['2001','Sandstorm','Cockaboose','Game! Cocks!','Forever to Thee','White Towels']],
+['Carolina Campus',['The Horseshoe','Williams-Brice Stadium','Colonial Life Arena','South Caroliniana Library','McKissick Museum','Longstreet Theatre']],
+['Carolina History',['Dec. 19, 1801','South Carolina College','John Drayton','Thomas Sumter','Columbia','USC Since 1906']],
+['Gamecock Champions',['2010 College World Series','2011 College World Series','2017 NCAA Title','2022 NCAA Title','38-0 in 2024','Equestrian Titles']],
+['Gamecock Legends',['Dawn Staley','Steve Spurrier','Ray Tanner',"A'ja Wilson",'George Rogers','Marcus Lattimore']],
+['Gamecock Spirit',['Cocky','Sir Big Spur','Garnet & Black','Spurs Up','Mighty Sound of the Southeast','Magic Box']]];
+if(EDITION==='gamecocks')CATS.splice(0,CATS.length,...GAMECOCK_CATS);
 const GAME_CATS=6,GAME_POWER=3,GAME_SPECIAL=8;
 function pickCats(){return shuffle(CATS.map(c=>c[0])).slice(0,GAME_CATS).sort((a,b)=>CATS.findIndex(c=>c[0]===a)-CATS.findIndex(c=>c[0]===b));}
 function build(use){let i=0,id=0;const d=[],on=new Set(use||CATS.map(c=>c[0]));
@@ -595,7 +598,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={'Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+const SHORT={'Gamecock Gameday':'Gameday','Carolina Campus':'Campus','Carolina History':'History','Gamecock Champions':'Champions','Gamecock Legends':'Legends','Gamecock Spirit':'Spirit','Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
 function fitFace(t){const ws=t.split(/\s+/);let best={k:0,lines:[t]};
   const split=(L)=>{if(L===1)return [ws.join(' ')];let bestL=null,bm=1e9;
     const rec=(i,acc)=>{if(acc.length===L-1){const l=acc.concat([ws.slice(i).join(' ')]);if(!l[l.length-1]||l.some(x=>x.length<=2))return;const m=Math.max(...l.map(x=>x.length));if(m<bm){bm=m;bestL=l;}return;}
@@ -937,7 +940,13 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     const wi=document.querySelector('#wcard img');if(wi){wi.src='art/hu_poster.jpg';wi.alt='Howard drum major with a mace';}
     const ii=$('iimg');if(ii)ii.src='art/hu_poster.jpg';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#FDF1CF');else if(f==='#D85D49')r.setAttribute('fill','#D2263A');});
-    document.title='Howard University: The Card Game';}}catch(e){}
+    document.title='Howard University: The Card Game';}
+  if(EDITION==='gamecocks'){document.body.classList.add('gamecocks');
+    const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
+    sw('.wtitle','SOUTH CAROLINA','GAMECOCKS');sw('.ihc','SOUTH CAROLINA','GAMECOCKS');
+    const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Card Game';
+    document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#73000A');});
+    document.title='South Carolina Gamecocks: The Card Game';}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
@@ -982,11 +991,11 @@ function showGuide(done){
   const g=$('guide');const ex=(o,w=96)=>cardHTML(o,w,'tabindex="-1"');
   const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:'HBCU Bands',id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
-  const K=EDITION==='kappa',H=EDITION==='howard';
+  const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks';
   const slides=[
-    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
-    ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':H?'Ooh La La!':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':H?'Flashy Flags':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':H?'part of Showtime':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H?'Each tile is its own category, so a '+(K?'Founders':'Showtime')+' card only matches '+(K?'Founders':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
-    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':H?'Rankin Chapel':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':H?'Showtime':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
+    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':GC?'Sandstorm':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':H?'Ooh La La!':GC?'Cocky':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H?'Each tile is its own category, so a '+(K?'Founders':'Showtime')+' card only matches '+(K?'Founders':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
+    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':H?'Rankin Chapel':GC?'The Horseshoe':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':H?'Showtime':GC?'Gamecock Spirit':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
     ['Draw, stack, win',`<p>Nothing to play? Tap the deck. A wrong card costs you a draw.</p><p>+2 stacks on +2, and +4 stacks on either. Nothing to stack? You take them all.</p><p>Empty your hand to win. If moves run out, the lowest score wins.</p>`]];
