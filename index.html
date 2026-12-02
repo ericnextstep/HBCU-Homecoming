@@ -483,6 +483,15 @@ body.gamecocks .ihc{flex-direction:row!important;justify-content:center}
 body.gamecocks .ihc span:last-child{margin-left:.2em}
 body.gamecocks .ihc span{font-size:clamp(64px,19vw,120px)!important}
 body.gamecocks #start,body.gamecocks .intro{background:#141012}
+body.law #start,body.law .intro{background:#121214}
+body.law .wtitle span{color:#F4F1EA}
+body.law .wtitle span:first-child{font-size:clamp(30px,min(10vw,5.5svh),46px)!important}
+body.law .wtitle span:last-child{font-size:clamp(46px,min(16vw,9svh),78px)!important;color:#E8173F}
+body.law .ihc span:first-child{font-size:clamp(40px,12vw,70px)!important;color:#F4F1EA}
+body.law .ihc span:last-child{font-size:clamp(56px,18vw,104px)!important;color:#E8173F}
+body.law .wcard{border-color:#CC0033!important}
+body.law .wtag span:last-child{color:#F4F1EA}
+body.law .lc.back .bk{background-image:url(art/law_back.jpg)}
 .welcome .wcard{flex:1 1 0!important;height:auto!important;min-height:110px;max-height:min(440px,52svh);width:auto;margin:2px 0}
 .startbar .srow{display:flex;gap:10px;width:100%;max-width:360px}
 .startbar .srow>.btn{flex:1;min-width:0;padding:0 10px}
@@ -615,8 +624,16 @@ const GAMECOCK_CATS=[
 ['Gamecock Legends',['Dawn Staley','Steve Spurrier','Ray Tanner',"A'ja Wilson",'George Rogers','Marcus Lattimore']],
 ['Gamecock Spirit',['Cocky','Sir Big Spur','Garnet & Black','Spurs Up','Mighty Sound of the Southeast','Magic Box']]];
 if(EDITION==='gamecocks')CATS.splice(0,CATS.length,...GAMECOCK_CATS);
-const KN=k=>(EDITION==='gamecocks'&&{'Homecoming':'Sandstorm','Clear the Yard':'Clear the Cockpit'}[k])||k;
-const WINV=EDITION==='gamecocks'?['threw','Spurs Up']:['ran','the Yard'];
+const LAW_CATS=[
+['Rutgers Law History',['1908','Oldest in NJ','Newark','Camden','2015 Merger',"People's Electric"]],
+['The MSP',['1968','Newark Rebellion','2,500 Alumni','MSP50','Alumni Mentoring','Camden MSP']],
+['Rutgers Law Legends',['Ruth Bader Ginsburg','Arthur Kinoy','Elizabeth Warren','Esther Salas','Zahid Quraishi','Wade Henderson']],
+['Rutgers Law Clinics',['Child Advocacy','Civil Justice','Immigrant Justice','Intellectual Property','International Human Rights','RBG Clinic']],
+['Law School Life',['1L','Cold Call','Moot Court','Law Review','Outline','Bar Exam']],
+['Legal Latin',['Habeas Corpus','Pro Bono','Stare Decisis','Mens Rea','Voir Dire','Res Judicata']]];
+if(EDITION==='law')CATS.splice(0,CATS.length,...LAW_CATS);
+const KN=k=>(EDITION==='gamecocks'&&{'Homecoming':'Sandstorm','Clear the Yard':'Clear the Cockpit'}[k])||(EDITION==='law'&&{'Homecoming':'Recess','Clear the Yard':'Clear the Docket'}[k])||k;
+const WINV=EDITION==='gamecocks'?['threw','Spurs Up']:EDITION==='law'?['won','the case']:['ran','the Yard'];
 const GAME_CATS=6,GAME_POWER=3,GAME_SPECIAL=8;
 function pickCats(){return shuffle(CATS.map(c=>c[0])).slice(0,GAME_CATS).sort((a,b)=>CATS.findIndex(c=>c[0]===a)-CATS.findIndex(c=>c[0]===b));}
 function build(use){let i=0,id=0;const d=[],on=new Set(use||CATS.map(c=>c[0]));
@@ -638,7 +655,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={'Gamecock Gameday':'Gameday','Carolina Campus':'Campus','Carolina History':'History','Gamecock Champions':'Champions','Gamecock Legends':'Legends','Gamecock Spirit':'Spirit','Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+const SHORT={'Rutgers Law History':'History','The MSP':'MSP','Rutgers Law Legends':'Legends','Rutgers Law Clinics':'Clinics','Law School Life':'1L Life','Legal Latin':'Latin','Gamecock Gameday':'Gameday','Carolina Campus':'Campus','Carolina History':'History','Gamecock Champions':'Champions','Gamecock Legends':'Legends','Gamecock Spirit':'Spirit','Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
 function fitFace(t){const ws=t.split(/\s+/);let best={k:0,lines:[t]};
   const split=(L)=>{if(L===1)return [ws.join(' ')];let bestL=null,bm=1e9;
     const rec=(i,acc)=>{if(acc.length===L-1){const l=acc.concat([ws.slice(i).join(' ')]);if(!l[l.length-1]||l.some(x=>x.length<=2))return;const m=Math.max(...l.map(x=>x.length));if(m<bm){bm=m;bestL=l;}return;}
@@ -705,9 +722,9 @@ small:["Bet.","That's it?","Cool. Cool cool cool."],
 deflect:["Not today!","Return to sender!","Nope. All yours.","Wrong address!"],
 targeted:["Really?","Why me?!","Oh, it's personal now.","I'ma remember that."],
 skipped:["Wow. Okay.","Sit down? ME?","Rude.","I'll be back."],
-home:EDITION==='gamecocks'?["Game! Cocks!","Run it back!","Sandstorm!"]:["It's homecoming, baby!","Run it back!","My yard!"],
+home:EDITION==='gamecocks'?["Game! Cocks!","Run it back!","Sandstorm!"]:EDITION==='law'?["Recess!","Order in the court!","Run it back!"]:["It's homecoming, baby!","Run it back!","My yard!"],
 wrong:["Study up!","Go read a book!","Do you even know your history?","Whew. Not even close."],
-last:[EDITION==='gamecocks'?"Spurs up!":"YARD!","One card left!","Y'all better hurry."],
+last:[EDITION==='gamecocks'?"Spurs up!":EDITION==='law'?"Closing argument!":"YARD!","One card left!","Y'all better hurry."],
 rollcall:["Present!","Here!","Who called roll?"]};
 let talkUntil=0;
 function talk(p,key,delay=1500){if(!talkOn)return;const now=Date.now();if(now<talkUntil)return;talkUntil=now+delay+2600;const l=TALK[key];const line=l[Math.floor(Math.random()*l.length)];setTimeout(()=>{if(S&&!S.over){bubble(p,line,2500);render();}},delay);}
@@ -949,7 +966,7 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
   const end=$('end');
   if(w===0&&!S.won){S.won=true;const cols=['#F5B323','#9E1B32','#1F4FD1','#1E8C45','#FFF7E6'];
     const conf=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*5)]};animation-duration:${(2.2+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`).join('');
-    const wv=document.createElement('div');wv.className='win';wv.setAttribute('role','dialog');wv.setAttribute('aria-label',(EDITION==='gamecocks'?'You threw Spurs Up':'You ran the Yard'));
+    const wv=document.createElement('div');wv.className='win';wv.setAttribute('role','dialog');wv.setAttribute('aria-label',('You '+WINV.join(' ')));
     wv.innerHTML=`${conf}<div class="zero">0</div><div class="zl">CARDS LEFT</div><div class="wav">${AV[0][2]?avImg(AV[0][2]+'_hap',120):avHTML(0)}</div><div class="run" style="font-size:${Math.min(58,Math.floor(680/(Math.max(myName().length,3)+4)))}px">${myName()?esc(myName()).toUpperCase()+' '+WINV[0].toUpperCase():'YOU '+WINV[0].toUpperCase()}<br><b>${WINV[1].toUpperCase()}</b></div><div class="tap">Tap to see the scores</div>`;
     document.body.appendChild(wv);let gone=false;const next=()=>{if(gone)return;gone=true;wv.remove();S.over=false;finish(w);};
     wv.onclick=next;setTimeout(next,4500);return;}
@@ -991,7 +1008,13 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     sw('.wtitle','SPURS','UP');sw('.ihc','SPURS','UP');{const wt=document.querySelector('.wtag');if(wt)wt.lastElementChild.textContent='to throw Spurs Up.';}
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Gamecocks Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#73000A');});
-    document.title='Spurs Up: The Gamecocks Card Game';{const wi=document.querySelector('#wcard img');if(wi)wi.src='art/gc_poster.jpg';const ii=$('iimg');if(ii)ii.src='art/gc_poster.jpg';}}}catch(e){}
+    document.title='Spurs Up: The Gamecocks Card Game';{const wi=document.querySelector('#wcard img');if(wi)wi.src='art/gc_poster.jpg';const ii=$('iimg');if(ii)ii.src='art/gc_poster.jpg';}}
+  if(EDITION==='law'){document.body.classList.add('law');
+    const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
+    sw('.wtitle',"THE PEOPLE'S",'ELECTRIC');sw('.ihc',"THE PEOPLE'S",'ELECTRIC');{const wt=document.querySelector('.wtag');if(wt)wt.lastElementChild.textContent='to win the case.';}
+    const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Rutgers Law Card Game';
+    document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#CC0033');});
+    document.title="The People's Electric: The Rutgers Law Card Game";{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/law_poster.jpg';wi.alt='Scales of justice with a lightning bolt';}const ii=$('iimg');if(ii)ii.src='art/law_poster.jpg';}}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
@@ -1025,13 +1048,13 @@ const dSeed=()=>'yard|'+ED+'|'+today();
 const dKey=ds=>'yardDaily_'+ED+'_'+ds;
 const dGet=ds=>{try{return JSON.parse(store(dKey(ds))||'null')}catch(e){return null}};
 const dSet=(ds,v)=>store(dKey(ds),JSON.stringify(v));
-const EDNAME={kappa:'IN THE KUT',howard:'HOWARD UNIVERSITY',gamecocks:'SPURS UP'}[EDITION]||'HBCU HOMECOMING';
-const EDURL='https://ericnextstep.github.io/HBCU-Homecoming/'+(['kappa','howard','gamecocks'].includes(EDITION)?EDITION+'/':'')+'#daily';
+const EDNAME={kappa:'IN THE KUT',howard:'HOWARD UNIVERSITY',gamecocks:'SPURS UP',law:"THE PEOPLE'S ELECTRIC"}[EDITION]||'HBCU HOMECOMING';
+const EDURL='https://ericnextstep.github.io/HBCU-Homecoming/'+({kappa:'kappa/',howard:'howard/',gamecocks:'gamecocks/',law:'rutgers-law/'}[EDITION]||'')+'#daily';
 function dFix(ds){const r=dGet(ds);if(r&&r.status==='started'&&!(S&&S.daily===ds&&!S.over)){const n={status:'done',win:false,dnf:true};dSet(ds,n);return n;}return r;}
 function streak(){let n=0;const d=new Date();for(let i=0;i<730;i++){const ds=ymd(d);const r=dFix(ds);d.setDate(d.getDate()-1);if(i===0&&!r)continue;if(r&&r.win)n++;else break;}return n;}
 function dailyLbl(){const el=$('dailyLbl');if(!el)return;const r=dFix(today()),st=streak();el.innerHTML=`Daily Deal #${dayNo()}${r||st?`<small>${r?'<b>Done ✓</b>':'Play today'}${st?` · 🔥${st}`:''}</small>`:''}`;}
 function bragText(r){const ord=['1st','2nd','3rd','4th'],med=['🏆','🥈','🥉','4️⃣'];
-  const line=!r?'':r.dnf?'🚪 Left the table':r.ran?`🏆 ${EDITION==='gamecocks'?'Threw Spurs Up':'Ran the Yard'} in ${r.turns} turns`:r.win?`🏆 Won with ${r.pts} pts left`:`${med[r.rank]} Finished ${ord[r.rank]} · ${r.pts} pts left`;
+  const line=!r?'':r.dnf?'🚪 Left the table':r.ran?`🏆 ${WINV[0][0].toUpperCase()+WINV[0].slice(1)+' '+WINV[1]} in ${r.turns} turns`:r.win?`🏆 Won with ${r.pts} pts left`:`${med[r.rank]} Finished ${ord[r.rank]} · ${r.pts} pts left`;
   return `${EDNAME} · Daily Deal #${dayNo()}\n${line}\n🔥 Streak: ${streak()}\nBeat that: ${EDURL}`;}
 function shareDaily(r){const t=bragText(r);
   if(navigator.share){navigator.share({text:t}).catch(()=>{});return;}
@@ -1063,11 +1086,11 @@ function showGuide(done){
   const g=$('guide');const ex=(o,w=96)=>cardHTML(o,w,'tabindex="-1"');
   const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:CATS[0][0],id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
-  const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks';
+  const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks',L=EDITION==='law';
   const slides=[
-    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':GC?'Sandstorm':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p><p><b>Card too small?</b> Press and hold it to see it bigger.</p>`],
-    ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':H?'Ooh La La!':GC?'Cocky':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H?'Each tile is its own category, so a '+(K?'Founders':'Showtime')+' card only matches '+(K?'Founders':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
-    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':H?'Rankin Chapel':GC?'The Horseshoe':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':H?'Showtime':GC?'Gamecock Spirit':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
+    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':GC?'Sandstorm':L?'Cold Call':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':L?'Elizabeth Warren':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p><p><b>Card too small?</b> Press and hold it to see it bigger.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':H?'Ooh La La!':GC?'Cocky':L?'Habeas Corpus':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':L?'Pro Bono':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':L?'Legal Latin':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H?'Each tile is its own category, so a '+(K?'Founders':'Showtime')+' card only matches '+(K?'Founders':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
+    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':H?'Rankin Chapel':GC?'The Horseshoe':L?'Moot Court':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':H?'Showtime':GC?'Gamecock Spirit':L?'Legal Latin':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
     ['Draw, stack, win',`<p>Nothing to play? Tap the deck. A wrong card costs you a draw.</p><p>+2 stacks on +2, and +4 stacks on either. Nothing to stack? You take them all.</p><p>Empty your hand to win. If moves run out, the lowest score wins.</p>`]];
