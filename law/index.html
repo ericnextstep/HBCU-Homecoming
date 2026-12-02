@@ -627,10 +627,10 @@ const GAMECOCK_CATS=[
 ['Gamecock Spirit',['Cocky','Sir Big Spur','Garnet & Black','Spurs Up','Mighty Sound of the Southeast','Magic Box']]];
 if(EDITION==='gamecocks')CATS.splice(0,CATS.length,...GAMECOCK_CATS);
 const LAW_CATS=[
-['Rutgers Law History',['1908','Oldest in NJ','Newark','Camden','2015 Merger',"People's Electric"]],
-['The MSP',['1968','Newark Rebellion','2,500 Alumni','MSP50','Alumni Mentoring','Camden MSP']],
+['Rutgers Law History',['1908',"People's Electric",'1968 MSP','Newark Rebellion','MSP50','2015 Merger']],
+['Landmark Cases',['Marbury v. Madison','Brown v. Board','Miranda v. Arizona','Gideon v. Wainwright','Loving v. Virginia','Plessy v. Ferguson']],
 ['Rutgers Law Legends',['Ruth Bader Ginsburg','Arthur Kinoy','Elizabeth Warren','Esther Salas','Zahid Quraishi','Wade Henderson']],
-['Rutgers Law Clinics',['Child Advocacy','Civil Justice','Immigrant Justice','Intellectual Property','International Human Rights','RBG Clinic']],
+['Rutgers Law Clinics',['Child Advocacy','Civil Justice','Immigrant Justice','Domestic Violence','Constitutional Rights','Entrepreneurship']],
 ['Law School Life',['1L','Cold Call','Moot Court','Law Review','Outline','Bar Exam']],
 ['Legal Latin',['Habeas Corpus','Pro Bono','Stare Decisis','Mens Rea','Voir Dire','Res Judicata']]];
 if(EDITION==='law')CATS.splice(0,CATS.length,...LAW_CATS);
@@ -657,7 +657,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clear the Yard':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={'Rutgers Law History':'History','The MSP':'MSP','Rutgers Law Legends':'Legends','Rutgers Law Clinics':'Clinics','Law School Life':'1L Life','Legal Latin':'Latin','Gamecock Gameday':'Gameday','Carolina Campus':'Campus','Carolina History':'History','Gamecock Champions':'Champions','Gamecock Legends':'Legends','Gamecock Spirit':'Spirit','Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
+const SHORT={'Rutgers Law History':'History','Landmark Cases':'Cases','Rutgers Law Legends':'Legends','Rutgers Law Clinics':'Clinics','Law School Life':'1L Life','Legal Latin':'Latin','Gamecock Gameday':'Gameday','Carolina Campus':'Campus','Carolina History':'History','Gamecock Champions':'Champions','Gamecock Legends':'Legends','Gamecock Spirit':'Spirit','Howard Landmarks':'Landmarks','Howard History':'History','Howard Homecoming':'Homecoming','Kappa Founders':'Founders','Famous Kappas':'Famous Kappas','Kappa Officers':'Officers','Kappa History':'History','Kappa Service':'Service','Kappa Lingo':'Lingo','HBCU Bands':'Bands','HBCU Classics':'Classics','HBCU Mascots':'Mascots','Famous HBCU Alumni':'Alumni','HBCU Dance Lines':'Dance Lines','HBCU on Screen':'On Screen','HBCU Landmarks':'Landmarks','HBCU Towns':'Towns','HBCU Schools':'Schools','Homecoming Weekend':'Homecoming Weekend','Alpha Phi Alpha':'ΑΦΑ','Alpha Kappa Alpha':'ΑΚΑ','Kappa Alpha Psi':'ΚΑΨ','Omega Psi Phi':'ΩΨΦ','Delta Sigma Theta':'ΔΣΘ','Phi Beta Sigma':'ΦΒΣ','Zeta Phi Beta':'ΖΦΒ','Sigma Gamma Rho':'ΣΓΡ','Iota Phi Theta':'ΙΦΘ'};
 function fitFace(t){const ws=t.split(/\s+/);let best={k:0,lines:[t]};
   const split=(L)=>{if(L===1)return [ws.join(' ')];let bestL=null,bm=1e9;
     const rec=(i,acc)=>{if(acc.length===L-1){const l=acc.concat([ws.slice(i).join(' ')]);if(!l[l.length-1]||l.some(x=>x.length<=2))return;const m=Math.max(...l.map(x=>x.length));if(m<bm){bm=m;bestL=l;}return;}
@@ -844,10 +844,14 @@ function botTurn(){
   flyDraw(p,1,()=>{if(S.over)return;const d=draw(p,1);if(S.over)return;render();
     if(d[0]&&canPlay(d[0])){timer=setTimeout(()=>go(d[0]),600);}
     else{S.turns[p]++;flash(p,'Drew 1');timer=setTimeout(()=>endTurn(),700);}});}
-function why(c){
-  if(c.t==='base')return `${c.img?'That hand sign':c.pic?'That picture':c.face} is ${c.cat}.`;
-  if(c.t==='power')return `That ${c.kind} doesn't fit.`;
-  return `${c.kind} can't go on a draw stack.`;}
+function why(c){const m=S.match||{},sn=k=>SHORT[k]||k,cn=k=>COL[k]?COL[k].name:'';
+  const what=c.t==='base'?`${c.img?'That hand sign':c.pic?'That picture':c.face} is ${sn(c.cat)}.`:`That ${KN(c.kind)} is ${sn(c.cat)}.`;
+  let need;
+  if(m.mode==='cat')need=`a ${sn(m.cat)} card`;
+  else if(m.mode==='color')need=`a ${cn(m.color)} card`;
+  else if(m.kind)need=`a ${sn(m.cat)} card or another ${KN(m.kind)}`;
+  else need=`a ${cn(m.color)} card or a ${sn(m.cat)} card`;
+  return `${what} You needed ${need}. Draw 1.`;}
 function tapCard(id){
   if(S.over||S.cur!==0||S.phase!=='play'||S.busy)return;
   const c=S.hands[0].find(x=>x.id===id);if(!c)return;
@@ -859,7 +863,7 @@ function doPlay(c){
   if(!canPlay(c)){
     if(S.drew){flash(0,'Wrong move!',true);keep();return;}
     if(S.stack.n>0){toast('Only a +card or Return to Sender can go on a draw stack.');return;}
-    flash(0,'Wrong move!',true);talk(1+Math.floor(Math.random()*3),'wrong');penaltyDraw();return;}
+    flash(0,'Wrong move!',true);toast(why(c),4500);talk(1+Math.floor(Math.random()*3),'wrong');penaltyDraw();return;}
   if(CALLS.includes(c.kind))return askCall(c);
   if(c.kind==='Called Out')return askTarget(c);
   animatePlay(0,c,()=>play(0,c));}
