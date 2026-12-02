@@ -484,8 +484,13 @@ body.gamecocks .ihc span:last-child{margin-left:.2em}
 body.gamecocks .ihc span{font-size:clamp(64px,19vw,120px)!important}
 body.gamecocks #start,body.gamecocks .intro{background:#141012}
 .welcome .wcard{flex:1 1 0!important;height:auto!important;min-height:110px;max-height:min(440px,52svh);width:auto;margin:2px 0}
-.startbar .dailyb{width:100%;max-width:360px;min-height:44px;font-size:20px;border-color:var(--mg)!important;color:var(--cr)}
+.startbar .srow{display:flex;gap:10px;width:100%;max-width:360px}
+.startbar .srow>.btn{flex:1;min-width:0;padding:0 10px}
+.startbar .dailyb{min-height:52px;font-size:19px;line-height:1.05;border-color:var(--mg)!important;color:var(--cr)}
+.startbar .srow .me-pick{flex:none;min-height:52px;padding:4px 12px 4px 4px}
+@media(max-height:640px){.wtag{display:none!important}}
 .startbar .dailyb b{color:var(--mg);font-weight:800}
+.startbar .dailyb small{display:block;font:600 12px Inter,sans-serif;font-style:normal;color:var(--mute);margin-top:2px}
 .brag{white-space:pre-wrap;font:600 15px/1.5 Inter,sans-serif;background:#F2EEE6;color:#202124;border-radius:12px;padding:12px 14px;margin:8px 0;text-align:left}
 .sheetbtns{display:flex;gap:10px;margin-top:14px}
 .sheetbtns .btn{flex:1}
@@ -522,9 +527,8 @@ body.gamecocks #start,body.gamecocks .intro{background:#141012}
   </div>
   <div class="startbar">
     <button class="btn play" id="playBtn" type="button">Play</button>
-    <button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button>
-    <div style="display:flex;gap:10px"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
-    <button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button>
+    <div class="srow"><button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button><button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button></div>
+    <div class="srow"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
     <p>You vs. 3 players from campus · 6 categories a game · lowest score wins</p>
   </div>
 </div>
@@ -1025,7 +1029,7 @@ const EDNAME={kappa:'IN THE KUT',howard:'HOWARD UNIVERSITY',gamecocks:'SPURS UP'
 const EDURL='https://ericnextstep.github.io/HBCU-Homecoming/'+(['kappa','howard','gamecocks'].includes(EDITION)?EDITION+'/':'')+'#daily';
 function dFix(ds){const r=dGet(ds);if(r&&r.status==='started'&&!(S&&S.daily===ds&&!S.over)){const n={status:'done',win:false,dnf:true};dSet(ds,n);return n;}return r;}
 function streak(){let n=0;const d=new Date();for(let i=0;i<730;i++){const ds=ymd(d);const r=dFix(ds);d.setDate(d.getDate()-1);if(i===0&&!r)continue;if(r&&r.win)n++;else break;}return n;}
-function dailyLbl(){const el=$('dailyLbl');if(!el)return;const r=dFix(today()),st=streak();el.innerHTML=`Daily Deal #${dayNo()}${r?' · <b>Done ✓</b>':''}${st?` · 🔥${st}`:''}`;}
+function dailyLbl(){const el=$('dailyLbl');if(!el)return;const r=dFix(today()),st=streak();el.innerHTML=`Daily Deal #${dayNo()}${r||st?`<small>${r?'<b>Done ✓</b>':'Play today'}${st?` · 🔥${st}`:''}</small>`:''}`;}
 function bragText(r){const ord=['1st','2nd','3rd','4th'],med=['🏆','🥈','🥉','4️⃣'];
   const line=!r?'':r.dnf?'🚪 Left the table':r.ran?`🏆 ${EDITION==='gamecocks'?'Threw Spurs Up':'Ran the Yard'} in ${r.turns} turns`:r.win?`🏆 Won with ${r.pts} pts left`:`${med[r.rank]} Finished ${ord[r.rank]} · ${r.pts} pts left`;
   return `${EDNAME} · Daily Deal #${dayNo()}\n${line}\n🔥 Streak: ${streak()}\nBeat that: ${EDURL}`;}
