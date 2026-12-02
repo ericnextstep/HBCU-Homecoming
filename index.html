@@ -649,7 +649,7 @@ function cardHTML(c,w,extra=''){
   return `<button type="button" class="lc" style="${st};--b:${b}" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}${shp(c.color)}${mid}</button>`;}
 
 let S,timer=null,toastT=null,flashT={};
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2300);}
+function toast(m,ms=2300){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 const FACE_FILES=ROSTER.map(r=>r[2]);
 const FACE=(f,m)=>{const i=FACE_FILES.indexOf(f);if(i<0)return false;return !!FSUF[m];};
 const FSUF={surprise:'sur',frustration:'fru',happy:'hap'};
@@ -732,6 +732,7 @@ function draw(p,n){const got=[];
 function next(skip){let p=S.cur;for(let i=0;i<=skip;i++)p=(p+S.dir+4)%4;return p;}
 function endTurn(skip=0){if(S.over)return;S.cur=next(skip);startTurn();}
 function startTurn(){clearTimeout(idleT);if(S.over)return;
+  if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over)toast('👆 Card too small? Press and hold it to see it bigger.',4500);},600);}
   
   if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),1500);return;}
   if(S.moves<=0){finish(null);return;}
@@ -1019,7 +1020,7 @@ function showGuide(done){
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks';
   const slides=[
-    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':GC?'Sandstorm':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p>`],
+    ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:K?'Nupe':H?'The Mecca':GC?'Sandstorm':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p><p><b>Card too small?</b> Press and hold it to see it bigger.</p>`],
     ['Or match the category',`<div class="gcards">${ex({t:'base',face:K?'Polemarch':H?'Ooh La La!':GC?'Cocky':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H?'Each tile is its own category, so a '+(K?'Founders':'Showtime')+' card only matches '+(K?'Founders':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
     ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:K?'Guide Right':H?'Rankin Chapel':GC?'The Horseshoe':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:K?'Kappa Officers':H?'Showtime':GC?'Gamecock Spirit':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
@@ -1083,7 +1084,7 @@ function vsThenPlay(){
   vsT.push(setTimeout(()=>{v.classList.remove('show');newGame();},t+1100));}
 
 let pvT=null,pvOn=false;
-function pvShow(id){const c=S&&S.hands[0].find(x=>x.id===id);if(!c)return;pvOn=true;const o=document.createElement('div');o.id='pv';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}
+function pvShow(id){const c=S&&S.hands[0].find(x=>x.id===id);if(!c)return;pvOn=true;const o=document.createElement('div');o.id='pv';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);store('yardHeld','1');try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}
 function pvHide(){clearTimeout(pvT);const o=$('pv');if(o)o.remove();}
 $('hand').addEventListener('pointerdown',e=>{const b=e.target.closest('.lc');if(!b)return;pvOn=false;clearTimeout(pvT);pvT=setTimeout(()=>pvShow(+b.dataset.id),380);});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$('hand').addEventListener(t,pvHide));
