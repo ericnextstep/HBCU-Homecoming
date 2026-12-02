@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HBCU Homecoming: The Card Game - Play v10.7</title>
+<title>HBCU Homecoming: The Card Game</title>
+<meta name="description" content="Play your cards to run the Yard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HBCU Homecoming: The Card Game">
+<meta property="og:description" content="Play your cards to run the Yard.">
+<meta property="og:image" content="https://ericnextstep.github.io/HBCU-Homecoming/art/og/main.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ericnextstep.github.io/HBCU-Homecoming/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ericnextstep.github.io/HBCU-Homecoming/art/og/main.jpg">
+<meta name="theme-color" content="#1F2125">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Homecoming">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: homecoming game night, loud and warm
@@ -452,10 +469,10 @@ body.howard #start,body.howard .intro{background:#16243F}
 body.howard .lc.back .bk{background-image:url(art/hu_back.jpg)}
 #pv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,12,.55);pointer-events:none;animation:wfade .12s both}#pv .lc{box-shadow:0 24px 50px rgba(0,0,0,.6)}
 #hand .lc{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-body.gamecocks .wtitle span:first-child{font-size:clamp(26px,min(10vw,6svh),50px);color:#F4F1EA}
-body.gamecocks .wtitle span:last-child{font-size:clamp(40px,min(15vw,9svh),80px);color:#F4F1EA}
-body.gamecocks .ihc span:first-child{font-size:clamp(34px,11vw,64px);color:#F4F1EA}
-body.gamecocks .ihc span:last-child{font-size:clamp(52px,17vw,96px);color:#F4F1EA}
+body.gamecocks .wtitle span{color:#F4F1EA}
+body.gamecocks .wtitle span:last-child{color:#C8102E}
+body.gamecocks .ihc span{color:#F4F1EA}
+body.gamecocks .ihc span:last-child{color:#C8102E}
 body.gamecocks .wcard{border-color:#73000A!important}
 body.gamecocks .wtag span:last-child{color:#F4F1EA}
 body.gamecocks #start,body.gamecocks .intro{background:#141012}
@@ -579,6 +596,8 @@ const GAMECOCK_CATS=[
 ['Gamecock Legends',['Dawn Staley','Steve Spurrier','Ray Tanner',"A'ja Wilson",'George Rogers','Marcus Lattimore']],
 ['Gamecock Spirit',['Cocky','Sir Big Spur','Garnet & Black','Spurs Up','Mighty Sound of the Southeast','Magic Box']]];
 if(EDITION==='gamecocks')CATS.splice(0,CATS.length,...GAMECOCK_CATS);
+const KN=k=>(EDITION==='gamecocks'&&{'Homecoming':'Sandstorm','Clear the Yard':'Clear the Cockpit'}[k])||k;
+const WINV=EDITION==='gamecocks'?['threw','Spurs Up']:['ran','the Yard'];
 const GAME_CATS=6,GAME_POWER=3,GAME_SPECIAL=8;
 function pickCats(){return shuffle(CATS.map(c=>c[0])).slice(0,GAME_CATS).sort((a,b)=>CATS.findIndex(c=>c[0]===a)-CATS.findIndex(c=>c[0]===b));}
 function build(use){let i=0,id=0;const d=[],on=new Set(use||CATS.map(c=>c[0]));
@@ -612,11 +631,11 @@ function cardHTML(c,w,extra=''){
   const st=typeof w==='number'?`--w:${w}px`:`--w:${w}`;
   if(!c)return `<div class="lc back" style="${st};--b:#F4B223"><span class="bk"></span></div>`;
   const pts=`<span class="pt">${PTS[c.t]}</span>`;
-  if(c.t==='special')return `<button type="button" class="lc sp" style="${st};--b:#F4B223" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}${c.called?`<span class="pcat">${esc(SHORT[c.called]||c.called)}</span><span class="ppill">${esc(c.g)} ${esc(c.kind)}</span>`:`<span class="gl">${esc(c.g)}</span><span class="pw">${esc(c.kind)}</span>`}</button>`;
-  if(c.t==='power')return `<button type="button" class="lc pwc" style="${st};--b:#8E9097" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}<span class="pcat">${esc(SHORT[c.cat]||c.cat)}</span>${(()=>{const t=c.kind+(c.kind==='Pop Quiz'?' +2':'');return `<span class="ppill" style="--pk:${Math.min(.11,.96/t.length).toFixed(3)}">${esc(t)}</span>`})()}</button>`;
+  if(c.t==='special')return `<button type="button" class="lc sp" style="${st};--b:#F4B223" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}${c.called?`<span class="pcat">${esc(SHORT[c.called]||c.called)}</span><span class="ppill">${esc(c.g)} ${esc(KN(c.kind))}</span>`:`<span class="gl">${esc(c.g)}</span><span class="pw">${esc(KN(c.kind))}</span>`}</button>`;
+  if(c.t==='power')return `<button type="button" class="lc pwc" style="${st};--b:#8E9097" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}<span class="pcat">${esc(SHORT[c.cat]||c.cat)}</span>${(()=>{const t=KN(c.kind)+(c.kind==='Pop Quiz'?' +2':'');return `<span class="ppill" style="--pk:${Math.min(.11,.96/t.length).toFixed(3)}">${esc(t)}</span>`})()}</button>`;
   const b=COL[c.color].hex;
   let mid;
-  if(false)mid=`<svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${c.color==='G'?'#C88A06':b}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${ICO[c.kind]}</g></svg><span class="pw">${esc(c.kind)}${c.kind==='Pop Quiz'?' +2':''}</span>`;
+  if(false)mid=`<svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="${c.color==='G'?'#C88A06':b}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">${ICO[c.kind]}</g></svg><span class="pw">${esc(KN(c.kind))}${c.kind==='Pop Quiz'?' +2':''}</span>`;
   else if(c.img)mid=`<span class="hsw pic hs"><img src="art/${c.img}_flat.jpg" alt=""></span>`;
   else if(c.pic)mid=`<span class="hsw pic"><img src="art/${c.pic}.jpg" alt=""></span>`;
   else{const f=fitFace(c.face);mid=`<span class="tx" style="--k:${f.k.toFixed(3)}">${f.lines.map(esc).join('<br>')}</span>`;}
@@ -665,9 +684,9 @@ small:["Bet.","That's it?","Cool. Cool cool cool."],
 deflect:["Not today!","Return to sender!","Nope. All yours.","Wrong address!"],
 targeted:["Really?","Why me?!","Oh, it's personal now.","I'ma remember that."],
 skipped:["Wow. Okay.","Sit down? ME?","Rude.","I'll be back."],
-home:["It's homecoming, baby!","Run it back!","My yard!"],
+home:EDITION==='gamecocks'?["Game! Cocks!","Run it back!","Sandstorm!"]:["It's homecoming, baby!","Run it back!","My yard!"],
 wrong:["Study up!","Go read a book!","Do you even know your history?","Whew. Not even close."],
-last:["YARD!","One card left!","Y'all better hurry."],
+last:[EDITION==='gamecocks'?"Spurs up!":"YARD!","One card left!","Y'all better hurry."],
 rollcall:["Present!","Here!","Who called roll?"]};
 let talkUntil=0;
 function talk(p,key,delay=1500){if(!talkOn)return;const now=Date.now();if(now<talkUntil)return;talkUntil=now+delay+2600;const l=TALK[key];const line=l[Math.floor(Math.random()*l.length)];setTimeout(()=>{if(S&&!S.over){bubble(p,line,2500);render();}},delay);}
@@ -731,13 +750,13 @@ function play(p,c,choice,target){
     if(c.kind==='Sit Down'){skip=1;const v=next(0);say=sk(v);flash(v,'Sat down!',true);satDown(v);talk(v,'skipped');splash('X','Sit down');}
     if(c.kind==='Pop Quiz'){if(!S.stack.n){S.stack.from=p;S.stack.k=0;}S.stack.k=(S.stack.k||0)+1;S.stack.sentBy=p;S.stack.n+=2;S.stack.top='Pop Quiz';say=S.stack.n>2?`+2 stacked. Draw ${S.stack.n}`:'Next player draws 2 or stacks';}
     if(c.kind==='Roll Call'){say=p===0?'Everyone else draws 1':`Everyone but ${who} draws 1`;talk([0,1,2,3].filter(o=>o!==p)[Math.floor(Math.random()*3)],'rollcall');if(p!==0)buzz('draw');for(let o=0;o<4;o++)if(o!==p){draw(o,1);flash(o,'+1',true);flyDraw(o,1);}}
-    if(c.kind==='Clear the Yard'){const out=hand.filter(x=>x.t!=='special'&&x.cat===c.cat);for(const x of out)hand.splice(hand.indexOf(x),1);S.discard.splice(S.discard.length-1,0,...out);splash('×'+(out.length+1),'Clear the yard');if(out.length)react(p,'happy',400);say=`${out.length+1} card${out.length?'s':''} cleared`;}
+    if(c.kind==='Clear the Yard'){const out=hand.filter(x=>x.t!=='special'&&x.cat===c.cat);for(const x of out)hand.splice(hand.indexOf(x),1);S.discard.splice(S.discard.length-1,0,...out);splash('×'+(out.length+1),KN('Clear the Yard'));if(out.length)react(p,'happy',400);say=`${out.length+1} card${out.length?'s':''} cleared`;}
   } else {
     if(CALLS.includes(c.kind)){S.match=choice.type==='cat'?{mode:'cat',cat:choice.val,color:null,kind:null}:{mode:'color',color:choice.val,cat:null,kind:null};}
     if(c.kind==='Final Exam'){if(!S.stack.n){S.stack.from=p;S.stack.k=0;}S.stack.k=(S.stack.k||0)+1;S.stack.sentBy=p;S.stack.n+=4;S.stack.top='Final Exam';say=S.stack.n>4?`+4 stacked. Draw ${S.stack.n}`:'Next player draws 4 or stacks';}
     if(c.kind==='New Direction'){S.dir*=-1;say='Direction reversed';}
     if(c.kind==='Takeover'){skip=1;const v=next(0);say=sk(v);flash(v,'Sat down!',true);satDown(v);talk(v,'skipped',1500);splash('X','Takeover');}
-    if(c.kind==='Homecoming'){again=true;const others=[0,1,2,3].filter(o=>o!==p);satDown(others);others.forEach(o=>flash(o,'Sat down!',true));say=p===0?'Everyone skipped. Go again, any card':`Everyone skipped. ${who} goes again`;splash('♛','Homecoming');talk(p,'home',1500);}
+    if(c.kind==='Homecoming'){again=true;const others=[0,1,2,3].filter(o=>o!==p);satDown(others);others.forEach(o=>flash(o,'Sat down!',true));say=p===0?'Everyone skipped. Go again, any card':`Everyone skipped. ${who} goes again`;splash('♛',KN('Homecoming'));talk(p,'home',1500);}
     if(c.kind==='Return to Sender'){if(S.stack.n>0){let t=S.stack.from;if(t===p)t=S.stack.sentBy;if(t===undefined||t===p)t=(p-S.dir+4)%4;S.stack.sentBy=p;jumpTo=t;S.stack.back=true;}say=S.stack.n>0?`Draw ${S.stack.n} passed on`:'Turn passed';if(S.stack.n>0)splash('⤺','Sent back');if(S.stack.n>0)talk(p,'deflect');}
     if(c.kind==='Called Out'){if(target===0)buzz('draw');S.skipNext.push(target);talk(target,'targeted');draw(target,2);flyDraw(target,2,()=>react(target,'frustration'));flash(target,'+2',true);splash('+2','Called out: '+NAMES[target]);say=target===0?'You draw 2':NAMES[target]+' draws 2';}
   }
@@ -905,8 +924,8 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
   const end=$('end');
   if(w===0&&!S.won){S.won=true;const cols=['#F5B323','#9E1B32','#1F4FD1','#1E8C45','#FFF7E6'];
     const conf=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*5)]};animation-duration:${(2.2+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`).join('');
-    const wv=document.createElement('div');wv.className='win';wv.setAttribute('role','dialog');wv.setAttribute('aria-label','You ran the Yard');
-    wv.innerHTML=`${conf}<div class="zero">0</div><div class="zl">CARDS LEFT</div><div class="wav">${AV[0][2]?avImg(AV[0][2]+'_hap',120):avHTML(0)}</div><div class="run" style="font-size:${Math.min(58,Math.floor(680/(Math.max(myName().length,3)+4)))}px">${myName()?esc(myName()).toUpperCase()+' RAN':'YOU RAN'}<br><b>THE YARD</b></div><div class="tap">Tap to see the scores</div>`;
+    const wv=document.createElement('div');wv.className='win';wv.setAttribute('role','dialog');wv.setAttribute('aria-label',(EDITION==='gamecocks'?'You threw Spurs Up':'You ran the Yard'));
+    wv.innerHTML=`${conf}<div class="zero">0</div><div class="zl">CARDS LEFT</div><div class="wav">${AV[0][2]?avImg(AV[0][2]+'_hap',120):avHTML(0)}</div><div class="run" style="font-size:${Math.min(58,Math.floor(680/(Math.max(myName().length,3)+4)))}px">${myName()?esc(myName()).toUpperCase()+' '+WINV[0].toUpperCase():'YOU '+WINV[0].toUpperCase()}<br><b>${WINV[1].toUpperCase()}</b></div><div class="tap">Tap to see the scores</div>`;
     document.body.appendChild(wv);let gone=false;const next=()=>{if(gone)return;gone=true;wv.remove();S.over=false;finish(w);};
     wv.onclick=next;setTimeout(next,4500);return;}
   end.innerHTML=`<div class="big">Your score</div><div class="num" id="cnt">00</div><button class="link" type="button" data-skip>Tap to skip</button>`;
@@ -915,7 +934,7 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
   const tick=setInterval(()=>{v=Math.min(mine,v+step);const el=$('cnt');if(el)el.textContent=pad(v);if(v>=mine){clearInterval(tick);setTimeout(board,700);}},40);
   let shown=false;
   function board(){if(shown)return;shown=true;clearInterval(tick);
-    end.innerHTML=`<div class="big" style="font-size:38px;white-space:nowrap">${w===0?(myName()?esc(myName())+' ran the Yard':'You ran the Yard'):myRank===0?(myName()?esc(myName())+' wins!':'You win!'):w!==null&&w!==undefined?NAMES[w]+' ran the Yard':S.moves<=0?'Out of moves':'Deck empty'}</div><div class="num" style="font-size:96px">${ord[myRank]}</div>
+    end.innerHTML=`<div class="big" style="font-size:38px;white-space:nowrap">${w===0?(myName()?esc(myName())+' '+WINV.join(' '):'You '+WINV.join(' ')):myRank===0?(myName()?esc(myName())+' wins!':'You win!'):w!==null&&w!==undefined?NAMES[w]+' '+WINV.join(' '):S.moves<=0?'Out of moves':'Deck empty'}</div><div class="num" style="font-size:96px">${ord[myRank]}</div>
 <div class="rows" id="rows">${rows.map((r,i)=>`<div class="row${r.p===0?' me':''}"><span class="rk">${ord[i]}</span>${avHTML(r.p)}<span class="n">${r.p===0?(esc(myName())||'You'):NAMES[r.p]}</span><span class="p">${r.pts} pts</span><span class="d"><span>Base ${r.b}</span><span>Power ${r.pw}</span><span>Wild ${r.sp}</span></span></div>`).join('')}</div>
 <button class="link" type="button" data-det>Details</button>
 <div class="endbtns"><button class="btn" type="button" data-again>Play again</button><button class="btn alt" type="button" data-home>Home</button></div>`;}
@@ -943,10 +962,10 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     document.title='Howard University: The Card Game';}
   if(EDITION==='gamecocks'){document.body.classList.add('gamecocks');
     const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
-    sw('.wtitle','SOUTH CAROLINA','GAMECOCKS');sw('.ihc','SOUTH CAROLINA','GAMECOCKS');
-    const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Card Game';
+    sw('.wtitle','SPURS','UP');sw('.ihc','SPURS','UP');{const wt=document.querySelector('.wtag');if(wt)wt.lastElementChild.textContent='to throw Spurs Up.';}
+    const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Gamecocks Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#73000A');});
-    document.title='South Carolina Gamecocks: The Card Game';}}catch(e){}
+    document.title='Spurs Up: The Gamecocks Card Game';}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
@@ -989,7 +1008,7 @@ function runTour(done){
   show();}
 function showGuide(done){
   const g=$('guide');const ex=(o,w=96)=>cardHTML(o,w,'tabindex="-1"');
-  const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:'HBCU Bands',id:-1},76)}<span>${esc(f)}</span></div>`).join('');
+  const pw=POWER.map(([k,f])=>`<div>${ex({t:'power',kind:k,cat:CATS[0][0],id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const sp=SPECIAL.map(([k,f,n,gl])=>`<div>${ex({t:'special',kind:k,g:gl,id:-1},76)}<span>${esc(f)}</span></div>`).join('');
   const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks';
   const slides=[
