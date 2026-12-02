@@ -506,6 +506,10 @@ body.law .lc.back .bk{background-image:url(art/law_back.jpg)}
 .sheetbtns{display:flex;gap:10px;margin-top:14px}
 .sheetbtns .btn{flex:1}
 .sheetbtns .btn.alt{color:#202124;border-color:#CFC6B6}
+.hand.rookie .lc{opacity:.55;filter:saturate(.7)}
+.hand.rookie .lc.ok{opacity:1;filter:none;box-shadow:0 0 0 3px #F4B223,0 0 18px 4px rgba(244,178,35,.75);animation:rkpulse 1.4s ease-in-out infinite}
+@keyframes rkpulse{50%{box-shadow:0 0 0 3px #F4B223,0 0 26px 8px rgba(244,178,35,.95)}}
+@media(prefers-reduced-motion:reduce){.hand.rookie .lc.ok{animation:none}}
 </style>
 </head>
 <body>
@@ -905,6 +909,7 @@ function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').
       const ring=document.createElement('div');ring.className='slamring';ring.style.left=(pr.left+pr.width/2)+'px';ring.style.top=(pr.top+pr.height/2)+'px';ring.style.width=pw*1.3+'px';ring.style.height=pr.height*1.3+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),600);
       o.animate([{background:'rgba(8,10,12,.25)'},{background:'rgba(8,10,12,0)'}],{duration:250,fill:'forwards'});
       setTimeout(fin,450);};},1250);}
+let rookieOn=(()=>{try{return localStorage.getItem('yardRookie')==='on'}catch(e){return false}})();
 let buzzOn=(()=>{try{return localStorage.getItem('yardBuzz')!=='off'}catch(e){return true}})();
 let hapEl=null;function buzz(kind){if(!buzzOn)return;const pat=kind==='draw'?[60,70,60]:[40];
   try{if(navigator.vibrate){navigator.vibrate(pat);return;}}catch(e){}
@@ -952,12 +957,13 @@ function showRules(){
 <li>Empty your hand to win. If 50 moves run out, or the deck runs out twice, lowest score wins: regular 5, power 20, wild 50.</li></ol>
 <button class="btn" type="button" data-cancel>Got it</button>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});}
 function menu(){
-  openSheet(`<h2>Menu</h2><div class="opts" style="grid-template-columns:1fr"><button class="opt" type="button" data-new>New game</button><button class="opt" type="button" data-home>Back to start</button><button class="opt" type="button" data-rules>How to play</button><button class="opt" type="button" data-tour>How to play (slides)</button><button class="opt" type="button" data-talk>Trash talk: ${talkOn?'On':'Off'}</button><button class="opt" type="button" data-buzz>Vibration: ${buzzOn?'On':'Off'}</button></div>${cancel}`,e=>{
+  openSheet(`<h2>Menu</h2><div class="opts" style="grid-template-columns:1fr"><button class="opt" type="button" data-new>New game</button><button class="opt" type="button" data-home>Back to start</button><button class="opt" type="button" data-rules>How to play</button><button class="opt" type="button" data-tour>How to play (slides)</button><button class="opt" type="button" data-talk>Trash talk: ${talkOn?'On':'Off'}</button><button class="opt" type="button" data-rookie>Rookie mode: ${rookieOn?'On':'Off'}</button><button class="opt" type="button" data-buzz>Vibration: ${buzzOn?'On':'Off'}</button></div>${cancel}`,e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.new!==undefined){closeSheet();vsThenPlay();}
     else if(b.dataset.home!==undefined){closeSheet();clearTimeout(timer);if(S&&S.daily&&!S.recorded){S.recorded=true;dSet(S.daily,{status:'done',win:false,dnf:true});}S&&(S.over=true);DAILY=false;dailyLbl();$('start').classList.remove('hide');}
     else if(b.dataset.rules!==undefined)showRules();
     else if(b.dataset.tour!==undefined){closeSheet();showGuide();}
+    else if(b.dataset.rookie!==undefined){rookieOn=!rookieOn;try{localStorage.setItem('yardRookie',rookieOn?'on':'off');}catch(e){}b.textContent='Rookie mode: '+(rookieOn?'On':'Off');if(S)render();}
     else if(b.dataset.buzz!==undefined){buzzOn=!buzzOn;try{localStorage.setItem('yardBuzz',buzzOn?'on':'off');}catch(e){}b.textContent='Vibration: '+(buzzOn?'On':'Off');if(buzzOn)buzz('turn');}
     else if(b.dataset.talk!==undefined){talkOn=!talkOn;try{localStorage.setItem('yardTalk',talkOn?'on':'off');}catch(e){}b.textContent='Trash talk: '+(talkOn?'On':'Off');}
     else closeSheet();});}
@@ -1134,7 +1140,10 @@ function render(){
   $('actions').innerHTML=S.boost?BOOSTS.filter(([k])=>S.boost[k]>0).map(([k,n])=>`<button class="bst" type="button" data-b="${k}"${canB?'':' disabled'}>${n}<b>×${S.boost[k]}</b></button>`).join(''):'';
   const sortKey=c=>(c.t==='special'?9:c.t==='power'?8:ORDER.indexOf(c.color))*1000+c.id;
   const shown=S.phase==='deal'?S.hands[0].slice(0,S.dealt):S.hands[0];
-  $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',c===S.drew?'class="lc picked':'class="lc')).join('');
+  const rk=rookieOn&&!S.daily&&mine&&!S.busy&&S.phase==='play';
+  const okC=c=>{try{return S.drew?(c===S.drew&&canPlay(c)):canPlay(c)}catch(e){return false}};
+  $('hand').classList.toggle('rookie',rk);
+  $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(rk&&okC(c)?' ok':''))).join('');
   fitHand();}
 window.addEventListener('resize',()=>{if(S)fitHand();});
 
@@ -1220,7 +1229,12 @@ function runIntro(){
   T(8500,finish);}
 runIntro();
 $('dailyBtn').addEventListener('click',startDaily);
-$('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);});
+$('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);
+  const go=()=>{if(tourDone())pick();else showGuide(pick);};
+  if(store('yardRookieAsked'))return go();
+  store('yardRookieAsked','1');
+  openSheet(`<h2>New to the game?</h2><p><b>Rookie mode</b> makes the cards you can play glow on your turn, until you get the hang of it.</p><p>Turn it off anytime in the Menu. It's off for the Daily Deal.</p><div class="sheetbtns"><button class="btn" type="button" data-on>Rookie mode on</button><button class="btn alt" type="button" data-off>No thanks</button></div>`,
+    e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on!==undefined){rookieOn=true;try{localStorage.setItem('yardRookie','on');}catch(e){}}else if(b.dataset.off===undefined)return;closeSheet();go();});});
 $('howBtn').addEventListener('click',()=>showGuide());
 function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw('Y','#9E1B32',48);$('meName').textContent=myName()||(r?r[0]:'Default');}
 showMe();
