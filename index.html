@@ -484,6 +484,12 @@ body.gamecocks .ihc span:last-child{margin-left:.2em}
 body.gamecocks .ihc span{font-size:clamp(64px,19vw,120px)!important}
 body.gamecocks #start,body.gamecocks .intro{background:#141012}
 .welcome .wcard{flex:1 1 0!important;height:auto!important;min-height:110px;max-height:min(440px,52svh);width:auto;margin:2px 0}
+.startbar .dailyb{width:100%;max-width:360px;min-height:44px;font-size:20px;border-color:var(--mg)!important;color:var(--cr)}
+.startbar .dailyb b{color:var(--mg);font-weight:800}
+.brag{white-space:pre-wrap;font:600 15px/1.5 Inter,sans-serif;background:#F2EEE6;color:#202124;border-radius:12px;padding:12px 14px;margin:8px 0;text-align:left}
+.sheetbtns{display:flex;gap:10px;margin-top:14px}
+.sheetbtns .btn{flex:1}
+.sheetbtns .btn.alt{color:#202124;border-color:#CFC6B6}
 </style>
 </head>
 <body>
@@ -516,6 +522,7 @@ body.gamecocks #start,body.gamecocks .intro{background:#141012}
   </div>
   <div class="startbar">
     <button class="btn play" id="playBtn" type="button">Play</button>
+    <button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button>
     <div style="display:flex;gap:10px"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
     <button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button>
     <p>You vs. 3 players from campus · 6 categories a game · lowest score wins</p>
@@ -617,7 +624,9 @@ function build(use){let i=0,id=0;const d=[],on=new Set(use||CATS.map(c=>c[0]));
   if(use){shuffle(sp);const first=sp.findIndex(x=>x.kind==='Change the Subject');const keep=[sp[first],...sp.filter((_,j)=>j!==first)].slice(0,GAME_SPECIAL);sp=keep;}
   for(const c of sp)d.push({...c,id:id++});
   return d;}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let RNG=Math.random;
+const seedRNG=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(RNG()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 const ICO={
  'Stroll Back':'<path d="M28 54 A32 32 0 0 1 88 40"/><path d="M90 20 L90 42 L68 42"/><path d="M92 66 A32 32 0 0 1 32 80"/><path d="M30 100 L30 78 L52 78"/>',
@@ -701,14 +710,16 @@ function talk(p,key,delay=1500){if(!talkOn)return;const now=Date.now();if(now<ta
 function newGame(){
   clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];closeSheet();
   starter=(starter+1)%4;
+  if(DAILY){RNG=seedRNG(dSeed()+'|deal');starter=Math.floor(RNG()*4);}else RNG=Math.random;
   const cats=pickCats();
-  S={cats,deck:shuffle(build(cats)),discard:[],hands:[[],[],[],[]],cur:starter,dir:1,match:null,stack:{n:0,top:null},free:false,reshuffled:false,over:false,drew:null,turns:[0,0,0,0],flash:[null,null,null,null],bub:[null,null,null,null],sat:[],skipNext:[],phase:'deal',dealt:0,moves:50,boost:dealBoosts()};
+  S={cats,deck:shuffle(build(cats)),discard:[],hands:[[],[],[],[]],cur:starter,dir:1,match:null,stack:{n:0,top:null},free:false,reshuffled:false,over:false,drew:null,turns:[0,0,0,0],flash:[null,null,null,null],bub:[null,null,null,null],sat:[],skipNext:[],phase:'deal',dealt:0,moves:50,boost:dealBoosts(),daily:DAILY?today():null};
   for(let r=0;r<7;r++)for(let p=0;p<4;p++)S.hands[p].push(S.deck.pop());
   $('cats').innerHTML=cats.map(c=>{const n=SHORT[c]||c,l=n.length;return `<span class="ct" style="font-size:${l<=9?1:l<=12?.86:.74}em">${esc(n)}</span>`;}).join('');
   render();
   const at=(ms,f)=>introT.push(setTimeout(()=>{if(S&&!S.over)f();},ms));
   for(let i=1;i<=7;i++)at(i*140,()=>{S.dealt=i;render();});
   at(1200,()=>splash('3',''));at(1900,()=>splash('2',''));at(2600,()=>splash('1',''));
+  if(DAILY)at(900,()=>toast('Daily Deal #'+dayNo()+': everyone gets this same deal today.',3600));
   at(3300,()=>{bubble(starter,starter===0?'You lead. Any card!':'I go first!',1800);$('tip').classList.remove('hide');render();});
   at(4500,()=>{$('tip').classList.add('hide');const go=()=>{if(!S||S.over)return;S.phase='play';startTurn();};go();});}
 
@@ -780,7 +791,7 @@ function takeStack(p){const n=S.stack.n;if(p===0)buzz('draw');splash('+'+n,(p===
 function botChoice(p,played){const h=S.hands[p].filter(x=>x!==played&&x.cat);const cc={};
   for(const x of h)cc[x.cat]=(cc[x.cat]||0)+(x.t==='base'?2:1);
   const bc=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0];
-  return{type:'cat',val:bc?bc[0]:S.cats[Math.floor(Math.random()*S.cats.length)]};}
+  return{type:'cat',val:bc?bc[0]:S.cats[Math.floor(RNG()*S.cats.length)]};}
 function botTarget(p){let best=null;for(let o=0;o<4;o++)if(o!==p&&(best===null||S.hands[o].length<S.hands[best].length))best=o;return best;}
 function botPick(p,opts){
   const h=S.hands[p],nx=(p+S.dir+4)%4,others=[0,1,2,3].filter(o=>o!==p);
@@ -797,7 +808,7 @@ function botPick(p,opts){
       if(threat&&['Final Exam','Called Out','Takeover','Homecoming'].includes(c.kind))s+=9;
       if(low)s+=4;}
     if(late)s+=c.t==='special'?7:c.t==='power'?4:0;
-    return s+Math.random()*.8;};
+    return s+RNG()*.8;};
   return opts.sort((a,b)=>score(b)-score(a))[0];}
 function botTurn(){
   if(S.over||S.cur===0)return;const p=S.cur,h=S.hands[p];
@@ -917,7 +928,7 @@ function menu(){
   openSheet(`<h2>Menu</h2><div class="opts" style="grid-template-columns:1fr"><button class="opt" type="button" data-new>New game</button><button class="opt" type="button" data-home>Back to start</button><button class="opt" type="button" data-rules>How to play</button><button class="opt" type="button" data-tour>How to play (slides)</button><button class="opt" type="button" data-talk>Trash talk: ${talkOn?'On':'Off'}</button><button class="opt" type="button" data-buzz>Vibration: ${buzzOn?'On':'Off'}</button></div>${cancel}`,e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.new!==undefined){closeSheet();vsThenPlay();}
-    else if(b.dataset.home!==undefined){closeSheet();clearTimeout(timer);S&&(S.over=true);$('start').classList.remove('hide');}
+    else if(b.dataset.home!==undefined){closeSheet();clearTimeout(timer);if(S&&S.daily&&!S.recorded){S.recorded=true;dSet(S.daily,{status:'done',win:false,dnf:true});}S&&(S.over=true);DAILY=false;dailyLbl();$('start').classList.remove('hide');}
     else if(b.dataset.rules!==undefined)showRules();
     else if(b.dataset.tour!==undefined){closeSheet();showGuide();}
     else if(b.dataset.buzz!==undefined){buzzOn=!buzzOn;try{localStorage.setItem('yardBuzz',buzzOn?'on':'off');}catch(e){}b.textContent='Vibration: '+(buzzOn?'On':'Off');if(buzzOn)buzz('turn');}
@@ -930,6 +941,7 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
   const rows=[0,1,2,3].map(p=>({p,b:sum(p,'base'),pw:sum(p,'power'),sp:sum(p,'special'),turns:S.turns[p]})).map(r=>({...r,pts:r.b+r.pw+r.sp}))
     .sort((a,b)=>(a.p===w?-1:b.p===w?1:0)||a.pts-b.pts||a.turns-b.turns);
   const ord=['1st','2nd','3rd','4th'],myRank=rows.findIndex(r=>r.p===0),mine=rows[myRank].pts;
+  if(S.daily&&!S.recorded){S.recorded=true;dSet(S.daily,{status:'done',win:myRank===0,ran:w===0,rank:myRank,pts:mine,turns:S.turns[0]});dailyLbl();}
   const end=$('end');
   if(w===0&&!S.won){S.won=true;const cols=['#F5B323','#9E1B32','#1F4FD1','#1E8C45','#FFF7E6'];
     const conf=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*5)]};animation-duration:${(2.2+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`).join('');
@@ -946,11 +958,12 @@ function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
     end.innerHTML=`<div class="big" style="font-size:38px;white-space:nowrap">${w===0?(myName()?esc(myName())+' '+WINV.join(' '):'You '+WINV.join(' ')):myRank===0?(myName()?esc(myName())+' wins!':'You win!'):w!==null&&w!==undefined?NAMES[w]+' '+WINV.join(' '):S.moves<=0?'Out of moves':'Deck empty'}</div><div class="num" style="font-size:96px">${ord[myRank]}</div>
 <div class="rows" id="rows">${rows.map((r,i)=>`<div class="row${r.p===0?' me':''}"><span class="rk">${ord[i]}</span>${avHTML(r.p)}<span class="n">${r.p===0?(esc(myName())||'You'):NAMES[r.p]}</span><span class="p">${r.pts} pts</span><span class="d"><span>Base ${r.b}</span><span>Power ${r.pw}</span><span>Wild ${r.sp}</span></span></div>`).join('')}</div>
 <button class="link" type="button" data-det>Details</button>
-<div class="endbtns"><button class="btn" type="button" data-again>Play again</button><button class="btn alt" type="button" data-home>Home</button></div>`;}
+<div class="endbtns">${S.daily?'<button class="btn" type="button" data-share>Share result</button>':'<button class="btn" type="button" data-again>Play again</button>'}<button class="btn alt" type="button" data-home>Home</button></div>`;}
   end.onclick=e=>{
     if(e.target.closest('[data-skip]'))board();
     else if(e.target.closest('[data-det]'))$('rows').classList.toggle('det');
-    else if(e.target.closest('[data-again]')){end.classList.remove('show');vsThenPlay();}
+    else if(e.target.closest('[data-share]'))shareDaily(dGet(S.daily));
+    else if(e.target.closest('[data-again]')){end.classList.remove('show');DAILY=false;vsThenPlay();}
     else if(e.target.closest('[data-home]')){end.classList.remove('show');$('start').classList.remove('hide');}};}
 
 try{if(EDITION==='kappa'){document.body.classList.add('kappa');
@@ -998,6 +1011,33 @@ function moveSpot(){const sp=$('spot');if(!sp||!S)return;const on=S.phase==='pla
   sp.style.transform=`translate(${a.left-t.left+a.width/2-80}px,${a.top-t.top+a.height/2-80}px)`;}
 const myName=()=>(store('yardName')||'').trim();
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}};
+// ---- Daily Deal ----
+let DAILY=false;
+const ED=EDITION||'main';
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dayNo=(ds=today())=>{const [y,m,d]=ds.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,11,1))/864e5)+1;};
+const dSeed=()=>'yard|'+ED+'|'+today();
+const dKey=ds=>'yardDaily_'+ED+'_'+ds;
+const dGet=ds=>{try{return JSON.parse(store(dKey(ds))||'null')}catch(e){return null}};
+const dSet=(ds,v)=>store(dKey(ds),JSON.stringify(v));
+const EDNAME={kappa:'IN THE KUT',howard:'HOWARD UNIVERSITY',gamecocks:'SPURS UP'}[EDITION]||'HBCU HOMECOMING';
+const EDURL='https://ericnextstep.github.io/HBCU-Homecoming/'+(['kappa','howard','gamecocks'].includes(EDITION)?EDITION+'/':'')+'#daily';
+function dFix(ds){const r=dGet(ds);if(r&&r.status==='started'&&!(S&&S.daily===ds&&!S.over)){const n={status:'done',win:false,dnf:true};dSet(ds,n);return n;}return r;}
+function streak(){let n=0;const d=new Date();for(let i=0;i<730;i++){const ds=ymd(d);const r=dFix(ds);d.setDate(d.getDate()-1);if(i===0&&!r)continue;if(r&&r.win)n++;else break;}return n;}
+function dailyLbl(){const el=$('dailyLbl');if(!el)return;const r=dFix(today()),st=streak();el.innerHTML=`Daily Deal #${dayNo()}${r?' · <b>Done ✓</b>':''}${st?` · 🔥${st}`:''}`;}
+function bragText(r){const ord=['1st','2nd','3rd','4th'],med=['🏆','🥈','🥉','4️⃣'];
+  const line=!r?'':r.dnf?'🚪 Left the table':r.ran?`🏆 ${EDITION==='gamecocks'?'Threw Spurs Up':'Ran the Yard'} in ${r.turns} turns`:r.win?`🏆 Won with ${r.pts} pts left`:`${med[r.rank]} Finished ${ord[r.rank]} · ${r.pts} pts left`;
+  return `${EDNAME} · Daily Deal #${dayNo()}\n${line}\n🔥 Streak: ${streak()}\nBeat that: ${EDURL}`;}
+function shareDaily(r){const t=bragText(r);
+  if(navigator.share){navigator.share({text:t}).catch(()=>{});return;}
+  try{navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it in the group chat.',3000),()=>toast('Could not copy',2000));}catch(e){toast('Could not copy',2000);}}
+function untilNext(){const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));return Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m';}
+function startDaily(){const ds=today(),r=dFix(ds);
+  if(r){openSheet(`<h2>Daily Deal #${dayNo()}</h2><pre class="brag">${esc(bragText(r))}</pre><p>Next deal in ${untilNext()}.</p><div class="sheetbtns"><button class="btn" type="button" data-share>Share result</button><button class="btn alt" type="button" data-cancel>Done</button></div>`,e=>{if(e.target.closest('[data-share]'))shareDaily(r);else if(e.target.closest('[data-cancel]'))closeSheet();});return;}
+  openSheet(`<h2>Daily Deal #${dayNo()}</h2><p>Everyone who plays ${esc(EDNAME.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()))} today gets this exact deal: same categories, same hands, same draws. Beat your friends, then send them your result.</p><p><b>One shot.</b> Leaving the game counts as a loss.</p><div class="sheetbtns"><button class="btn" type="button" data-go>Deal me in</button><button class="btn alt" type="button" data-cancel>Not yet</button></div>`,
+    e=>{if(e.target.closest('[data-go]')){closeSheet();DAILY=true;dSet(ds,{status:'started'});dailyLbl();keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);}else if(e.target.closest('[data-cancel]'))closeSheet();});}
+function afterIntro(){dailyLbl();if(location.hash==='#daily'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}setTimeout(startDaily,300);}}
 const tourDone=()=>store('yardGuide2')==='done';
 const FX={};POWER.forEach(([k,f])=>FX[k]=f);SPECIAL.forEach(([k,f])=>FX[k]=f);
 function runTour(done){
@@ -1068,7 +1108,7 @@ window.addEventListener('resize',()=>{if(S)fitHand();});
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;
 let vsT=[];
 function vsThenPlay(){
-  closeSheet();pickOpponents();$('start').classList.add('hide');
+  closeSheet();RNG=DAILY?seedRNG(dSeed()+'|opp'):Math.random;pickOpponents();$('start').classList.add('hide');
   vsT.forEach(x=>{clearTimeout(x);clearInterval(x);});vsT=[];
   const v=$('vs'),pos={1:['22%','44%'],2:['50%','17%'],3:['78%','44%'],0:['50%','70%']};
   const rnd=()=>ROSTER[Math.floor(Math.random()*ROSTER.length)];
@@ -1118,12 +1158,12 @@ $('menuBtn').addEventListener('click',menu);
 function runIntro(){
   const st=$('start'),ov=$('intro');
   const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!(document.body&&document.body.animate)){st.classList.remove('pre');return;}
+  if(reduce||!(document.body&&document.body.animate)){st.classList.remove('pre');afterIntro();return;}
   st.classList.add('pre');ov.classList.add('show');
   const anims=[],timers=[];let done=false;
   const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)'},o));anims.push(a);return a;};
   const T=(ms,f)=>timers.push(setTimeout(()=>{if(!done)f();},ms));
-  const finish=()=>{if(done)return;done=true;timers.forEach(clearTimeout);anims.forEach(a=>{try{a.cancel()}catch(e){}});ov.classList.remove('show');st.classList.remove('pre');
+  const finish=()=>{if(done)return;done=true;setTimeout(afterIntro,0);timers.forEach(clearTimeout);anims.forEach(a=>{try{a.cancel()}catch(e){}});ov.classList.remove('show');st.classList.remove('pre');
     ['.wcard','.wtitle','.wsub','.wtag','.startbar'].forEach(q=>{const e=st.querySelector(q);if(e)e.style.opacity='';});};
   $('iskip').onclick=finish;
   // 1. stripes sweep + HBCU HOMECOMING
@@ -1146,7 +1186,8 @@ function runIntro(){
   T(7700,()=>{A(st.querySelector('.startbar'),[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:650});});
   T(8500,finish);}
 runIntro();
-$('playBtn').addEventListener('click',()=>{keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);});
+$('dailyBtn').addEventListener('click',startDaily);
+$('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()=>store('yardPicked')?vsThenPlay():openPicker(vsThenPlay);if(tourDone())pick();else showGuide(pick);});
 $('howBtn').addEventListener('click',()=>showGuide());
 function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw('Y','#9E1B32',48);$('meName').textContent=myName()||(r?r[0]:'Default');}
 showMe();
