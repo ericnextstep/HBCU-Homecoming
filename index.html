@@ -470,11 +470,18 @@ body.howard .lc.back .bk{background-image:url(art/hu_back.jpg)}
 #pv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,10,12,.55);pointer-events:none;animation:wfade .12s both}#pv .lc{box-shadow:0 24px 50px rgba(0,0,0,.6)}
 #hand .lc{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 body.gamecocks .wtitle span{color:#F4F1EA}
-body.gamecocks .wtitle span:last-child{color:#C8102E}
+body.gamecocks .wtitle{flex-direction:row!important;justify-content:center}
+body.gamecocks .wtitle span{font-size:clamp(48px,min(15vw,8svh),72px)!important}
+body.gamecocks .wtitle span:last-child{margin-left:.2em}
+body.gamecocks .wtitle span:last-child{color:#F4F1EA}
 body.gamecocks .ihc span{color:#F4F1EA}
-body.gamecocks .ihc span:last-child{color:#C8102E}
+body.gamecocks .ihc span:last-child{color:#F4F1EA}
 body.gamecocks .wcard{border-color:#73000A!important}
 body.gamecocks .wtag span:last-child{color:#F4F1EA}
+body.gamecocks .lc.back .bk{background-image:url(art/gc_back.jpg)}
+body.gamecocks .ihc{flex-direction:row!important;justify-content:center}
+body.gamecocks .ihc span:last-child{margin-left:.2em}
+body.gamecocks .ihc span{font-size:clamp(64px,19vw,120px)!important}
 body.gamecocks #start,body.gamecocks .intro{background:#141012}
 </style>
 </head>
@@ -965,7 +972,7 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     sw('.wtitle','SPURS','UP');sw('.ihc','SPURS','UP');{const wt=document.querySelector('.wtag');if(wt)wt.lastElementChild.textContent='to throw Spurs Up.';}
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Gamecocks Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#73000A');});
-    document.title='Spurs Up: The Gamecocks Card Game';}}catch(e){}
+    document.title='Spurs Up: The Gamecocks Card Game';{const wi=document.querySelector('#wcard img');if(wi)wi.src='art/gc_poster.jpg';const ii=$('iimg');if(ii)ii.src='art/gc_poster.jpg';}}}catch(e){}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
 function seat(p){
