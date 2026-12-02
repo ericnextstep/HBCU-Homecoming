@@ -606,7 +606,7 @@ const KAPPA_CATS=[
 ['Kappa History',['Indiana University','Jan. 5, 1911','Bloomington','Kappa Alpha Nu','Alpha Chapter','The Kappa Journal']],
 ['Kappa Service',['Guide Right','Kappa League','Kappa Kamp','St. Jude','Sunday of Hope','Kappa Alpha Psi Foundation']],
 ['Kappa Lingo',['Nupe','Phi Nu Pi','Pretty Boys','Shimmy','Crimson & Cream','Achievement in Every Field']]];
-const EDITION=(()=>{try{return (new URLSearchParams(location.search).get('deck')||'').toLowerCase();}catch(e){return '';}})();
+const EDITION=(()=>{try{return (window.FORCE_DECK||new URLSearchParams(location.search).get('deck')||'').toLowerCase();}catch(e){return '';}})();
 const HOWARD_CATS=[
 ['Howard Landmarks',['Founders Library','The Yard','Rankin Chapel','Cramton Auditorium','Blackburn Center','Greene Stadium']],
 ['Showtime',['Showtime Marching Band','Ooh La La!','Flashy Flags',"Dazzlin' Diamonds",'Thunder Machine','Bisonnettes']],

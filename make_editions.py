@@ -1,0 +1,28 @@
+# Builds each edition folder as a full copy of the game with its own preview tags.
+# Run after every change to index.html:  python3 make_editions.py
+import re
+B='https://ericnextstep.github.io/HBCU-Homecoming/'
+E={'kappa':('kappa',"In the Kut: The Card Game",'Kappa Alpha Psi edition. Play your cards to run the Yard.','kappa'),
+   'howard':('howard','Howard University: The Card Game','The Howard edition. Play your cards to run the Yard.','howard'),
+   'gamecocks':('gamecocks','Spurs Up: The Gamecocks Card Game','The South Carolina edition. Play your cards to throw Spurs Up.','gamecocks'),
+   'rutgers-law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law'),
+   'law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law')}
+src=open('index.html').read()
+a=src.index('<title>');b=src.index('\n',src.index('<meta name="twitter:image"'))
+for folder,(deck,t,d,img) in E.items():
+    meta=f'''<base href="../">
+<title>{t}</title>
+<meta name="description" content="{d}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:image" content="{B}art/og/{img}.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{B}{folder}/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{B}art/og/{img}.jpg">
+<script>window.FORCE_DECK='{deck}';</script>'''
+    out=src[:a]+meta+src[b:]
+    import os;os.makedirs(folder,exist_ok=True)
+    open(folder+'/index.html','w').write(out)
+print('built',list(E))
