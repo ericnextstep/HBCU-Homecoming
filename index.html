@@ -505,10 +505,6 @@ body.law .lc.back .bk{background-image:url(art/law_back.jpg)}
 .sheetbtns{display:flex;gap:10px;margin-top:14px}
 .sheetbtns .btn{flex:1}
 .sheetbtns .btn.alt{color:#202124;border-color:#CFC6B6}
-.hand.rookie .lc{opacity:.55;filter:saturate(.7)}
-.hand.rookie .lc.ok{opacity:1;filter:none;box-shadow:0 0 0 3px #F4B223,0 0 18px 4px rgba(244,178,35,.75);animation:rkpulse 1.4s ease-in-out infinite}
-@keyframes rkpulse{50%{box-shadow:0 0 0 3px #F4B223,0 0 26px 8px rgba(244,178,35,.95)}}
-@media(prefers-reduced-motion:reduce){.hand.rookie .lc.ok{animation:none}}
 .top{position:relative}
 .studytab{position:absolute;left:10px;top:100%;z-index:5;margin-top:-1px;background:var(--mg);color:#1D1A17;border:0;border-radius:0 0 10px 10px;padding:3px 10px 4px;font:800 italic 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .sheet .stlead{font-size:13px;font-style:italic}
@@ -516,6 +512,16 @@ body.law .lc.back .bk{background-image:url(art/law_back.jpg)}
 .sheet .st b{font-weight:800}
 .sheet .st em{display:block;font-style:normal;color:#6A5F4E;font-size:13px;margin-top:2px}
 .sheet h3{font:800 italic 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#1D1A17;margin:16px 0 4px}
+.hand.rookie .lc{opacity:.38;filter:grayscale(.55) brightness(.75);transition:transform .2s}
+.hand.rookie .lc.ok{opacity:1;filter:none;transform:translateY(-12px);box-shadow:0 0 0 4px var(--rk,#FFC93C),0 0 22px 8px rgba(255,201,60,.85);animation:rkpulse 1.3s ease-in-out infinite;position:relative;z-index:2}
+@keyframes rkpulse{50%{box-shadow:0 0 0 4px var(--rk,#FFC93C),0 0 32px 14px rgba(255,201,60,1)}}
+.hand.rookie .lc.ok .rktag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#FFC93C;color:#1D1A17;font:800 italic 11px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:3px 7px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4);z-index:3}
+.handwrap{position:relative}
+.handwrap.rk{padding-top:34px!important}
+.rkhint{position:absolute;top:7px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(0,0,0,.55);color:#FFE7A3;border:1.5px solid #FFC93C;border-radius:999px;padding:4px 12px;font:800 italic 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.drawpile.rkdraw{filter:drop-shadow(0 0 6px #FFC93C) drop-shadow(0 0 16px rgba(255,201,60,.9));animation:rkdp 1.3s ease-in-out infinite}
+@keyframes rkdp{50%{filter:drop-shadow(0 0 10px #FFC93C) drop-shadow(0 0 26px rgba(255,201,60,1))}}
+@media(prefers-reduced-motion:reduce){.hand.rookie .lc.ok,.drawpile.rkdraw{animation:none}}
 </style>
 </head>
 <body>
@@ -536,7 +542,7 @@ body.law .lc.back .bk{background-image:url(art/law_back.jpg)}
     <div class="splash" id="splash"></div>
     <div class="tip hide" id="tip">Lower score is better!</div>
   </section>
-  <section class="handwrap" aria-label="Your hand"><div class="hand" id="hand"></div></section>
+  <section class="handwrap" aria-label="Your hand"><div class="rkhint" id="rkHint" hidden aria-live="polite"></div><div class="hand" id="hand"></div></section>
 </div>
 
 <div class="screen" id="start">
@@ -789,6 +795,32 @@ function canPlay(c){
   if(c.t==='power')return (m.cat&&c.cat===m.cat)||(m.kind&&c.kind===m.kind);
   return (m.color&&c.color===m.color)||(m.cat&&c.cat===m.cat);}
 
+function rkTag(c){const m=S.match||{};
+  if(S.stack.n>0)return 'Stack it';
+  if(c.t==='special')return 'Black card';
+  if(m.mode==='cat')return 'Category';
+  if(m.mode==='color')return 'Color';
+  if(c.t==='power')return m.kind&&c.kind===m.kind?'Same power':'Category';
+  const col=m.color&&c.color===m.color,cat=m.cat&&c.cat===m.cat;
+  return col&&cat?'Color + category':col?'Color':'Category';}
+function rkWhy(){const m=S.match||{},sn=k=>SHORT[k]||k,cn=k=>COL[k]?COL[k].name:'';
+  if(S.stack.n>0)return 'Stack it or draw';
+  if(m.mode==='cat')return `Match the category: ${sn(m.cat)}`;
+  if(m.mode==='color')return `Match the color: ${cn(m.color)}`;
+  if(m.kind)return `Match ${sn(m.cat)} or another ${KN(m.kind)}`;
+  return `Match ${cn(m.color)} or ${sn(m.cat)} · black cards always play`;}
+let rkT=null,rkKey=null,rkCount=0;
+function rkShake(withCards){if(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const els=withCards?[...document.querySelectorAll('#hand .lc.ok')]:[document.getElementById('drawPile')];
+  const lift=withCards?'translateY(-12px) ':'';
+  els.forEach(el=>{try{el.animate([{transform:lift+'rotate(0)'},{transform:lift+'rotate(-5deg)'},{transform:lift+'rotate(5deg)'},{transform:lift+'rotate(-3deg)'},{transform:lift+'rotate(0)'}],{duration:480,easing:'ease-in-out'});}catch(e){}});}
+function rkNudge(on,withCards){
+  if(!on){clearTimeout(rkT);rkT=null;rkKey=null;return;}
+  const key=S.turns[0]+'|'+(S.drew?1:0)+'|'+(S.match?S.match.color+S.match.cat+S.match.kind:'');
+  if(key===rkKey)return;
+  rkKey=key;rkCount=0;clearTimeout(rkT);
+  setTimeout(()=>rkShake(withCards),250);
+  const again=()=>{rkT=setTimeout(()=>{if(!S||S.over||S.cur!==0||rkKey!==key)return;rkShake(withCards);if(++rkCount<3)again();},5000);};again();}
 function draw(p,n){const got=[];
   for(let i=0;i<n;i++){
     if(!S.deck.length){
@@ -1169,10 +1201,19 @@ function render(){
   $('actions').innerHTML=S.boost?BOOSTS.filter(([k])=>S.boost[k]>0).map(([k,n])=>`<button class="bst" type="button" data-b="${k}"${canB?'':' disabled'}>${n}<b>×${S.boost[k]}</b></button>`).join(''):'';
   const sortKey=c=>(c.t==='special'?9:c.t==='power'?8:ORDER.indexOf(c.color))*1000+c.id;
   const shown=S.phase==='deal'?S.hands[0].slice(0,S.dealt):S.hands[0];
-  const rk=rookieOn&&!S.daily&&mine&&!S.busy&&S.phase==='play';
+  const rkOn=rookieOn&&!S.daily&&mine&&!S.busy&&S.phase==='play'&&!S.over;
+  const anyCard=rkOn&&(S.free||!S.match)&&!S.drew;
   const okC=c=>{try{return S.drew?(c===S.drew&&canPlay(c)):canPlay(c)}catch(e){return false}};
+  const okIds=new Set(rkOn&&!anyCard?S.hands[0].filter(okC).map(c=>c.id):[]);
+  const rk=rkOn&&!anyCard;
   $('hand').classList.toggle('rookie',rk);
-  $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(rk&&okC(c)?' ok':''))).join('');
+  document.querySelector('.handwrap').classList.toggle('rk',rkOn);
+  const hint=$('rkHint');hint.hidden=!rkOn;
+  if(rkOn)hint.textContent=anyCard?'Any card':okIds.size?rkWhy():S.drew?'No match. Keep it and pass.':'No match. Tap the deck to draw.';
+  $('drawPile').classList.toggle('rkdraw',rkOn&&!anyCard&&!okIds.size&&!S.drew);
+  $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>{let h=cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(okIds.has(c.id)?' ok':''));
+    if(okIds.has(c.id)){const i=h.indexOf('>')+1;h=h.slice(0,i)+`<span class="rktag">${esc(rkTag(c))}</span>`+h.slice(i);}return h;}).join('');
+  rkNudge(rkOn&&!anyCard,okIds.size>0);
   fitHand();}
 window.addEventListener('resize',()=>{if(S)fitHand();});
 
