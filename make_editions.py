@@ -6,6 +6,7 @@ E={'kappa':('kappa',"In the Kut: The Card Game",'Kappa Alpha Psi edition. Play y
    'howard':('howard','Howard University: The Card Game','The Howard edition. Play your cards to run the Yard.','howard'),
    'gamecocks':('gamecocks','Spurs Up: The Gamecocks Card Game','The South Carolina edition. Play your cards to throw Spurs Up.','gamecocks'),
    'rutgers-law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law'),
+   'darnestown':('mustangs','Go Mustangs! The Darnestown Card Game','A Darnestown Elementary school spirit deck. Test version.','mustangs'),
    'law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law')}
 src=open('index.html').read()
 a=src.index('<title>');b=src.index('\n',src.index('<meta name="twitter:image"'))
@@ -22,6 +23,7 @@ for folder,(deck,t,d,img) in E.items():
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{B}art/og/{img}.jpg">
 <script>window.FORCE_DECK='{deck}';</script>'''
+    if deck=='mustangs':meta+='\n<meta name="robots" content="noindex">'
     out=src[:a]+meta+src[b:]
     import os;os.makedirs(folder,exist_ok=True)
     open(folder+'/index.html','w').write(out)
