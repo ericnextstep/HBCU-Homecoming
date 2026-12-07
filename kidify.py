@@ -4,14 +4,15 @@
 import re
 
 CATS = [
- ('Mustang Pride', ['Mascot', 'School Colors', 'Spirit Day', 'Pep Rally', 'High Five', 'Mustang Market']),
- ('Our School', ['Library', 'Cafeteria', 'Gym', 'Playground', 'Front Office', 'Hallway']),
- ('Specials', ['Art', 'Music', 'PE', 'Media Center', 'STEM', 'Recess']),
+ ('Mustang Pride', ['Mascot', 'School Colors', 'Spirit Day', 'Pep Rally', 'High Five', 'Go Mustangs!']),
+ ('Mustang Strong', ['S · Safe', 'T · Trustworthy', 'R · Respectful', 'O · Own My Actions', 'N · Never Give Up', 'G · Grow Every Day']),
+ ('Our School', ['Media Center', 'Cafeteria', 'Gym', 'Office', 'Health Room', 'Car Rider Hallway']),
+ ('Recess & Specials', ['Art', 'Music', 'PE', 'Recess', 'Blacktop', 'Playground']),
  ('School Day', ['Morning Announcements', 'Bus Ride', 'Lunch', 'Line Leader', 'Homework', 'Dismissal']),
- ('Big Events', ['Field Day', 'Book Fair', 'Science Fair', 'Fun Run', 'Picture Day', 'Spring Concert']),
+ ('Big Events', ['Field Day', 'Book Fair', 'Winter Concert', 'Spirit Week', 'Picture Day', 'Science Fair']),
  ('Learning', ['Reading', 'Math', 'Science', 'Spelling', 'Writing', 'Social Studies']),
 ]
-SHORT = {'Mustang Pride': 'Pride', 'Our School': 'Our School', 'Specials': 'Specials',
+SHORT = {'Mustang Pride': 'Pride', 'Mustang Strong': 'Strong', 'Our School': 'Our School', 'Recess & Specials': 'Specials',
          'School Day': 'School Day', 'Big Events': 'Events', 'Learning': 'Learning'}
 DEFS = {
  'Mascot': 'The animal that stands for our school. Ours is the Mustang, a wild horse that is strong and fast.',
@@ -19,19 +20,25 @@ DEFS = {
  'Spirit Day': 'A day when everyone dresses up to show school pride, like wearing blue and yellow.',
  'Pep Rally': 'A loud, happy get-together to cheer for our school.',
  'High Five': 'Slapping hands with a friend to say "nice job!"',
- 'Mustang Market': 'Our school store.',
- 'Library': 'The room full of books you can read and borrow.',
+ 'Go Mustangs!': 'Our school cheer.',
+ 'S · Safe': 'S is for Safe. Keep yourself and others safe.',
+ 'T · Trustworthy': 'T is for Trustworthy. People can count on you to tell the truth and do what you say.',
+ 'R · Respectful': 'R is for Respectful. Treat people and things the way you want to be treated.',
+ 'O · Own My Actions': 'O is for Own My Actions. Take responsibility for what you do, good or bad.',
+ 'N · Never Give Up': 'N is for Never Give Up. Keep trying, even when it is hard.',
+ 'G · Grow Every Day': 'G is for Grow Every Day. Learn something new and get a little better each day.',
+ 'Media Center': 'Our library, full of books you can read and borrow, plus computers.',
  'Cafeteria': 'Where we eat lunch together.',
  'Gym': 'The big room for PE, games and assemblies.',
- 'Playground': 'The place outside with swings, slides and space to run.',
- 'Front Office': 'Where visitors sign in and the office staff help everyone.',
- 'Hallway': 'The path that connects the classrooms. Walk, don\'t run!',
+ 'Office': 'Where visitors sign in and the office staff help everyone.',
+ 'Health Room': 'Where you go if you feel sick or get hurt.',
+ 'Car Rider Hallway': 'The hallway where car riders wait to be picked up.',
  'Art': 'The special where you draw, paint and build things.',
  'Music': 'The special where you sing, play instruments and learn about sound.',
  'PE': 'Physical education. The special where you move, play games and get strong.',
- 'Media Center': 'Another name for the library, with books and computers.',
- 'STEM': 'Science, technology, engineering and math. You build, test and solve problems.',
  'Recess': 'Free time to play outside.',
+ 'Blacktop': 'The paved area outside for games like four square and basketball.',
+ 'Playground': 'The place outside with swings, slides and space to run.',
  'Morning Announcements': 'The news everyone hears at the start of the school day.',
  'Bus Ride': 'The trip to and from school on the school bus.',
  'Lunch': 'The time in the middle of the day when we eat.',
@@ -40,10 +47,10 @@ DEFS = {
  'Dismissal': 'The end of the school day, when everyone heads home.',
  'Field Day': 'A day of outdoor games and races with your class.',
  'Book Fair': 'When the school sells books for a few days. Time to pick a new favorite!',
- 'Science Fair': 'Students show off science projects they made.',
- 'Fun Run': 'A running event, often to raise money for the school.',
+ 'Winter Concert': 'A show where students sing and play music for families in winter.',
+ 'Spirit Week': 'A week of fun dress-up days to show school spirit.',
  'Picture Day': 'The day everyone gets a school photo taken. Smile!',
- 'Spring Concert': 'A show where students sing and play music for families.',
+ 'Science Fair': 'Students show off science projects they made.',
  'Reading': 'Looking at words and understanding the story or facts.',
  'Math': 'Working with numbers, shapes and patterns.',
  'Science': 'Asking questions about the world and testing ideas to find answers.',
@@ -55,7 +62,7 @@ ROSTER = [('Ace', 'Line leader', 'kid-ace'), ('Sunny', 'Book worm', 'kid-sunny')
           ('Star', 'Class artist', 'kid-star'), ('Scout', 'Science whiz', 'kid-scout'), ('Pixel', 'Math champ', 'kid-pixel')]
 TAGLINE = ('Play your cards.', 'Lead the herd.')
 HOWTO = 'You vs. 3 classmates · 6 categories a game · lowest score wins'
-NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.2.'
+NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.3.'
 HERO_ALT = 'Gold horseshoe with three stars'
 
 def js(v):
@@ -84,7 +91,7 @@ def kidify(s):
     s = sub1(s, '<link rel="icon" href="icon-192.png">', '<link rel="icon" href="darnestown/icon-192.png">', 'icon')
     s = sub1(s, '<link rel="manifest" href="manifest.webmanifest">', '<link rel="manifest" href="darnestown/manifest.webmanifest">', 'manifest')
     s = re.sub(r'/\* VOICE:[^*]*\*/', '/* Darnestown school spirit deck */', s, count=1)
-    s = sub1(s, 'Bands<i>|</i>Classics<i>|</i>Mascots<i>|</i>Grads<br>The Divine Nine', 'Pride<i>|</i>Our School<i>|</i>Specials<br>School Day<i>|</i>Events<i>|</i>Learning', 'category tabs')
+    s = sub1(s, 'Bands<i>|</i>Classics<i>|</i>Mascots<i>|</i>Grads<br>The Divine Nine', 'Pride<i>|</i>Strong<i>|</i>Our School<br>Specials<i>|</i>Events<i>|</i>Learning', 'category tabs')
     s = sub1(s, '<h1 class="wtitle wm"><span>HBCU</span><span>HOMECOMING</span></h1>', '<h1 class="wtitle wm"><span>GO</span><span>MUSTANGS!</span></h1>', 'heading')
     s = sub1(s, '<div class="wsub wm">The Card Game</div>', '<div class="wsub wm">The Darnestown Card Game</div>', 'subhead')
     s = sub1(s, '<img src="art/hero2.jpg" alt="Marching band trumpet player">', f'<img src="art/ms_poster.jpg" alt="{HERO_ALT}">', 'hero')
@@ -127,7 +134,7 @@ def kidify(s):
     # ---- the walkthrough: school cards only
     tern = r"M\?('(?:[^'\\]|\\.)*')(?::(?:K|H|GC|L)\?'(?:[^'\\]|\\.)*')*:'(?:[^'\\]|\\.)*'"
     s = re.sub(tern, r'\1', s)
-    for old, new in [("'Mustangs'", "'Mascot'"), ("'Pumpkin Palooza'", "'Field Day'"), ("face:'Recess'", "face:'Bus Ride'"),
+    for old, new in [("'Mustangs'", "'Mascot'"), ("'Pumpkin Palooza'", "'Field Day'"), ("face:'Library'", "face:'Media Center'"), ("face:'Recess'", "face:'Bus Ride'"),
                      ("'part of the School Day'", "'part of the School Day'")]:
         s = s.replace(old, new)
 

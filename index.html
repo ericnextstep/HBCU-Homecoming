@@ -1134,6 +1134,16 @@ function seat(p){
   if(p===0){const pts=S.hands[0].slice(0,n).reduce((x,c)=>x+PTS[c.t],0);
     return `<div class="seat s0${on?' on':''}${sat}">${bb}<div class="avw">${avHTML(0)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div style="text-align:center"><div class="nm"${myName().length>6?' style="font-size:'+(myName().length>9?11:12)+'px!important"':''}>${myName()?esc(myName()).toUpperCase():'YOU'}</div>${status}</div><div class="score"><small>Score</small><b>${pts}</b></div></div>`;}
   return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
+// Every card face must fit its card: shrink the words until they fit, whatever font the phone ends up using.
+function fitCardText(root){(root||document).querySelectorAll('.lc .tx').forEach(tx=>{const c=tx.closest('.lc');if(!c)return;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
+  tx.style.removeProperty('font-size');const cs=getComputedStyle(c),pw=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
+  const tag=c.querySelector('.ppill,.pcat');const ph=H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(tag?tag.offsetHeight:0)-2;
+  let f=parseFloat(getComputedStyle(tx).fontSize),n=0;
+  while(n++<40&&f>5&&(tx.scrollWidth>tx.clientWidth||tx.scrollWidth>pw||tx.offsetWidth>pw||tx.offsetHeight>ph)){f*=.93;tx.style.setProperty('font-size',f+'px','important');}});}
+let fitQ=0;const fitSoon=()=>{if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitCardText();});};
+try{new MutationObserver(fitSoon).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{document.fonts&&document.fonts.ready.then(fitSoon);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitSoon);}catch(e){}
+addEventListener('resize',fitSoon);
 function fitHand(){
   const el=$('hand'),n=el.children.length;if(!n)return;
   document.querySelector('.app').classList.toggle('tight',n>9);
@@ -1251,8 +1261,8 @@ function render(){
   $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>{let h=cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(okIds.has(c.id)?' ok':''));
     if(okIds.has(c.id)){const i=h.indexOf('>')+1;h=h.slice(0,i)+`<span class="rktag">${esc(rkTag(c))}</span>`+h.slice(i);}return h;}).join('');
   rkNudge(rkOn&&!anyCard,okIds.size>0);
-  fitHand();}
-window.addEventListener('resize',()=>{if(S)fitHand();});
+  fitHand();fitCardText();}
+window.addEventListener('resize',()=>{if(S){fitHand();fitCardText();}});
 
 const DEFAV=EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;

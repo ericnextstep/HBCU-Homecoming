@@ -542,7 +542,7 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
   <div class="top">
     <button class="studytab" id="studyBtn" type="button" hidden>📖 <span id="studyName">Study Hall</span></button>
     <button class="icon" id="rulesBtn" type="button" aria-label="How to play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#F4B223" stroke-width="2.4"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 17.2v.1" fill="none" stroke="#F4B223" stroke-width="2.4" stroke-linecap="round"/></svg></button>
-    <div class="cats" id="cats" aria-label="Categories in this game">Pride<i>|</i>Our School<i>|</i>Specials<br>School Day<i>|</i>Events<i>|</i>Learning</div>
+    <div class="cats" id="cats" aria-label="Categories in this game">Pride<i>|</i>Strong<i>|</i>Our School<br>Specials<i>|</i>Events<i>|</i>Learning</div>
     <button class="icon" id="menuBtn" type="button" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#FBF7EE" stroke-width="2.6" stroke-linecap="round"/></svg></button>
   </div>
   <section class="table" aria-label="Table"><div id="spot" class="spot" aria-hidden="true"></div>
@@ -568,7 +568,7 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
     <button class="btn play" id="playBtn" type="button">Play</button>
     <div class="srow"><button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button><button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button></div>
     <div class="srow"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
-    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.2.</p>
+    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.3.</p>
   </div>
 </div>
 <div class="intro" id="intro" aria-hidden="true">
@@ -591,11 +591,12 @@ G:{name:'Gold',hex:'#F4B223',sh:'<path d="M9 2 L16 15 L2 15 Z" fill="#C88A06"/>'
 Gr:{name:'Green',hex:'#1E7A46',sh:'<rect x="3" y="3" width="12" height="12" fill="#1E7A46"/>'}};
 const ORDER=['C','B','G','Gr'];
 const CATS=[
-["Mustang Pride",["Mascot", "School Colors", "Spirit Day", "Pep Rally", "High Five", "Mustang Market"]],
-["Our School",["Library", "Cafeteria", "Gym", "Playground", "Front Office", "Hallway"]],
-["Specials",["Art", "Music", "PE", "Media Center", "STEM", "Recess"]],
+["Mustang Pride",["Mascot", "School Colors", "Spirit Day", "Pep Rally", "High Five", "Go Mustangs!"]],
+["Mustang Strong",["S · Safe", "T · Trustworthy", "R · Respectful", "O · Own My Actions", "N · Never Give Up", "G · Grow Every Day"]],
+["Our School",["Media Center", "Cafeteria", "Gym", "Office", "Health Room", "Car Rider Hallway"]],
+["Recess & Specials",["Art", "Music", "PE", "Recess", "Blacktop", "Playground"]],
 ["School Day",["Morning Announcements", "Bus Ride", "Lunch", "Line Leader", "Homework", "Dismissal"]],
-["Big Events",["Field Day", "Book Fair", "Science Fair", "Fun Run", "Picture Day", "Spring Concert"]],
+["Big Events",["Field Day", "Book Fair", "Winter Concert", "Spirit Week", "Picture Day", "Science Fair"]],
 ["Learning",["Reading", "Math", "Science", "Spelling", "Writing", "Social Studies"]]];
 const POWER=[['Stroll Back','Reverse the direction of play.'],['Sit Down','Skip the next player.'],['Pop Quiz','Next player draws 2 unless they stack.'],['Clean Up','Discard every card in your hand from this category.'],['Roll Call','Every opponent draws 1.']];
 const BOOSTS=[['cheat','Cheat Sheet'],['swap','Add/Drop'],['pass','Hall Pass']];
@@ -619,7 +620,7 @@ const pad=n=>String(n).padStart(2,'0');
 const EDITION=(()=>{try{return (window.FORCE_DECK||new URLSearchParams(location.search).get('deck')||'').toLowerCase();}catch(e){return '';}})();
 // Darnestown Elementary school spirit deck. Places and S.T.R.O.N.G. are placeholders until the school confirms.
 const STUDY={};
-STUDY.mustangs={"Mascot": ["The animal that stands for our school. Ours is the Mustang, a wild horse that is strong and fast.", ""], "School Colors": ["Blue and yellow. You see them on shirts, signs and spirit days.", ""], "Spirit Day": ["A day when everyone dresses up to show school pride, like wearing blue and yellow.", ""], "Pep Rally": ["A loud, happy get-together to cheer for our school.", ""], "High Five": ["Slapping hands with a friend to say \"nice job!\"", ""], "Mustang Market": ["Our school store.", ""], "Library": ["The room full of books you can read and borrow.", ""], "Cafeteria": ["Where we eat lunch together.", ""], "Gym": ["The big room for PE, games and assemblies.", ""], "Playground": ["The place outside with swings, slides and space to run.", ""], "Front Office": ["Where visitors sign in and the office staff help everyone.", ""], "Hallway": ["The path that connects the classrooms. Walk, don't run!", ""], "Art": ["The special where you draw, paint and build things.", ""], "Music": ["The special where you sing, play instruments and learn about sound.", ""], "PE": ["Physical education. The special where you move, play games and get strong.", ""], "Media Center": ["Another name for the library, with books and computers.", ""], "STEM": ["Science, technology, engineering and math. You build, test and solve problems.", ""], "Recess": ["Free time to play outside.", ""], "Morning Announcements": ["The news everyone hears at the start of the school day.", ""], "Bus Ride": ["The trip to and from school on the school bus.", ""], "Lunch": ["The time in the middle of the day when we eat.", ""], "Line Leader": ["The student at the front of the line who leads the class.", ""], "Homework": ["Practice work you take home and do after school.", ""], "Dismissal": ["The end of the school day, when everyone heads home.", ""], "Field Day": ["A day of outdoor games and races with your class.", ""], "Book Fair": ["When the school sells books for a few days. Time to pick a new favorite!", ""], "Science Fair": ["Students show off science projects they made.", ""], "Fun Run": ["A running event, often to raise money for the school.", ""], "Picture Day": ["The day everyone gets a school photo taken. Smile!", ""], "Spring Concert": ["A show where students sing and play music for families.", ""], "Reading": ["Looking at words and understanding the story or facts.", ""], "Math": ["Working with numbers, shapes and patterns.", ""], "Science": ["Asking questions about the world and testing ideas to find answers.", ""], "Spelling": ["Putting letters in the right order to make words.", ""], "Writing": ["Putting your ideas into words on paper.", ""], "Social Studies": ["Learning about people, places, maps and history.", ""]};
+STUDY.mustangs={"Mascot": ["The animal that stands for our school. Ours is the Mustang, a wild horse that is strong and fast.", ""], "School Colors": ["Blue and yellow. You see them on shirts, signs and spirit days.", ""], "Spirit Day": ["A day when everyone dresses up to show school pride, like wearing blue and yellow.", ""], "Pep Rally": ["A loud, happy get-together to cheer for our school.", ""], "High Five": ["Slapping hands with a friend to say \"nice job!\"", ""], "Go Mustangs!": ["Our school cheer.", ""], "S · Safe": ["S is for Safe. Keep yourself and others safe.", ""], "T · Trustworthy": ["T is for Trustworthy. People can count on you to tell the truth and do what you say.", ""], "R · Respectful": ["R is for Respectful. Treat people and things the way you want to be treated.", ""], "O · Own My Actions": ["O is for Own My Actions. Take responsibility for what you do, good or bad.", ""], "N · Never Give Up": ["N is for Never Give Up. Keep trying, even when it is hard.", ""], "G · Grow Every Day": ["G is for Grow Every Day. Learn something new and get a little better each day.", ""], "Media Center": ["Our library, full of books you can read and borrow, plus computers.", ""], "Cafeteria": ["Where we eat lunch together.", ""], "Gym": ["The big room for PE, games and assemblies.", ""], "Office": ["Where visitors sign in and the office staff help everyone.", ""], "Health Room": ["Where you go if you feel sick or get hurt.", ""], "Car Rider Hallway": ["The hallway where car riders wait to be picked up.", ""], "Art": ["The special where you draw, paint and build things.", ""], "Music": ["The special where you sing, play instruments and learn about sound.", ""], "PE": ["Physical education. The special where you move, play games and get strong.", ""], "Recess": ["Free time to play outside.", ""], "Blacktop": ["The paved area outside for games like four square and basketball.", ""], "Playground": ["The place outside with swings, slides and space to run.", ""], "Morning Announcements": ["The news everyone hears at the start of the school day.", ""], "Bus Ride": ["The trip to and from school on the school bus.", ""], "Lunch": ["The time in the middle of the day when we eat.", ""], "Line Leader": ["The student at the front of the line who leads the class.", ""], "Homework": ["Practice work you take home and do after school.", ""], "Dismissal": ["The end of the school day, when everyone heads home.", ""], "Field Day": ["A day of outdoor games and races with your class.", ""], "Book Fair": ["When the school sells books for a few days. Time to pick a new favorite!", ""], "Winter Concert": ["A show where students sing and play music for families in winter.", ""], "Spirit Week": ["A week of fun dress-up days to show school spirit.", ""], "Picture Day": ["The day everyone gets a school photo taken. Smile!", ""], "Science Fair": ["Students show off science projects they made.", ""], "Reading": ["Looking at words and understanding the story or facts.", ""], "Math": ["Working with numbers, shapes and patterns.", ""], "Science": ["Asking questions about the world and testing ideas to find answers.", ""], "Spelling": ["Putting letters in the right order to make words.", ""], "Writing": ["Putting your ideas into words on paper.", ""], "Social Studies": ["Learning about people, places, maps and history.", ""]};
 const STUDYNAME=EDITION==='gamecocks'?'Film Room':'Study Hall';
 function openStudy(){const d=STUDY[EDITION||'main'];if(!d)return;
   const lab=f=>String(f).replace(/^#[^:]*:/,'');const show=f=>String(f).startsWith('@')?'Hand sign':lab(f);
@@ -653,7 +654,7 @@ const ICO={
  'Pop Quiz':'<path d="M30 60 H90 M60 30 V90"/>',
  'Clean Up':'<path d="M22 34 H74 M22 60 H74 M22 86 H74"/><path d="M86 60 H110 M100 50 L110 60 L100 70"/>',
  'Roll Call':'<circle cx="24" cy="50" r="11"/><circle cx="60" cy="42" r="12"/><circle cx="96" cy="50" r="11"/><path d="M8 92 A16 16 0 0 1 40 92"/><path d="M42 88 A18 18 0 0 1 78 88"/><path d="M80 92 A16 16 0 0 1 112 92"/>'};
-const SHORT={"Mustang Pride": "Pride", "Our School": "Our School", "Specials": "Specials", "School Day": "School Day", "Big Events": "Events", "Learning": "Learning"};
+const SHORT={"Mustang Pride": "Pride", "Mustang Strong": "Strong", "Our School": "Our School", "Recess & Specials": "Specials", "School Day": "School Day", "Big Events": "Events", "Learning": "Learning"};
 function fitFace(t){const ws=t.split(/\s+/);let best={k:0,lines:[t]};
   const split=(L)=>{if(L===1)return [ws.join(' ')];let bestL=null,bm=1e9;
     const rec=(i,acc)=>{if(acc.length===L-1){const l=acc.concat([ws.slice(i).join(' ')]);if(!l[l.length-1]||l.some(x=>x.length<=2))return;const m=Math.max(...l.map(x=>x.length));if(m<bm){bm=m;bestL=l;}return;}
@@ -1052,6 +1053,16 @@ function seat(p){
   if(p===0){const pts=S.hands[0].slice(0,n).reduce((x,c)=>x+PTS[c.t],0);
     return `<div class="seat s0${on?' on':''}${sat}">${bb}<div class="avw">${avHTML(0)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div style="text-align:center"><div class="nm"${myName().length>6?' style="font-size:'+(myName().length>9?11:12)+'px!important"':''}>${myName()?esc(myName()).toUpperCase():'YOU'}</div>${status}</div><div class="score"><small>Score</small><b>${pts}</b></div></div>`;}
   return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
+// Every card face must fit its card: shrink the words until they fit, whatever font the phone ends up using.
+function fitCardText(root){(root||document).querySelectorAll('.lc .tx').forEach(tx=>{const c=tx.closest('.lc');if(!c)return;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
+  tx.style.removeProperty('font-size');const cs=getComputedStyle(c),pw=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
+  const tag=c.querySelector('.ppill,.pcat');const ph=H-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(tag?tag.offsetHeight:0)-2;
+  let f=parseFloat(getComputedStyle(tx).fontSize),n=0;
+  while(n++<40&&f>5&&(tx.scrollWidth>tx.clientWidth||tx.scrollWidth>pw||tx.offsetWidth>pw||tx.offsetHeight>ph)){f*=.93;tx.style.setProperty('font-size',f+'px','important');}});}
+let fitQ=0;const fitSoon=()=>{if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitCardText();});};
+try{new MutationObserver(fitSoon).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{document.fonts&&document.fonts.ready.then(fitSoon);document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fitSoon);}catch(e){}
+addEventListener('resize',fitSoon);
 function fitHand(){
   const el=$('hand'),n=el.children.length;if(!n)return;
   document.querySelector('.app').classList.toggle('tight',n>9);
@@ -1118,7 +1129,7 @@ function showGuide(done){
   const slides=[
     ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:'Mascot',color:'C',id:-1})}${ex({t:'base',face:'Field Day',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p><p><b>Card too small?</b> Press and hold it to see it bigger.</p>`],
     ['Or match the category',`<div class="gcards">${ex({t:'base',face:'Bus Ride',color:'C',id:-1})}${ex({t:'base',face:'Lunch',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${'part of the School Day'}, so they match even though the colors don't.</p><p>The ${GAME_CATS} tiles at the top of the screen are the game's ${GAME_CATS} categories. Each tile is its own category, so a Big Events card only matches Big Events. Know your school, get more moves.</p>`],
-    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:'Library',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:'School Day',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
+    ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:'Media Center',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:'School Day',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
     ['Draw, stack, win',`<p>Nothing to play? Tap the deck. A wrong card costs you a draw.</p><p>+2 stacks on +2, and +4 stacks on either. Nothing to stack? You take them all.</p><p>Empty your hand to win. If moves run out, the lowest score wins.</p>`]];
@@ -1169,8 +1180,8 @@ function render(){
   $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>{let h=cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(okIds.has(c.id)?' ok':''));
     if(okIds.has(c.id)){const i=h.indexOf('>')+1;h=h.slice(0,i)+`<span class="rktag">${esc(rkTag(c))}</span>`+h.slice(i);}return h;}).join('');
   rkNudge(rkOn&&!anyCard,okIds.size>0);
-  fitHand();}
-window.addEventListener('resize',()=>{if(S)fitHand();});
+  fitHand();fitCardText();}
+window.addEventListener('resize',()=>{if(S){fitHand();fitCardText();}});
 
 const DEFAV=EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;
