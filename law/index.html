@@ -94,6 +94,7 @@ button{font:inherit;color:inherit}
 .hand .lc.picked{transform:translateY(-6px);border-color:var(--mg)}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--cr);color:var(--ch);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
 .toast.show{opacity:1}
+.toast.low{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(10,10,12,.82);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .ov.show{display:flex}
@@ -539,10 +540,15 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
 .fan .fc{position:absolute;left:50%;bottom:50%;width:26px;height:calc(50% + 24px);margin-left:-13px;transform-origin:50% 100%;transform:rotate(var(--r));border-radius:5px;background:#202124;border:2px solid #F4B223;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .fan .fc::after{content:"";position:absolute;left:3px;right:3px;top:3px;height:9px;border-radius:2px;background:rgba(244,178,35,.35)}
 .fan .fc.in{animation:fanin .45s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--d)}
+@keyframes fantuck{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r))}}
+.fan .fc.tuck{animation:fantuck .35s cubic-bezier(.3,.8,.3,1)}
+.flip{perspective:600px;position:relative}.flip .ff,.flip .fb{backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:flipf .9s both}.flip .fb{position:absolute;left:0;top:0;animation-name:flipb}
+@keyframes flipb{0%,30%{transform:rotateY(0)}62%,100%{transform:rotateY(180deg)}}
+@keyframes flipf{0%,30%{transform:rotateY(-180deg)}62%,100%{transform:rotateY(0)}}
 @keyframes fanin{from{transform:rotate(var(--r)) scaleY(.2);opacity:0}to{transform:rotate(var(--r)) scaleY(1);opacity:1}}
 body.mustangs .fan .fc{background:#14264A;border-color:#F2B705}
 body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
-@media (prefers-reduced-motion: reduce){.fan .fc.in{animation:none}}
+@media (prefers-reduced-motion: reduce){.fan .fc.in,.fan .fc.tuck{animation:none}}
 </style>
 </head>
 <body>
@@ -755,7 +761,8 @@ function cardHTML(c,w,extra=''){
   return `<button type="button" class="lc" style="${st};--b:${b}" ${extra} aria-label="${esc(label(c))}">${extra.includes('data-id')&&S&&S.over?pts:''}${shp(c.color)}${mid}</button>`;}
 
 let S,timer=null,toastT=null,flashT={};
-function toast(m,ms=2300){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
+function toast(m,ms=2300,low){const t=$('toast');t.textContent=m;t.classList.toggle('low',!!low);
+  t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 const FACE_FILES=ROSTER.map(r=>r[2]);
 const FACE=(f,m)=>{const i=FACE_FILES.indexOf(f);if(i<0)return false;return !!FSUF[m];};
 const FSUF={surprise:'sur',frustration:'fru',happy:'hap'};
@@ -777,15 +784,18 @@ function fly(fromEl,toEl,html,ms,cb,arc){
   const w=d.offsetWidth,h=d.offsetHeight,x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2;
   d.style.left=x0+'px';d.style.top=y0+'px';let done=false;
   const fin=()=>{if(done)return;done=true;d.remove();cb&&cb();};
-  try{const dx=x1-x0,dy=y1-y0,sg=dx>=0?1:-1,frames=arc==='draw'?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.14,transform:`translate(${sg*6}px,-18px) scale(1.07) rotate(${-sg*4}deg)`},{offset:.55,transform:`translate(${dx*.55}px,${dy*.55-54}px) scale(1.16) rotate(${sg*12}deg)`},{offset:.88,transform:`translate(${dx}px,${dy+8}px) scale(.9) rotate(${sg*3}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.86) rotate(0deg)`}]:arc?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.45,transform:`translate(${dx*.45}px,${dy*.45-46}px) scale(1.18) rotate(${dx>=0?10:-10}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.82) rotate(0deg)`}]:[{transform:'translate(0,0) scale(.55) rotate(8deg)',opacity:.85},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(-4deg)`,opacity:1}];
-    const an=d.animate(frames,{duration:ms,easing:arc==='draw'?'cubic-bezier(.4,0,.3,1)':arc?'cubic-bezier(.45,.05,.35,1)':'cubic-bezier(.2,.7,.2,1)'});an.onfinish=fin;}catch(e){}
+  try{const dx=x1-x0,dy=y1-y0,sg=dx>=0?1:-1,frames=arc==='play'?[{transform:'translate(0,0) scale(.42) rotate(0deg)'},{offset:.18,transform:`translate(${dx*.06}px,${dy*.06-26}px) scale(.62) rotate(${-sg*6}deg)`},{offset:.6,transform:`translate(${dx*.62}px,${dy*.62-40}px) scale(1.12) rotate(${sg*8}deg)`},{offset:.86,transform:`translate(${dx}px,${dy-6}px) scale(1.04) rotate(${sg*2}deg)`},{transform:`translate(${dx}px,${dy}px) scale(1.07) rotate(0deg)`}]:arc==='draw'?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.14,transform:`translate(${sg*6}px,-18px) scale(1.07) rotate(${-sg*4}deg)`},{offset:.55,transform:`translate(${dx*.55}px,${dy*.55-54}px) scale(1.16) rotate(${sg*12}deg)`},{offset:.88,transform:`translate(${dx}px,${dy+8}px) scale(.9) rotate(${sg*3}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.86) rotate(0deg)`}]:arc?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.45,transform:`translate(${dx*.45}px,${dy*.45-46}px) scale(1.18) rotate(${dx>=0?10:-10}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.82) rotate(0deg)`}]:[{transform:'translate(0,0) scale(.55) rotate(8deg)',opacity:.85},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(-4deg)`,opacity:1}];
+    const an=d.animate(frames,{duration:ms,easing:arc==='draw'||arc==='play'?'cubic-bezier(.4,0,.3,1)':arc?'cubic-bezier(.45,.05,.35,1)':'cubic-bezier(.2,.7,.2,1)'});an.onfinish=fin;}catch(e){}
   setTimeout(fin,ms+250);}
 const seatEl=p=>p===0?$('hand'):(document.querySelector('#seat'+p+' .av'));
 function animatePlay(p,c,cb){react(p,c.t==='base'?'play':'hype');
   if(S.hands[p].length===1&&S.hands[p][0]===c){cb();return;}
   S.busy=true;let from=seatEl(p);
-  if(p===0){const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){from=el;el.style.visibility='hidden';}}
-  fly(from,$('pile'),cardHTML(c,110),620,()=>{S.busy=false;cb();});}
+  if(p===0){const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){from=el;el.style.visibility='hidden';}
+    fly(from,$('pile'),cardHTML(c,110),620,()=>{S.busy=false;cb();});return;}
+  const fc=document.querySelectorAll(`#seat${p} .fan .fc`),src=fc.length?fc[Math.floor((fc.length-1)/2)]:from;
+  S.out=S.out||[0,0,0,0];if(src&&canFly()){const r=src.getBoundingClientRect();from={getBoundingClientRect:()=>r};S.out[p]=1;render();}
+  fly(from,$('pile'),`<div class="flip"><div class="ff">${cardHTML(c,110)}</div><div class="fb">${cardHTML(null,110)}</div></div>`,900,()=>{S.out[p]=0;S.busy=false;cb();},'play');}
 function flyDraw(p,n,cb){
   if(!canFly()||n<=0){cb&&cb();return;}
   let left=n;S.busy=true;
@@ -870,7 +880,7 @@ function draw(p,n){const got=[];
 function next(skip){let p=S.cur;for(let i=0;i<=skip;i++)p=(p+S.dir+4)%4;return p;}
 function endTurn(skip=0){if(S.over)return;S.cur=next(skip);startTurn();}
 function startTurn(){clearTimeout(idleT);if(S.over)return;
-  if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over)toast('👆 Card too small? Press and hold it to see it bigger.',4500);},600);}
+  if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over)toast('👆 Card too small? Press and hold it to see it bigger.',4500,true);},600);}
   
   if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),1500);return;}
   if(S.moves<=0){finish(null);return;}
@@ -1141,7 +1151,7 @@ const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg
 const FANN={};
 function fanHTML(p,n){const v=Math.min(n,14),prev=FANN[p]===undefined?v:FANN[p];FANN[p]=v;if(!v)return '<div class="fan"></div>';
   const spread=Math.min(130,15*(v-1)),side=p===1?-22:p===3?22:0;
-  let h='<div class="fan">';for(let i=0;i<v;i++){const r=(v>1?-spread/2+spread*i/(v-1):0)+side;h+=`<i class="fc${i>=prev?' in':''}" style="--r:${r.toFixed(1)}deg;--d:${(i-prev)*70}ms"></i>`;}
+  let h='<div class="fan">';for(let i=0;i<v;i++){const r=(v>1?-spread/2+spread*i/(v-1):0)+side;const ps=Math.min(130,15*(prev-1)),r0=(prev>1?-ps/2+ps*Math.min(i,prev-1)/(prev-1):0)+side;h+=`<i class="fc${i>=prev?' in':v<prev?' tuck':''}" style="--r:${r.toFixed(1)}deg;--r0:${r0.toFixed(1)}deg;--d:${(i-prev)*70}ms"></i>`;}
   return h+'</div>';}
 function seat(p){
   const n=S.phase==='deal'?Math.min(S.dealt,S.hands[p].length):S.hands[p].length;
@@ -1149,7 +1159,7 @@ function seat(p){
   const status=f?`<div class="flash${f.bad?' bad':''}">${esc(f.text)}</div>`:`<div class="cnt">${pad(n)}</div>`;
   if(p===0){const pts=S.hands[0].slice(0,n).reduce((x,c)=>x+PTS[c.t],0);
     return `<div class="seat s0${on?' on':''}${sat}">${bb}<div class="avw">${avHTML(0)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div style="text-align:center"><div class="nm"${myName().length>6?' style="font-size:'+(myName().length>9?11:12)+'px!important"':''}>${myName()?esc(myName()).toUpperCase():'YOU'}</div>${status}</div><div class="score"><small>Score</small><b>${pts}</b></div></div>`;}
-  return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${fanHTML(p,n)}${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
+  return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${fanHTML(p,n-((S.out&&S.out[p])||0))}${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
 // Every card face must fit its card: shrink the words until they fit, whatever font the phone ends up using.
 function fitCardText(root){(root||document).querySelectorAll('.lc .tx').forEach(tx=>{const c=tx.closest('.lc');if(!c)return;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
   tx.style.removeProperty('font-size');const cs=getComputedStyle(c),pw=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
