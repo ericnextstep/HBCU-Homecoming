@@ -535,6 +535,14 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
 .drawpile.rkdraw{filter:drop-shadow(0 0 6px #FFC93C) drop-shadow(0 0 16px rgba(255,201,60,.9));animation:rkdp 1.3s ease-in-out infinite}
 @keyframes rkdp{50%{filter:drop-shadow(0 0 10px #FFC93C) drop-shadow(0 0 26px rgba(255,201,60,1))}}
 @media(prefers-reduced-motion:reduce){.hand.rookie .lc.ok,.drawpile.rkdraw{animation:none}}
+.fan{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fan .fc{position:absolute;left:50%;bottom:50%;width:26px;height:calc(50% + 24px);margin-left:-13px;transform-origin:50% 100%;transform:rotate(var(--r));border-radius:5px;background:#202124;border:2px solid #F4B223;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.fan .fc::after{content:"";position:absolute;left:3px;right:3px;top:3px;height:9px;border-radius:2px;background:rgba(244,178,35,.35)}
+.fan .fc.in{animation:fanin .45s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--d)}
+@keyframes fanin{from{transform:rotate(var(--r)) scaleY(.2);opacity:0}to{transform:rotate(var(--r)) scaleY(1);opacity:1}}
+body.mustangs .fan .fc{background:#14264A;border-color:#F2B705}
+body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
+@media (prefers-reduced-motion: reduce){.fan .fc.in{animation:none}}
 </style>
 </head>
 <body>
@@ -1129,13 +1137,19 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
 if(SMALL){const ln=document.querySelector('.startbar p');if(ln)ln.textContent=ln.textContent.replace('6 categories','4 categories');}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
+// Opponents hold their cards: a fan of card backs peeks out behind their picture and grows or shrinks with their hand.
+const FANN={};
+function fanHTML(p,n){const v=Math.min(n,14),prev=FANN[p]===undefined?v:FANN[p];FANN[p]=v;if(!v)return '<div class="fan"></div>';
+  const spread=Math.min(130,15*(v-1)),side=p===1?-22:p===3?22:0;
+  let h='<div class="fan">';for(let i=0;i<v;i++){const r=(v>1?-spread/2+spread*i/(v-1):0)+side;h+=`<i class="fc${i>=prev?' in':''}" style="--r:${r.toFixed(1)}deg;--d:${(i-prev)*70}ms"></i>`;}
+  return h+'</div>';}
 function seat(p){
   const n=S.phase==='deal'?Math.min(S.dealt,S.hands[p].length):S.hands[p].length;
   const f=S.flash[p],on=S.cur===p&&!S.over&&S.phase==='play',bb=S.bub[p]?`<div class="bubble ${['b-me','b-ul','b-left','b-ur'][p]}">${esc(S.bub[p])}</div>`:'',sat=Array.isArray(S.sat)&&S.sat.includes(p)?' sat':'';
   const status=f?`<div class="flash${f.bad?' bad':''}">${esc(f.text)}</div>`:`<div class="cnt">${pad(n)}</div>`;
   if(p===0){const pts=S.hands[0].slice(0,n).reduce((x,c)=>x+PTS[c.t],0);
     return `<div class="seat s0${on?' on':''}${sat}">${bb}<div class="avw">${avHTML(0)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div style="text-align:center"><div class="nm"${myName().length>6?' style="font-size:'+(myName().length>9?11:12)+'px!important"':''}>${myName()?esc(myName()).toUpperCase():'YOU'}</div>${status}</div><div class="score"><small>Score</small><b>${pts}</b></div></div>`;}
-  return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
+  return `<div class="seat s${p}${on?' on':''}${sat}">${bb}<div class="avw${S.react&&S.react[p]?' rx-'+S.react[p]:''}" style="--bd:${(p*0.7).toFixed(1)}s;animation-delay:${S.reactAt&&S.react&&S.react[p]?-(Date.now()-S.reactAt[p]):0}ms">${fanHTML(p,n)}${avHTML(p)}${sat?`<div class="xo">${XSVG}</div>`:''}</div><div class="nm">${NAMES[p]}</div>${status}</div>`;}
 // Every card face must fit its card: shrink the words until they fit, whatever font the phone ends up using.
 function fitCardText(root){(root||document).querySelectorAll('.lc .tx').forEach(tx=>{const c=tx.closest('.lc');if(!c)return;const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
   tx.style.removeProperty('font-size');const cs=getComputedStyle(c),pw=W-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
