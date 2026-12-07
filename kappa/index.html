@@ -769,8 +769,8 @@ function fly(fromEl,toEl,html,ms,cb,arc){
   const w=d.offsetWidth,h=d.offsetHeight,x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2;
   d.style.left=x0+'px';d.style.top=y0+'px';let done=false;
   const fin=()=>{if(done)return;done=true;d.remove();cb&&cb();};
-  try{const dx=x1-x0,dy=y1-y0,frames=arc?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.45,transform:`translate(${dx*.45}px,${dy*.45-46}px) scale(1.18) rotate(${dx>=0?10:-10}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.82) rotate(0deg)`}]:[{transform:'translate(0,0) scale(.55) rotate(8deg)',opacity:.85},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(-4deg)`,opacity:1}];
-    const an=d.animate(frames,{duration:ms,easing:arc?'cubic-bezier(.45,.05,.35,1)':'cubic-bezier(.2,.7,.2,1)'});an.onfinish=fin;}catch(e){}
+  try{const dx=x1-x0,dy=y1-y0,sg=dx>=0?1:-1,frames=arc==='draw'?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.14,transform:`translate(${sg*6}px,-18px) scale(1.07) rotate(${-sg*4}deg)`},{offset:.55,transform:`translate(${dx*.55}px,${dy*.55-54}px) scale(1.16) rotate(${sg*12}deg)`},{offset:.88,transform:`translate(${dx}px,${dy+8}px) scale(.9) rotate(${sg*3}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.86) rotate(0deg)`}]:arc?[{transform:'translate(0,0) scale(1) rotate(0deg)'},{offset:.45,transform:`translate(${dx*.45}px,${dy*.45-46}px) scale(1.18) rotate(${dx>=0?10:-10}deg)`},{transform:`translate(${dx}px,${dy}px) scale(.82) rotate(0deg)`}]:[{transform:'translate(0,0) scale(.55) rotate(8deg)',opacity:.85},{transform:`translate(${dx}px,${dy}px) scale(1) rotate(-4deg)`,opacity:1}];
+    const an=d.animate(frames,{duration:ms,easing:arc==='draw'?'cubic-bezier(.4,0,.3,1)':arc?'cubic-bezier(.45,.05,.35,1)':'cubic-bezier(.2,.7,.2,1)'});an.onfinish=fin;}catch(e){}
   setTimeout(fin,ms+250);}
 const seatEl=p=>p===0?$('hand'):(document.querySelector('#seat'+p+' .av'));
 function animatePlay(p,c,cb){react(p,c.t==='base'?'play':'hype');
@@ -781,7 +781,7 @@ function animatePlay(p,c,cb){react(p,c.t==='base'?'play':'hype');
 function flyDraw(p,n,cb){
   if(!canFly()||n<=0){cb&&cb();return;}
   let left=n;S.busy=true;
-  for(let i=0;i<n;i++)setTimeout(()=>fly($('drawPile'),seatEl(p),cardHTML(null,74),820,()=>{if(--left===0){S.busy=false;cb&&cb();}},true),i*290);}
+  for(let i=0;i<n;i++)setTimeout(()=>fly($('drawPile'),seatEl(p),cardHTML(null,74),1150,()=>{if(--left===0){S.busy=false;cb&&cb();}},'draw'),i*480);}
 let starter=Math.floor(Math.random()*4)-1,introT=[],talkOn=true,idleT=null;
 talkOn=false;try{talkOn=localStorage.getItem('yardTalk')==='on';}catch(e){}
 const TALK={stacked:["Oh hell nah!","Y'all wrong for that!","I see how it is.","Nah, run that back.","Oh, it's like that?"],
