@@ -1,0 +1,166 @@
+# Turns the full game into the Darnestown elementary school build.
+# The school deck ships only its own content: no college, Greek or Homecoming text, data or keys.
+# Called by make_editions.py for the darnestown folder. Fails loudly if an anchor in index.html moves.
+import re
+
+CATS = [
+ ('Mustang Pride', ['Mascot', 'School Colors', 'Spirit Day', 'Pep Rally', 'High Five', 'Mustang Market']),
+ ('Our School', ['Library', 'Cafeteria', 'Gym', 'Playground', 'Front Office', 'Hallway']),
+ ('Specials', ['Art', 'Music', 'PE', 'Media Center', 'STEM', 'Recess']),
+ ('School Day', ['Morning Announcements', 'Bus Ride', 'Lunch', 'Line Leader', 'Homework', 'Dismissal']),
+ ('Big Events', ['Field Day', 'Book Fair', 'Science Fair', 'Fun Run', 'Picture Day', 'Spring Concert']),
+ ('Learning', ['Reading', 'Math', 'Science', 'Spelling', 'Writing', 'Social Studies']),
+]
+SHORT = {'Mustang Pride': 'Pride', 'Our School': 'Our School', 'Specials': 'Specials',
+         'School Day': 'School Day', 'Big Events': 'Events', 'Learning': 'Learning'}
+DEFS = {
+ 'Mascot': 'The animal that stands for our school. Ours is the Mustang, a wild horse that is strong and fast.',
+ 'School Colors': 'Blue and yellow. You see them on shirts, signs and spirit days.',
+ 'Spirit Day': 'A day when everyone dresses up to show school pride, like wearing blue and yellow.',
+ 'Pep Rally': 'A loud, happy get-together to cheer for our school.',
+ 'High Five': 'Slapping hands with a friend to say "nice job!"',
+ 'Mustang Market': 'Our school store.',
+ 'Library': 'The room full of books you can read and borrow.',
+ 'Cafeteria': 'Where we eat lunch together.',
+ 'Gym': 'The big room for PE, games and assemblies.',
+ 'Playground': 'The place outside with swings, slides and space to run.',
+ 'Front Office': 'Where visitors sign in and the office staff help everyone.',
+ 'Hallway': 'The path that connects the classrooms. Walk, don\'t run!',
+ 'Art': 'The special where you draw, paint and build things.',
+ 'Music': 'The special where you sing, play instruments and learn about sound.',
+ 'PE': 'Physical education. The special where you move, play games and get strong.',
+ 'Media Center': 'Another name for the library, with books and computers.',
+ 'STEM': 'Science, technology, engineering and math. You build, test and solve problems.',
+ 'Recess': 'Free time to play outside.',
+ 'Morning Announcements': 'The news everyone hears at the start of the school day.',
+ 'Bus Ride': 'The trip to and from school on the school bus.',
+ 'Lunch': 'The time in the middle of the day when we eat.',
+ 'Line Leader': 'The student at the front of the line who leads the class.',
+ 'Homework': 'Practice work you take home and do after school.',
+ 'Dismissal': 'The end of the school day, when everyone heads home.',
+ 'Field Day': 'A day of outdoor games and races with your class.',
+ 'Book Fair': 'When the school sells books for a few days. Time to pick a new favorite!',
+ 'Science Fair': 'Students show off science projects they made.',
+ 'Fun Run': 'A running event, often to raise money for the school.',
+ 'Picture Day': 'The day everyone gets a school photo taken. Smile!',
+ 'Spring Concert': 'A show where students sing and play music for families.',
+ 'Reading': 'Looking at words and understanding the story or facts.',
+ 'Math': 'Working with numbers, shapes and patterns.',
+ 'Science': 'Asking questions about the world and testing ideas to find answers.',
+ 'Spelling': 'Putting letters in the right order to make words.',
+ 'Writing': 'Putting your ideas into words on paper.',
+ 'Social Studies': 'Learning about people, places, maps and history.',
+}
+ROSTER = [('Ace', 'Line leader', 'kid-ace'), ('Sunny', 'Book worm', 'kid-sunny'), ('Rocket', 'Fast runner', 'kid-rocket'),
+          ('Star', 'Class artist', 'kid-star'), ('Scout', 'Science whiz', 'kid-scout'), ('Pixel', 'Math champ', 'kid-pixel')]
+TAGLINE = ('Play your cards.', 'Lead the herd.')
+HOWTO = 'You vs. 3 classmates · 6 categories a game · lowest score wins'
+NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.2.'
+HERO_ALT = 'Gold horseshoe with three stars'
+
+def js(v):
+    import json
+    return json.dumps(v, ensure_ascii=False)
+
+def sub1(s, old, new, label):
+    n = s.count(old)
+    if n != 1:
+        raise SystemExit(f'kidify: expected 1 match for {label}, found {n}')
+    return s.replace(old, new)
+
+def block(s, start, end_marker, new, label):
+    a = s.find(start)
+    if a < 0:
+        raise SystemExit(f'kidify: missing {label}')
+    b = s.find(end_marker, a)
+    if b < 0:
+        raise SystemExit(f'kidify: no end for {label}')
+    return s[:a] + new + s[b + len(end_marker):]
+
+def kidify(s):
+    # ---- page shell
+    s = sub1(s, '<meta name="apple-mobile-web-app-title" content="Homecoming">', '<meta name="apple-mobile-web-app-title" content="Go Mustangs">', 'home screen title')
+    s = sub1(s, '<link rel="apple-touch-icon" href="icon-180.png">', '<link rel="apple-touch-icon" href="darnestown/icon-180.png">', 'touch icon')
+    s = sub1(s, '<link rel="icon" href="icon-192.png">', '<link rel="icon" href="darnestown/icon-192.png">', 'icon')
+    s = sub1(s, '<link rel="manifest" href="manifest.webmanifest">', '<link rel="manifest" href="darnestown/manifest.webmanifest">', 'manifest')
+    s = re.sub(r'/\* VOICE:[^*]*\*/', '/* Darnestown school spirit deck */', s, count=1)
+    s = sub1(s, 'Bands<i>|</i>Classics<i>|</i>Mascots<i>|</i>Grads<br>The Divine Nine', 'Pride<i>|</i>Our School<i>|</i>Specials<br>School Day<i>|</i>Events<i>|</i>Learning', 'category tabs')
+    s = sub1(s, '<h1 class="wtitle wm"><span>HBCU</span><span>HOMECOMING</span></h1>', '<h1 class="wtitle wm"><span>GO</span><span>MUSTANGS!</span></h1>', 'heading')
+    s = sub1(s, '<div class="wsub wm">The Card Game</div>', '<div class="wsub wm">The Darnestown Card Game</div>', 'subhead')
+    s = sub1(s, '<img src="art/hero2.jpg" alt="Marching band trumpet player">', f'<img src="art/ms_poster.jpg" alt="{HERO_ALT}">', 'hero')
+    s = sub1(s, '<span>Play your cards</span><span>to run the Yard.</span>', f'<span>{TAGLINE[0]}</span><span>{TAGLINE[1]}</span>', 'tagline')
+    s = sub1(s, '<p>You vs. 3 players from campus · 6 categories a game · lowest score wins</p>', f'<p>{HOWTO}</p><p class="nonendorse">{NOTE}</p>', 'how to play line')
+    s = sub1(s, '<div class="ihc wm"><span>HBCU</span><span>HOMECOMING</span></div>', '<div class="ihc wm"><span>GO</span><span>MUSTANGS!</span></div>', 'intro heading')
+    s = sub1(s, '<img class="iimg" id="iimg" src="art/hero2.jpg" alt="">', f'<img class="iimg" id="iimg" src="art/ms_poster.jpg" alt="{HERO_ALT}">', 'intro image')
+    s = sub1(s, '<button class="iskip" id="iskip" type="button">Skip</button>', '<button class="iskip" id="iskip" type="button" aria-label="Skip the intro">Skip</button>', 'skip button')
+    s = s.replace('// 1. stripes sweep + HBCU HOMECOMING', '// 1. stripes sweep + title')
+
+    # ---- deck data: only the school deck ships
+    cats_js = 'const CATS=[\n' + ',\n'.join(f'[{js(c)},{js(items)}]' for c, items in CATS) + '];\n'
+    s = block(s, 'const CATS=[', ']];\n', cats_js, 'default CATS')
+    for name in ['KAPPA_CATS', 'HOWARD_CATS', 'GAMECOCK_CATS', 'LAW_CATS', 'MUSTANG_CATS']:
+        s = block(s, f'const {name}=[', ']];\n', '', name)
+    s = re.sub(r"\n(?:KAPPA|HOWARD|GAMECOCK|LAW|MUSTANG)_CATS\.push\(.*?\]\]\);", '', s, flags=re.S)
+    s = re.sub(r"if\(EDITION==='\w+'\)CATS\.splice\(0,CATS\.length,\.\.\.\w+\);\n", '', s)
+    s = block(s, 'const STUDY={', '};\n', 'const STUDY={};\n', 'STUDY')
+    s = block(s, 'STUDY.mustangs={', '};\n', 'STUDY.mustangs=' + js({k: [v, ''] for k, v in DEFS.items()}) + ';\n', 'STUDY.mustangs')
+    s = block(s, 'const ROSTER=[', "['Ms. Valerie','Front office','valerie'],['Coach Evan','Recess coach','evan'],['Mr. Micah','Science club','micah'],['Ms. Marisol','Field trip guide','marisol']);\n",
+              'const ROSTER=' + js([list(r) for r in ROSTER]) + ';\n', 'ROSTER')
+    s = block(s, 'const SHORT={', '};\n', 'const SHORT=' + js(SHORT) + ';\n', 'SHORT')
+    s = block(s, 'const CLASH=[', '];\n', 'const CLASH=[];\n', 'CLASH')
+
+    # ---- action cards keep their kid names everywhere (internal keys too)
+    s = s.replace("'Clear the Yard'", "'Clean Up'").replace("'Homecoming'", "'Giddy Up'")
+    s = block(s, 'const KN=k=>', '||k;\n', "const KN=k=>({'Stroll Back':'Turn Around','Called Out':'Time Out'}[k])||k;\n", 'KN')
+    s = block(s, 'const WINV=', ';\n', "const WINV=['crossed','the finish line'];\n", 'WINV')
+    s = block(s, 'const SMALL=', ';\n', 'const SMALL=false;\n', 'SMALL')
+    s = block(s, 'const TALK={', '};\nif(EDITION===\'mustangs\')Object.assign(TALK,{', 'const TALK={home:[],wrong:[],last:[],rollcall:[],', 'TALK')
+    s = s.replace('wrong:["Oops!","Try again!","Check Study Hall!"]', 'wrong:["Oops!","Try again!","Check the Dictionary!"]')
+    s = s.replace('});\nlet talkUntil=0;', '};\nlet talkUntil=0;', 1)
+
+    # ---- names and links
+    s = block(s, 'const EDNAME=', ';\n', "const EDNAME='GO MUSTANGS';\n", 'EDNAME')
+    s = block(s, 'const EDURL=', ';\n', "const EDURL=location.origin+location.pathname+'#daily';\n", 'EDURL')
+    s = re.sub(r"'yard\|'", "'ms|'", s)
+    s = re.sub(r"'yard(?=[A-Z])", "'ms", s)
+
+    # ---- the walkthrough: school cards only
+    tern = r"M\?('(?:[^'\\]|\\.)*')(?::(?:K|H|GC|L)\?'(?:[^'\\]|\\.)*')*:'(?:[^'\\]|\\.)*'"
+    s = re.sub(tern, r'\1', s)
+    for old, new in [("'Mustangs'", "'Mascot'"), ("'Pumpkin Palooza'", "'Field Day'"), ("face:'Recess'", "face:'Bus Ride'"),
+                     ("'part of the School Day'", "'part of the School Day'")]:
+        s = s.replace(old, new)
+
+    s = re.sub(r"\$\{K\|\|H\|\|M\?'Each tile.*?only matches Sigma\.'\}", 'Each tile is its own category, so a Big Events card only matches Big Events.', s, count=1, flags=re.S)
+    s = s.replace('Know the culture, get more moves.', 'Know your school, get more moves.')
+
+    # ---- the start screen setup that used to run in the browser
+    a = s.find("if(EDITION==='mustangs'){document.body.classList.add('mustangs');")
+    if a < 0:
+        raise SystemExit('kidify: missing mustangs start block')
+    b = s.find("bar.appendChild(ne);}}}", a)
+    if b < 0:
+        raise SystemExit('kidify: missing end of mustangs start block')
+    stripes = "document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2B705');else if(f==='#D85D49')r.setAttribute('fill','#FBF7EE');});"
+    s = s[:a] + "if(EDITION==='mustangs'){document.body.classList.add('mustangs');" + stripes + "}" + s[b + len("bar.appendChild(ne);}}}"):]
+
+    # ---- Dictionary: plain definitions
+    old = "`<span class=\"dw\">${esc(it)}</span>`).join('')}</div>`).join('');"
+    new = "`<div class=\"dd\"><b>${esc(it)}</b> ${esc((STUDY.mustangs[it]||[''])[0])}</div>`).join('')}</div>`).join('');"
+    s = sub1(s, old, new, 'dictionary rows')
+    s = sub1(s, "<p>Every card and the category it belongs to. Study up before you play. It won't show during a game.</p>",
+             "<p>Every card, its category and what it means. Read up before you play.</p>", 'dictionary intro')
+    s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}\n</style>', 1)
+    return s
+
+BANNED = re.compile(r'hbcu|homecoming|yard|divine|campus|grad|greek|frat|soror|band', re.I)
+# Allowed leftovers: the repo address in the preview-card links, and the CSS word "gradient".
+ALLOW = re.compile(r'github\.io/HBCU-Homecoming/|gradient', re.I)
+
+def leftovers(s):
+    out = []
+    for i, line in enumerate(s.split('\n'), 1):
+        clean = ALLOW.sub('', line)
+        for m in BANNED.finditer(clean):
+            out.append((i, m.group(0), clean[max(0, m.start() - 40):m.end() + 40]))
+    return out

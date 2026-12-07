@@ -25,6 +25,12 @@ for folder,(deck,t,d,img) in E.items():
 <script>window.FORCE_DECK='{deck}';</script>'''
     if deck=='mustangs':meta+='\n<meta name="robots" content="noindex">'
     out=src[:a]+meta+src[b:]
+    if folder=='darnestown':
+        from kidify import kidify,leftovers
+        out=kidify(out);bad=leftovers(out)
+        if bad:
+            for x in bad[:40]:print('LEFTOVER',x)
+            raise SystemExit(f'darnestown: {len(bad)} college/Greek words left')
     import os;os.makedirs(folder,exist_ok=True)
     open(folder+'/index.html','w').write(out)
 print('built',list(E))
