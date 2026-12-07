@@ -93,10 +93,10 @@ button{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--cr);color:var(--ch);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
 .toast.show{opacity:1}
 /* overlays */
-.ov{position:fixed;inset:0;background:rgba(10,10,12,.82);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px}
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.82);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .ov.show{display:flex}
-.sheet{background:var(--cr);color:var(--ch);border-radius:18px;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px}
-.sheet h2{font:800 italic 30px/1 'Barlow Condensed',sans-serif;margin:0 0 6px;text-transform:uppercase}
+.sheet{background:var(--cr);color:var(--ch);border-radius:18px;width:100%;max-width:560px;max-height:88vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;padding:18px}
+.sheet h2{font:800 italic 30px/1.1 'Barlow Condensed',sans-serif;margin:0 0 6px;padding-top:2px;text-transform:uppercase}
 .sheet p{margin:0 0 12px;color:#4A4640}
 .sheet h3{font-size:13px;margin:14px 0 6px;color:#4A4640}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -500,6 +500,7 @@ body.mustangs .wtitle span:last-child{margin-left:.2em;color:#F2B705}
 body.mustangs .ihc span:first-child{color:#FBF7EE}
 body.mustangs .ihc span:last-child{color:#F2B705}
 body.mustangs .wcard{border-color:#F2B705!important}
+body.mustangs .av.defav{color:#F2B705;box-shadow:inset 0 0 0 3px #F2B705}
 body.mustangs .wtag span:last-child{color:#F2B705}
 body.mustangs .lc.back .bk{background-image:url(art/ms_back.jpg)}
 body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-top:4px}
@@ -626,7 +627,7 @@ if(myAv&&!ROSTER.some(r=>r[2]===myAv))myAv=null;
 let NAMES=['You','Unc','Auntie','Cuz'];
 let AV=[['Y','#9E1B32'],['U','#D85D49'],['A','#1E7A46'],['C','#1F4FB5']];
 const ini=n=>n.split(/[\s-]+/).filter(w=>w!=='The').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-function pickOpponents(){const pool=shuffle(ROSTER.filter(r=>r[2]!==myAv)).slice(0,3);NAMES=['You',...pool.map(r=>r[0])];ROLES=['',...pool.map(r=>r[1])];const mi=(myName()[0]||'Y').toUpperCase();AV=[myAv?[mi,'#9E1B32',myAv]:[mi,'#9E1B32'],...pool.map(r=>[ini(r[0]),'#202124',r[2]])];AV.forEach(a=>{if(a[2])for(const m in FSUF)if(FACE(a[2],m))(new Image()).src='av/'+a[2]+'_'+FSUF[m]+'.jpg';});}
+function pickOpponents(){const pool=shuffle(ROSTER.filter(r=>r[2]!==myAv)).slice(0,3);NAMES=['You',...pool.map(r=>r[0])];ROLES=['',...pool.map(r=>r[1])];const mi=(myName()[0]||DEFAV[0]).toUpperCase();AV=[myAv?[mi,DEFAV[1],myAv]:[mi,DEFAV[1]],...pool.map(r=>[ini(r[0]),'#202124',r[2]])];AV.forEach(a=>{if(a[2])for(const m in FSUF)if(FACE(a[2],m))(new Image()).src='av/'+a[2]+'_'+FSUF[m]+'.jpg';});}
 const PTS={base:5,power:20,special:50};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -979,7 +980,7 @@ function showDrawn(c){
     else if(e.target.closest('[data-pass]')){pk.classList.remove('show');keep();}};}
 function keep(){if(!S.drew)return;S.turns[0]++;S.drew=null;endTurn();}
 
-function openSheet(html,onclick){$('sheet').innerHTML=html;$('sheet').onclick=onclick;$('ov').classList.add('show');const f=$('sheet').querySelector('button');if(f)f.focus();}
+function openSheet(html,onclick){$('sheet').innerHTML=html;$('sheet').onclick=onclick;$('ov').classList.add('show');$('sheet').scrollTop=0;const f=$('sheet').querySelector('button');if(f)f.focus({preventScroll:true});}
 function closeSheet(){$('ov').classList.remove('show');}
 function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const o=document.createElement('div');o.className='slam'+(rm?' rm':'');
@@ -1034,14 +1035,14 @@ function askTarget(c){
     if(b.dataset.t){closeSheet();animatePlay(0,c,()=>play(0,c,null,+b.dataset.t));}});}
 function showRules(){
   openSheet(`<h2>How to play</h2><ol class="rules">
-<li>Plays like UNO: match the top card by <b>color</b> (always works), or by its <b>hidden category</b>. The 6 categories for the game are shown at the top. The cards never say the category.</li>
+<li>Plays like UNO: match the top card by <b>color</b> (always works), or by its <b>hidden category</b>. The ${GAME_CATS} categories for the game are shown at the top. The cards never say the category.</li>
 <li>3 kinds of cards: <b>color</b> cards are regular, <b>gray</b> cards are actions (like skip, reverse, +2), <b>black</b> cards are wild.</li>
 <li>The first player leads with any card.</li>
 <li>Nothing to play? Tap the deck. Play a card that doesn't match? You draw 1 automatically. Either way, play the drawn card if it matches, or pass and it goes in your hand.</li>
 <li>Called Out +2: you pick who draws 2, and that player also sits out their next turn.</li>
 <li>Every game deals a mix: 3 of the 5 power card types and 8 of the 16 special cards, so most of the deck is answer cards and the mix changes game to game.</li>
 <li>Gray power cards belong to a category, printed on top. Play one on its category or on the same power. The next player follows its category or plays the same power.</li>
-<li>Black cards are wild. ?, +4, ⇄ and ⊘ let you pick the next category from the 6 in play. It shows on the card.</li>
+<li>Black cards are wild. ?, +4, ⇄ and ⊘ let you pick the next category from the ${GAME_CATS} in play. It shows on the card.</li>
 <li>+2 stacks on +2. +4 stacks on either. Return to Sender sends the whole stack back to the player who started it. Nothing to stack? The cards come to you automatically.</li>
 <li>Empty your hand to win. If 50 moves run out, or the deck runs out twice, lowest score wins: regular 5, power 20, wild 50.</li></ol>
 <button class="btn" type="button" data-cancel>Got it</button>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});}
@@ -1122,7 +1123,7 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Darnestown Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2B705');else if(f==='#D85D49')r.setAttribute('fill','#FBF7EE');});
     document.title='Go Mustangs! The Darnestown Card Game';{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/ms_poster.jpg';wi.alt='Gold horseshoe with Go Mustangs';}const ii=$('iimg');if(ii)ii.src='art/ms_poster.jpg';}
-    {const bar=document.querySelector('.startbar');if(bar){const ln=bar.querySelector('p');if(ln)ln.textContent='You vs. 3 school helpers · 4 categories a game · lowest score wins';const ne=document.createElement('p');ne.className='nonendorse';ne.textContent='Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version.';bar.appendChild(ne);}}}}catch(e){}
+    {const bar=document.querySelector('.startbar');if(bar){const ln=bar.querySelector('p');if(ln)ln.textContent='You vs. 3 school helpers · 4 categories a game · lowest score wins';const ne=document.createElement('p');ne.className='nonendorse';ne.textContent='Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.1.';bar.appendChild(ne);}}}}catch(e){}
 if(SMALL){const ln=document.querySelector('.startbar p');if(ln)ln.textContent=ln.textContent.replace('6 categories','4 categories');}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
 const avHTML=(p,size)=>{if(AV[p][2]){const m=S&&S.react&&S.react[p];return avImg(m&&FSUF[m]&&FACE(AV[p][2],m)?AV[p][2]+'_'+FSUF[m]:AV[p][2],size);}const two=AV[p][0].length>1,f=size?size*(two?.42:.55):(two?22:null);return `<div class="av wm" style="background:${AV[p][1]}${size?`;width:${size}px;height:${size}px`:''}${f?`;font-size:${f}px`:''}">${AV[p][0]}</div>`;};
@@ -1177,7 +1178,7 @@ function afterIntro(){dailyLbl();if(location.hash==='#daily'){try{history.replac
 const tourDone=()=>store('yardGuide2')==='done';
 const FX={};POWER.forEach(([k,f])=>FX[k]=f);SPECIAL.forEach(([k,f])=>FX[k]=f);
 function runTour(done){
-  const steps=[['#cats',"These are this game's 6 categories. Match the top card by color or by its category."],
+  const steps=[['#cats',`These are this game's ${GAME_CATS} categories. Match the top card by color or by its category.`],
     ['#pile','Play your card here. A card that doesn\'t match costs you a draw.'],
     ['#drawPile','Nothing to play? Tap the deck to draw a card.'],
     ['.moves','The game ends when moves hit 0, or when someone empties their hand. Lowest score wins.']];
@@ -1198,7 +1199,7 @@ function showGuide(done){
   const K=EDITION==='kappa',H=EDITION==='howard',GC=EDITION==='gamecocks',L=EDITION==='law',M=EDITION==='mustangs';
   const slides=[
     ['Plays like UNO',`<div class="gcards">${ex({t:'base',face:M?'Mustangs':K?'Nupe':H?'The Mecca':GC?'Sandstorm':L?'Cold Call':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:M?'Pumpkin Palooza':K?'Bloomington':H?'Yardfest':GC?'Dawn Staley':L?'Elizabeth Warren':'Ivy Leaf',color:'C',id:-1})}</div><p>Match the top card by <b>color</b>. Same color always works, even if you don't know a thing about the card.</p><p>Empty your hand to win.</p><p><b>Card too small?</b> Press and hold it to see it bigger.</p>`],
-    ['Or match the category',`<div class="gcards">${ex({t:'base',face:M?'Recess':K?'Polemarch':H?'Ooh La La!':GC?'Cocky':L?'Habeas Corpus':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:M?'Lunch':K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':L?'Pro Bono':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${M?'part of the School Day':K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':L?'Legal Latin':'HBCU bands'}, so they match even though the colors don't.</p><p>The 6 tiles at the top of the screen are the game's 6 categories. ${K||H||M?'Each tile is its own category, so a '+(K?'Founders':M?'PTA Events':'Showtime')+' card only matches '+(K?'Founders':M?'PTA Events':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
+    ['Or match the category',`<div class="gcards">${ex({t:'base',face:M?'Recess':K?'Polemarch':H?'Ooh La La!':GC?'Cocky':L?'Habeas Corpus':'Marching 100',color:'C',id:-1})}${ex({t:'base',face:M?'Lunch':K?'Strategus':H?'Flashy Flags':GC?'Sir Big Spur':L?'Pro Bono':'Human Jukebox',color:'B',id:-1})}</div><p>Every card also belongs to a <b>hidden category</b>. These are both ${M?'part of the School Day':K?'Kappa officers':H?'part of Showtime':GC?'Gamecock spirit':L?'Legal Latin':'HBCU bands'}, so they match even though the colors don't.</p><p>The ${GAME_CATS} tiles at the top of the screen are the game's ${GAME_CATS} categories. ${K||H||M?'Each tile is its own category, so a '+(K?'Founders':M?'PTA Events':'Showtime')+' card only matches '+(K?'Founders':M?'PTA Events':'Showtime')+'.':'Each fraternity and sorority is its own category, so a Sigma card only matches Sigma.'} Know the culture, get more moves.</p>`],
     ['3 kinds of cards',`<div class="gcards">${ex({t:'base',face:M?'Library':K?'Guide Right':H?'Rankin Chapel':GC?'The Horseshoe':L?'Moot Court':'Bison',color:'G',id:-1},80)}${ex({t:'power',kind:'Sit Down',cat:M?'School Day':K?'Kappa Officers':H?'Showtime':GC?'Gamecock Spirit':L?'Legal Latin':'HBCU Bands',id:-1},80)}${ex({t:'special',kind:SPECIAL[0][0],g:SPECIAL[0][3],id:-1},80)}</div><p><b>Color cards</b>: regular cards. Match by color or category.</p><p><b>Gray cards</b>: action cards, like UNO's skip, reverse and +2.</p><p><b>Black cards</b>: wild cards. Play them on anything.</p>`],
     ['Gray = action',`<p>Play a gray card on its category (printed on top), or on the same action from any category.</p><div class="glist">${pw}</div>`],
     ['Black = wild',`<p>Play on anything. Most let you pick the next category.</p><div class="glist">${sp}</div>`],
@@ -1253,6 +1254,7 @@ function render(){
   fitHand();}
 window.addEventListener('resize',()=>{if(S)fitHand();});
 
+const DEFAV=EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;
 let vsT=[];
 function vsThenPlay(){
@@ -1343,10 +1345,10 @@ $('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()
   openSheet(`<h2>${EDITION==='kappa'?'New to the Kut?':EDITION==='mustangs'?'New to the game, Mustang?':'New to the game?'}</h2><p><b>${RKNAME}</b> makes the cards you can play glow on your turn, until you get the hang of it.</p><p>Turn it off anytime in the Menu. It's off for the Daily Deal.</p><div class="sheetbtns"><button class="btn" type="button" data-on>${RKNAME} on</button><button class="btn alt" type="button" data-off>No thanks</button></div>`,
     e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on!==undefined){rookieOn=true;try{localStorage.setItem('yardRookie','on');}catch(e){}}else if(b.dataset.off===undefined)return;closeSheet();go();});});
 $('howBtn').addEventListener('click',()=>showGuide());
-function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw('Y','#9E1B32',48);$('meName').textContent=myName()||(r?r[0]:'Default');}
+function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw(DEFAV[0],DEFAV[1],48,'defav');$('meName').textContent=myName()||(r?r[0]:'Default');}
 showMe();
 function openPicker(after){setTimeout(()=>{const n=$('pname');if(n)n.oninput=()=>{store('yardName',n.value.trim());showMe();};},0);let gone=false;const go=()=>{if(gone)return;gone=true;store('yardPicked','1');closeSheet();after&&after();};
-  const opt=(file,name,role)=>`<button class="pickme${(file||null)===myAv?' sel':''}" type="button" data-f="${file||''}" aria-label="${esc(name)}">${file?avImg(file,64):avRaw('Y','#9E1B32',64)}<span>${esc(name)}</span><small>${esc(role)}</small></button>`;
+  const opt=(file,name,role)=>`<button class="pickme${(file||null)===myAv?' sel':''}" type="button" data-f="${file||''}" aria-label="${esc(name)}">${file?avImg(file,64):avRaw(DEFAV[0],DEFAV[1],64,'defav')}<span>${esc(name)}</span><small>${esc(role)}</small></button>`;
   openSheet(`<h2>Choose your player</h2><label class="pname">Your name<input id="pname" type="text" maxlength="12" autocomplete="given-name" placeholder="Optional" value="${esc(myName())}"></label><p>Pick who sits in your seat. They won't show up as an opponent.</p><div class="pickgrid">${opt(null,'Default','Plain tile')}${ROSTER.map(r=>opt(r[2],r[0],r[1])).join('')}</div><div style="margin-top:14px"><button class="btn" type="button" data-cancel>${after?'Play':'Done'}</button></div>`,e=>{
     const b=e.target.closest('[data-f]');
     if(b){myAv=b.dataset.f||null;try{myAv?localStorage.setItem('yardAvatar',myAv):localStorage.removeItem('yardAvatar');}catch(x){}
