@@ -4,7 +4,7 @@
 import re
 
 CATS = [
- ('Mustang Pride', ['Mascot', 'School Colors', 'Spirit Day', 'Pep Rally', 'High Five', 'Go Mustangs!']),
+ ('Mustang Pride', ['Mascot', 'School Colors', 'Spirit Day', 'Mustang Meeting', 'High Five', 'Go Mustangs!']),
  ('Mustang Strong', ['S · Safe', 'T · Trustworthy', 'R · Respectful', 'O · Own My Actions', 'N · Never Give Up', 'G · Grow Every Day']),
  ('Our School', ['Media Center', 'Cafeteria', 'Gym', 'Office', 'Health Room', 'Car Rider Hallway']),
  ('Recess & Specials', ['Art', 'Music', 'PE', 'Recess', 'Blacktop', 'Playground']),
@@ -18,7 +18,7 @@ DEFS = {
  'Mascot': 'The animal that stands for our school. Ours is the Mustang, a wild horse that is strong and fast.',
  'School Colors': 'Blue and yellow. You see them on shirts, signs and spirit days.',
  'Spirit Day': 'A day when everyone dresses up to show school pride, like wearing blue and yellow.',
- 'Pep Rally': 'A loud, happy get-together to cheer for our school.',
+ 'Mustang Meeting': 'When the whole school gets together to cheer, celebrate and share news.',
  'High Five': 'Slapping hands with a friend to say "nice job!"',
  'Go Mustangs!': 'Our school cheer.',
  'S · Safe': 'S is for Safe. Keep yourself and others safe.',
@@ -62,7 +62,7 @@ ROSTER = [('Ace', 'Line leader', 'kid-ace'), ('Sunny', 'Book worm', 'kid-sunny')
           ('Star', 'Class artist', 'kid-star'), ('Scout', 'Science whiz', 'kid-scout'), ('Pixel', 'Math champ', 'kid-pixel')]
 TAGLINE = ('Play your cards.', 'Lead the herd.')
 HOWTO = 'You vs. 3 classmates · 6 categories a game · lowest score wins'
-NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.9, not for sale.'
+NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.10, not for sale.'
 HERO_ALT = 'Darnestown ES Mustangs seal with Mustang Strong'
 
 def js(v):
