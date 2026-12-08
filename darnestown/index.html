@@ -233,6 +233,11 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 .slot{width:118px;height:80px;border:2px dashed #55565C;border-radius:12px;display:grid;place-items:center;font:700 italic 15px 'Barlow Condensed',sans-serif;color:var(--mute);transform:rotate(4deg)}
 .hand .lc{padding:calc(var(--w)*.17) 6px 4px}
 .hand .lc .pt{font-size:12px;top:2px;right:3px}
+.drewhint{font:800 italic 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;padding:6px 14px;border-radius:999px;border:2px solid;text-align:center}
+.drewhint.yes{color:#0B3F1D;background:#7EE2A0;border-color:#2FB45F}
+.drewhint.no{color:#FFE7A3;background:rgba(0,0,0,.6);border-color:#FFC93C}
+.pick .btn[disabled]{opacity:.35;filter:grayscale(1);pointer-events:none}
+.pick .btn.glow{animation:rkpulse 1.3s ease-in-out infinite}
 .drew{font:800 italic 26px 'Barlow Condensed',sans-serif;color:var(--cr);text-transform:uppercase}
 .seat .nm{max-width:84px;line-height:1;text-align:center}
 .dict{display:flex;flex-wrap:wrap;gap:6px}
@@ -328,7 +333,7 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 .score small{font-size:9px!important}.score b{font-size:17px!important}
 .moves b{background:rgba(0,0,0,.35)!important;border-color:rgba(255,255,255,.25)!important}
 .slot{border-color:rgba(255,255,255,.35)!important;color:rgba(255,255,255,.6)!important}
-.pick{background:rgba(0,0,0,.3)!important;justify-content:flex-end!important;padding-bottom:16vh!important}
+.pick{background:rgba(0,0,0,.62)!important;justify-content:flex-end!important;padding-bottom:16vh!important}
 .pick .btn{min-height:48px!important;font-size:24px!important;width:180px!important}
 .nm,.cnt{text-shadow:0 2px 0 rgba(0,0,0,.55)}
 .sotag{position:absolute;right:-10px;top:-10px;width:26px;height:26px;z-index:4;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.sotag svg{width:100%;height:100%}
@@ -555,7 +560,8 @@ body.mustangs .fan .fc{background:#14264A;border-color:#F2B705}
 body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
 @media (prefers-reduced-motion: reduce){.fan .fc.in,.fan .fc.tuck{animation:none}}
 .dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}
-body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px}
+body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}
+body.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -591,7 +597,7 @@ body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(s
     <button class="btn play" id="playBtn" type="button">Play</button>
     <div class="srow"><button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button><button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button></div>
     <div class="srow"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
-    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.7, not for sale.</p>
+    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.8, not for sale.</p>
   </div>
 </div>
 <div class="intro" id="intro" aria-hidden="true">
@@ -921,8 +927,10 @@ function drawBtn(){
   flyDraw(0,1,()=>{const d=draw(0,1);if(S.over)return;if(d[0])showDrawn(d[0]);else endTurn();});}
 function showDrawn(c){
   S.drew=c;render();
-  const pk=$('pick');pk.innerHTML='<div class="drew">You drew</div>'+cardHTML(c,180,'tabindex="-1"')+'<button class="btn" type="button" data-go>Play</button><button class="btn alt" type="button" data-pass>Pass</button>';
-  pk.classList.add('show');pk.querySelector('[data-go]').focus();
+  // With hints on, say plainly whether the drawn card can be played. With hints off, the player decides on their own.
+  const hintOn=rookieOn&&!S.daily,ok=hintOn&&canPlay(c);
+  const pk=$('pick');pk.innerHTML='<div class="drew">You drew</div>'+cardHTML(c,150,'tabindex="-1"')+(hintOn?`<div class="drewhint ${ok?'yes':'no'}">${ok?'It matches! Play it.':'No match. Keep it and pass.'}</div>`:'')+`<button class="btn${ok?' glow':''}" type="button" data-go${hintOn&&!ok?' disabled':''}>Play</button><button class="btn${hintOn&&!ok?'':' alt'}" type="button" data-pass>Pass</button>`;
+  pk.classList.toggle('hinted',hintOn);pk.classList.add('show');pk.querySelector(hintOn&&!ok?'[data-pass]':'[data-go]').focus();
   pk.onclick=e=>{
     if(e.target.closest('[data-go]')){pk.classList.remove('show');
       if(!canPlay(c)){flash(0,'Wrong move!',true);keep();return;}
@@ -955,7 +963,7 @@ let speed=(()=>{let v=null;try{v=localStorage.getItem(SPKEY)}catch(e){}return SP
 const sp=ms=>Math.round(ms*SPEEDS[speed][1]);
 const RKNAME=EDITION==='kappa'?'Neophyte mode':'Rookie mode';
 const RKKEY=EDITION==='mustangs'?'msRookieMs':'msRookie';
-let rookieOn=(()=>{try{const v=localStorage.getItem(RKKEY);return v?v==='on':EDITION==='mustangs'}catch(e){return EDITION==='mustangs'}})();
+let rookieOn=(()=>{try{const v=localStorage.getItem(RKKEY);return v?v==='on':true}catch(e){return true}})();
 let buzzOn=(()=>{try{return localStorage.getItem('msBuzz')!=='off'}catch(e){return true}})();
 let hapEl=null;function buzz(kind){if(!buzzOn)return;const pat=kind==='draw'?[60,70,60]:[40];
   try{if(navigator.vibrate){navigator.vibrate(pat);return;}}catch(e){}
@@ -1329,7 +1337,7 @@ $('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()
   const AK=EDITION==='mustangs'?'msRookieAskedMs':'msRookieAsked';
   if(store(AK))return go();
   store(AK,'1');
-  if(EDITION==='mustangs'){openSheet(`<h2>New to the game, Mustang?</h2><p><b>${RKNAME}</b> is on: the cards you can play glow on your turn.</p><p>Already know how to play? Turn the hints off for a harder game. You can change it anytime in the Menu.</p><div class="sheetbtns"><button class="btn" type="button" data-on>Keep hints on</button><button class="btn alt" type="button" data-off>Play harder (no hints)</button></div>`,
+  {openSheet(`<h2>${EDITION==='kappa'?'New to the Kut?':EDITION==='mustangs'?'New to the game, Mustang?':'New to the game?'}</h2><p><b>${RKNAME}</b> is on: the cards you can play glow on your turn.</p><p>Already know how to play? Turn the hints off for a harder game. You can change it anytime in the Menu. Hints are always off for the Daily Deal.</p><div class="sheetbtns"><button class="btn" type="button" data-on>Keep hints on</button><button class="btn alt" type="button" data-off>Play harder (no hints)</button></div>`,
     e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on===undefined&&b.dataset.off===undefined)return;rookieOn=b.dataset.on!==undefined;store(RKKEY,rookieOn?'on':'off');closeSheet();go();});return;}
   openSheet(`<h2>${EDITION==='kappa'?'New to the Kut?':EDITION==='mustangs'?'New to the game, Mustang?':'New to the game?'}</h2><p><b>${RKNAME}</b> makes the cards you can play glow on your turn, until you get the hang of it.</p><p>Turn it off anytime in the Menu. It's off for the Daily Deal.</p><div class="sheetbtns"><button class="btn" type="button" data-on>${RKNAME} on</button><button class="btn alt" type="button" data-off>No thanks</button></div>`,
     e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on!==undefined){rookieOn=true;try{localStorage.setItem(RKKEY,'on');}catch(e){}}else if(b.dataset.off===undefined)return;closeSheet();go();});});

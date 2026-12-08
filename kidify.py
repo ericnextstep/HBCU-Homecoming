@@ -62,7 +62,7 @@ ROSTER = [('Ace', 'Line leader', 'kid-ace'), ('Sunny', 'Book worm', 'kid-sunny')
           ('Star', 'Class artist', 'kid-star'), ('Scout', 'Science whiz', 'kid-scout'), ('Pixel', 'Math champ', 'kid-pixel')]
 TAGLINE = ('Play your cards.', 'Lead the herd.')
 HOWTO = 'You vs. 3 classmates · 6 categories a game · lowest score wins'
-NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.7, not for sale.'
+NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.8, not for sale.'
 HERO_ALT = 'Darnestown ES Mustangs seal with Mustang Strong'
 
 def js(v):
@@ -157,7 +157,7 @@ def kidify(s):
     s = sub1(s, old, new, 'dictionary rows')
     s = sub1(s, "<p>Every card and the category it belongs to. Study up before you play. It won't show during a game.</p>",
              "<p>Every card, its category and what it means. Read up before you play.</p>", 'dictionary intro')
-    s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}\nbody::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px}\n</style>', 1)
+    s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}\nbody::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}\nbody.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}\n</style>', 1)
     return s
 
 BANNED = re.compile(r'hbcu|homecoming|yard|divine|campus|grad|greek|frat|soror|band', re.I)
