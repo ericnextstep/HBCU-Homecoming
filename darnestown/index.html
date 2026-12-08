@@ -547,7 +547,7 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
 .fan .fc.in{animation:fanin .45s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--d)}
 @keyframes fantuck{from{transform:rotate(var(--r0))}to{transform:rotate(var(--r))}}
 .fan .fc.tuck{animation:fantuck .35s cubic-bezier(.3,.8,.3,1)}
-.flip{perspective:600px;position:relative}.flip .ff,.flip .fb{backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:flipf .9s both}.flip .fb{position:absolute;left:0;top:0;animation-name:flipb}
+.flip{perspective:600px;position:relative}.flip .ff,.flip .fb{backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:flipf .9s both;animation-duration:var(--fd,.9s)}.flip .fb{position:absolute;left:0;top:0;animation-name:flipb}
 @keyframes flipb{0%,30%{transform:rotateY(0)}62%,100%{transform:rotateY(180deg)}}
 @keyframes flipf{0%,30%{transform:rotateY(-180deg)}62%,100%{transform:rotateY(0)}}
 @keyframes fanin{from{transform:rotate(var(--r)) scaleY(.2);opacity:0}to{transform:rotate(var(--r)) scaleY(1);opacity:1}}
@@ -591,7 +591,7 @@ body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(s
     <button class="btn play" id="playBtn" type="button">Play</button>
     <div class="srow"><button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button><button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button></div>
     <div class="srow"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
-    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.6, not for sale.</p>
+    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.7, not for sale.</p>
   </div>
 </div>
 <div class="intro" id="intro" aria-hidden="true">
@@ -718,10 +718,10 @@ function splash(g,t){const el=$('splash');el.innerHTML=(g==='X'?`<div class="g">
 function satDown(p){S.sat=Array.isArray(p)?p:[p];S.sat.forEach(v=>react(v,'frustration',350));clearTimeout(satT);satT=setTimeout(()=>{if(S){S.sat=[];render();}},1300);}
 const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canFly=()=>typeof document.createElement==='function'&&!RM;
-function fly(fromEl,toEl,html,ms,cb,arc){
+function fly(fromEl,toEl,html,ms,cb,arc){ms=sp(ms);
   if(!canFly()||!fromEl||!toEl){cb&&cb();return;}
   const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
-  const d=document.createElement('div');d.className='fly';d.innerHTML=html;document.body.appendChild(d);
+  const d=document.createElement('div');d.className='fly';d.style.setProperty('--fd',ms+'ms');d.innerHTML=html;document.body.appendChild(d);
   const w=d.offsetWidth,h=d.offsetHeight,x0=a.left+a.width/2-w/2,y0=a.top+a.height/2-h/2,x1=b.left+b.width/2-w/2,y1=b.top+b.height/2-h/2;
   d.style.left=x0+'px';d.style.top=y0+'px';let done=false;
   const fin=()=>{if(done)return;done=true;d.remove();cb&&cb();};
@@ -740,7 +740,7 @@ function animatePlay(p,c,cb){react(p,c.t==='base'?'play':'hype');
 function flyDraw(p,n,cb){
   if(!canFly()||n<=0){cb&&cb();return;}
   let left=n;S.busy=true;
-  for(let i=0;i<n;i++)setTimeout(()=>fly($('drawPile'),seatEl(p),cardHTML(null,74),1150,()=>{if(--left===0){S.busy=false;cb&&cb();}},'draw'),i*480);}
+  for(let i=0;i<n;i++)setTimeout(()=>fly($('drawPile'),seatEl(p),cardHTML(null,74),1150,()=>{if(--left===0){S.busy=false;cb&&cb();}},'draw'),sp(i*480));}
 let starter=Math.floor(Math.random()*4)-1,introT=[],talkOn=true,idleT=null;
 talkOn=false;try{talkOn=localStorage.getItem('msTalk')==='on';}catch(e){}
 const TALK={home:[],wrong:[],last:[],rollcall:[],stacked:["Oh no!","No way!","Not fair!","Okay, okay."],small:["Okay!","That's it?","Easy."],
@@ -814,14 +814,14 @@ function endTurn(skip=0){if(S.over)return;S.cur=next(skip);startTurn();}
 function startTurn(){clearTimeout(idleT);if(S.over)return;
   if(S.cur===0&&!S.tipped&&store('msHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over&&S.cur===0)magDemo();},700);}
   
-  if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),1500);return;}
+  if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),sp(1500));return;}
   if(S.moves<=0){finish(null);return;}
   S.moves--;S.drew=null;render();
-  if(S.cur!==0){timer=setTimeout(botTurn,1600);return;}
+  if(S.cur!==0){timer=setTimeout(botTurn,sp(1600));return;}
   render();buzz('turn');
   const nag=()=>{if(S&&S.cur===0&&!S.over&&S.phase==='play'&&!S.drew){bubble(0,"It's your turn!",2200);render();idleT=setTimeout(nag,12000);}};
   idleT=setTimeout(nag,10000);
-  if(S.stack.n>0&&!S.hands[0].some(canPlay)){const n=S.stack.n,hp=S.boost.pass>0;if(hp)toast(`+${n} coming. Use your Hall Pass, or tap the deck to take it.`);timer=setTimeout(()=>{if(S.over||S.cur!==0||!S.stack.n)return;takeStack(0);},hp?4500:1400);}}
+  if(S.stack.n>0&&!S.hands[0].some(canPlay)){const n=S.stack.n,hp=S.boost.pass>0;if(hp)toast(`+${n} coming. Use your Hall Pass, or tap the deck to take it.`);timer=setTimeout(()=>{if(S.over||S.cur!==0||!S.stack.n)return;takeStack(0);},hp?4500:sp(1400));}}
 
 function play(p,c,choice,target){
   if(S.over)return;
@@ -852,7 +852,7 @@ function play(p,c,choice,target){
   if(!hand.length)return finish(p);
   if(hand.length===1)talk(p,'last',600);
   const go=()=>{if(S.over)return;if(jumpTo!==null){S.cur=jumpTo;startTurn();return;}if(again){S.free=true;flash(p,'Go again');startTurn();return;}endTurn(skip);};
-  if(c.t!=='base'){S.busy=true;render();setTimeout(()=>{S.busy=false;go();},1300);}else go();}
+  if(c.t!=='base'){S.busy=true;render();setTimeout(()=>{S.busy=false;go();},sp(1300));}else go();}
 
 function takeStack(p){const n=S.stack.n;if(p===0)buzz('draw');splash('+'+n,(p===0?'You take ':NAMES[p]+' takes ')+n);talk(p,n>=4?'stacked':'small');S.stack={n:0,top:null};flash(p,'+'+n,true);flyDraw(p,n,()=>{if(S.over)return;draw(p,n);react(p,'surprise');S.turns[p]++;endTurn();});}
 
@@ -887,8 +887,8 @@ function botTurn(){
   const o=h.filter(canPlay);
   if(o.length){go(botPick(p,o));return;}
   flyDraw(p,1,()=>{if(S.over)return;const d=draw(p,1);if(S.over)return;render();
-    if(d[0]&&canPlay(d[0])){timer=setTimeout(()=>go(d[0]),600);}
-    else{S.turns[p]++;flash(p,'Drew 1');timer=setTimeout(()=>endTurn(),700);}});}
+    if(d[0]&&canPlay(d[0])){timer=setTimeout(()=>go(d[0]),sp(600));}
+    else{S.turns[p]++;flash(p,'Drew 1');timer=setTimeout(()=>endTurn(),sp(700));}});}
 function why(c){const m=S.match||{},sn=k=>SHORT[k]||k,cn=k=>COL[k]?COL[k].name:'';
   const name=c.t==='base'?(c.img?'That hand sign':c.pic?'That picture':c.face):'That '+KN(c.kind);
   let need;
@@ -950,8 +950,12 @@ function slam(p,c,done){const rm=matchMedia('(prefers-reduced-motion: reduce)').
       const ring=document.createElement('div');ring.className='slamring';ring.style.left=(pr.left+pr.width/2)+'px';ring.style.top=(pr.top+pr.height/2)+'px';ring.style.width=pw*1.3+'px';ring.style.height=pr.height*1.3+'px';document.body.appendChild(ring);setTimeout(()=>ring.remove(),600);
       o.animate([{background:'rgba(8,10,12,.25)'},{background:'rgba(8,10,12,0)'}],{duration:250,fill:'forwards'});
       setTimeout(fin,450);};},1250);}
+const SPKEY=EDITION==='mustangs'?'msSpeedMs':'msSpeed',SPEEDS={slow:['Slow',1.6],normal:['Normal',1],fast:['Fast',.6]};
+let speed=(()=>{let v=null;try{v=localStorage.getItem(SPKEY)}catch(e){}return SPEEDS[v]?v:EDITION==='mustangs'?'slow':'normal';})();
+const sp=ms=>Math.round(ms*SPEEDS[speed][1]);
 const RKNAME=EDITION==='kappa'?'Neophyte mode':'Rookie mode';
-let rookieOn=(()=>{try{return localStorage.getItem('msRookie')==='on'}catch(e){return false}})();
+const RKKEY=EDITION==='mustangs'?'msRookieMs':'msRookie';
+let rookieOn=(()=>{try{const v=localStorage.getItem(RKKEY);return v?v==='on':EDITION==='mustangs'}catch(e){return EDITION==='mustangs'}})();
 let buzzOn=(()=>{try{return localStorage.getItem('msBuzz')!=='off'}catch(e){return true}})();
 let hapEl=null;function buzz(kind){if(!buzzOn)return;const pat=kind==='draw'?[60,70,60]:[40];
   try{if(navigator.vibrate){navigator.vibrate(pat);return;}}catch(e){}
@@ -999,13 +1003,14 @@ function showRules(){
 <li>Empty your hand to win. If 50 moves run out, or the deck runs out twice, lowest score wins: regular 5, power 20, wild 50.</li></ol>
 <button class="btn" type="button" data-cancel>Got it</button>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});}
 function menu(){
-  openSheet(`<h2>Menu</h2><div class="opts" style="grid-template-columns:1fr"><button class="opt" type="button" data-new>New game</button><button class="opt" type="button" data-home>Back to start</button><button class="opt" type="button" data-rules>How to play</button><button class="opt" type="button" data-tour>How to play (slides)</button><button class="opt" type="button" data-talk>Trash talk: ${talkOn?'On':'Off'}</button><button class="opt" type="button" data-rookie>${RKNAME}: ${rookieOn?'On':'Off'}</button><button class="opt" type="button" data-buzz>Vibration: ${buzzOn?'On':'Off'}</button></div>${cancel}`,e=>{
+  openSheet(`<h2>Menu</h2><div class="opts" style="grid-template-columns:1fr"><button class="opt" type="button" data-new>New game</button><button class="opt" type="button" data-home>Back to start</button><button class="opt" type="button" data-rules>How to play</button><button class="opt" type="button" data-tour>How to play (slides)</button><button class="opt" type="button" data-speed>Game speed: ${SPEEDS[speed][0]}</button><button class="opt" type="button" data-talk>Trash talk: ${talkOn?'On':'Off'}</button><button class="opt" type="button" data-rookie>${RKNAME}: ${rookieOn?'On':'Off'}</button><button class="opt" type="button" data-buzz>Vibration: ${buzzOn?'On':'Off'}</button></div>${cancel}`,e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.new!==undefined){closeSheet();vsThenPlay();}
     else if(b.dataset.home!==undefined){closeSheet();clearTimeout(timer);if(S&&S.daily&&!S.recorded){S.recorded=true;dSet(S.daily,{status:'done',win:false,dnf:true});}S&&(S.over=true);DAILY=false;dailyLbl();$('start').classList.remove('hide');}
     else if(b.dataset.rules!==undefined)showRules();
     else if(b.dataset.tour!==undefined){closeSheet();showGuide();}
-    else if(b.dataset.rookie!==undefined){rookieOn=!rookieOn;try{localStorage.setItem('msRookie',rookieOn?'on':'off');}catch(e){}b.textContent=RKNAME+': '+(rookieOn?'On':'Off');if(S)render();}
+    else if(b.dataset.speed!==undefined){const k=Object.keys(SPEEDS);speed=k[(k.indexOf(speed)+1)%k.length];store(SPKEY,speed);b.textContent='Game speed: '+SPEEDS[speed][0];}
+    else if(b.dataset.rookie!==undefined){rookieOn=!rookieOn;try{localStorage.setItem(RKKEY,rookieOn?'on':'off');}catch(e){}b.textContent=RKNAME+': '+(rookieOn?'On':'Off');if(S)render();}
     else if(b.dataset.buzz!==undefined){buzzOn=!buzzOn;try{localStorage.setItem('msBuzz',buzzOn?'on':'off');}catch(e){}b.textContent='Vibration: '+(buzzOn?'On':'Off');if(buzzOn)buzz('turn');}
     else if(b.dataset.talk!==undefined){talkOn=!talkOn;try{localStorage.setItem('msTalk',talkOn?'on':'off');}catch(e){}b.textContent='Trash talk: '+(talkOn?'On':'Off');}
     else closeSheet();});}
@@ -1321,10 +1326,13 @@ $('dailyBtn').addEventListener('click',startDaily);
 {const sb=$('studyBtn');if(STUDY[EDITION||'main']){sb.hidden=false;$('studyName').textContent=STUDYNAME;sb.addEventListener('click',openStudy);}}
 $('playBtn').addEventListener('click',()=>{DAILY=false;keepAwake();const pick=()=>store('msPicked')?vsThenPlay():openPicker(vsThenPlay);
   const go=()=>{if(tourDone())pick();else showGuide(pick);};
-  if(store('msRookieAsked'))return go();
-  store('msRookieAsked','1');
+  const AK=EDITION==='mustangs'?'msRookieAskedMs':'msRookieAsked';
+  if(store(AK))return go();
+  store(AK,'1');
+  if(EDITION==='mustangs'){openSheet(`<h2>New to the game, Mustang?</h2><p><b>${RKNAME}</b> is on: the cards you can play glow on your turn.</p><p>Already know how to play? Turn the hints off for a harder game. You can change it anytime in the Menu.</p><div class="sheetbtns"><button class="btn" type="button" data-on>Keep hints on</button><button class="btn alt" type="button" data-off>Play harder (no hints)</button></div>`,
+    e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on===undefined&&b.dataset.off===undefined)return;rookieOn=b.dataset.on!==undefined;store(RKKEY,rookieOn?'on':'off');closeSheet();go();});return;}
   openSheet(`<h2>${EDITION==='kappa'?'New to the Kut?':EDITION==='mustangs'?'New to the game, Mustang?':'New to the game?'}</h2><p><b>${RKNAME}</b> makes the cards you can play glow on your turn, until you get the hang of it.</p><p>Turn it off anytime in the Menu. It's off for the Daily Deal.</p><div class="sheetbtns"><button class="btn" type="button" data-on>${RKNAME} on</button><button class="btn alt" type="button" data-off>No thanks</button></div>`,
-    e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on!==undefined){rookieOn=true;try{localStorage.setItem('msRookie','on');}catch(e){}}else if(b.dataset.off===undefined)return;closeSheet();go();});});
+    e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on!==undefined){rookieOn=true;try{localStorage.setItem(RKKEY,'on');}catch(e){}}else if(b.dataset.off===undefined)return;closeSheet();go();});});
 $('howBtn').addEventListener('click',()=>showGuide());
 function showMe(){const r=ROSTER.find(x=>x[2]===myAv);$('meAv').innerHTML=r?avImg(r[2],48):avRaw(DEFAV[0],DEFAV[1],48,'defav');$('meName').textContent=myName()||(r?r[0]:'Default');}
 showMe();
