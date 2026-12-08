@@ -92,6 +92,14 @@ button{font:inherit;color:inherit}
 .hand .lc.picked{transform:translateY(-6px);border-color:var(--mg)}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--cr);color:var(--ch);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:92vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
 .toast.show{opacity:1}
+.lc.mdOn{animation:mdglow .9s ease-in-out 2 alternate;z-index:5}
+@keyframes mdglow{from{box-shadow:0 0 0 0 rgba(255,201,60,0)}to{box-shadow:0 0 0 5px #FFC93C,0 0 22px 6px rgba(255,201,60,.8)}}
+#mdHand{position:fixed;z-index:61;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));animation:mdpress 2.6s ease-in-out both}
+@keyframes mdpress{0%{transform:translateY(40px);opacity:0}25%{transform:none;opacity:1}35%,85%{transform:scale(.85)}100%{transform:scale(.85);opacity:0}}
+#mdBig{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;pointer-events:none}#mdBig .lc{box-shadow:0 24px 50px rgba(0,0,0,.6)}
+#mdTip{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:62;display:flex;align-items:center;gap:10px;background:var(--cr);color:var(--ch);padding:8px 8px 8px 14px;border-radius:12px;font-weight:700;font-size:14px;line-height:1.25;box-shadow:0 6px 20px rgba(0,0,0,.5);width:max-content;max-width:94vw;animation:wfade .2s both}
+#mdTip button{flex:none;border:0;border-radius:9px;background:var(--ch);color:var(--cr);font:800 italic 15px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;padding:9px 12px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.lc.mdOn,#mdHand{animation:none}}
 .toast.low{top:auto;bottom:calc(14px + env(safe-area-inset-bottom))}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(10,10,12,.82);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
@@ -878,7 +886,7 @@ function draw(p,n){const got=[];
 function next(skip){let p=S.cur;for(let i=0;i<=skip;i++)p=(p+S.dir+4)%4;return p;}
 function endTurn(skip=0){if(S.over)return;S.cur=next(skip);startTurn();}
 function startTurn(){clearTimeout(idleT);if(S.over)return;
-  if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over)toast('👆 Card too small? Press and hold it to see it bigger.',4500,true);},600);}
+  if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over&&S.cur===0)magDemo();},700);}
   
   if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),1500);return;}
   if(S.moves<=0){finish(null);return;}
@@ -1285,6 +1293,7 @@ function render(){
   $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>{let h=cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(okIds.has(c.id)?' ok':''));
     if(okIds.has(c.id)){const i=h.indexOf('>')+1;h=h.slice(0,i)+`<span class="rktag">${esc(rkTag(c))}</span>`+h.slice(i);}return h;}).join('');
   rkNudge(rkOn&&!anyCard,okIds.size>0);
+  {const e2=mdEl();if(e2)e2.classList.add('mdOn');}
   fitHand();fitCardText();}
 window.addEventListener('resize',()=>{if(S){fitHand();fitCardText();}});
 
@@ -1309,9 +1318,27 @@ function vsThenPlay(){
   vsT.push(setTimeout(()=>{v.classList.remove('show');newGame();},t+1100));}
 
 let pvT=null,pvOn=false;
-function pvShow(id){const c=S&&S.hands[0].find(x=>x.id===id);if(!c)return;pvOn=true;const o=document.createElement('div');o.id='pv';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);store('yardHeld','1');try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}
+function pvShow(id){const c=S&&S.hands[0].find(x=>x.id===id);if(!c)return;magEnd(true);pvOn=true;const o=document.createElement('div');o.id='pv';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);store('yardHeld','1');try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}}
 function pvHide(){clearTimeout(pvT);const o=$('pv');if(o)o.remove();}
-$('hand').addEventListener('pointerdown',e=>{const b=e.target.closest('.lc');if(!b)return;pvOn=false;clearTimeout(pvT);pvT=setTimeout(()=>pvShow(+b.dataset.id),380);});
+// First turns: show, on a real card in your hand, that pressing and holding makes it bigger. Skip ends it for good; so does holding a card yourself.
+let mdT=[],mdId=null;const mdEl=()=>mdId===null?null:document.querySelector(`#hand [data-id="${mdId}"]`);
+function magEnd(forever){mdT.forEach(clearTimeout);mdT=[];['mdBig','mdTip','mdHand'].forEach(id=>{const e=$(id);if(e)e.remove();});mdId=null;document.querySelectorAll('#hand .lc.mdOn').forEach(e=>e.classList.remove('mdOn'));if(forever)store('yardHeld','1');}
+function magDemo(){magEnd();const cards=[...document.querySelectorAll('#hand .lc')];if(!cards.length)return;
+  const el=cards[Math.min(cards.length-1,Math.floor(cards.length/2))],c=S.hands[0].find(x=>x.id===+el.dataset.id);if(!c)return;
+  const tip=document.createElement('div');tip.id='mdTip';tip.innerHTML='<span>Card too small? <b>Press and hold</b> any card to see it bigger.</span><button type="button">Skip</button>';
+  tip.querySelector('button').addEventListener('click',()=>magEnd(true));document.body.appendChild(tip);
+  mdId=c.id;el.classList.add('mdOn');const r=el.getBoundingClientRect();
+  const h=document.createElement('div');h.id='mdHand';h.textContent='☝️';h.style.left=(r.left+r.width/2-17)+'px';h.style.top=(r.top+r.height*.45)+'px';document.body.appendChild(h);
+  const T=(ms,f)=>mdT.push(setTimeout(()=>{if(!S||S.over){magEnd();return;}f();},ms));
+  const grow=()=>{const e2=mdEl();if(!e2)return;const r2=e2.getBoundingClientRect();if(!r2.width)return;const o=document.createElement('div');o.id='mdBig';o.innerHTML=cardHTML(c,'min(86vw,440px)','tabindex="-1"');document.body.appendChild(o);
+    const b=o.querySelector('.lc'),br=b.getBoundingClientRect(),k=r2.width/br.width,dx=r2.left+r2.width/2-(br.left+br.width/2),dy=r2.top+r2.height/2-(br.top+br.height/2);fitCardText(o);
+    const at=`translate(${dx}px,${dy}px) scale(${k})`;
+    try{b.animate([{transform:at},{offset:.2,transform:'none'},{offset:.8,transform:'none'},{transform:at}],{duration:2600,easing:'cubic-bezier(.3,.8,.3,1)'});
+      o.animate([{background:'rgba(8,10,12,0)'},{offset:.2,background:'rgba(8,10,12,.55)'},{offset:.8,background:'rgba(8,10,12,.55)'},{background:'rgba(8,10,12,0)'}],{duration:2600});}catch(e){}};
+  T(900,grow);T(3500,()=>{const o=$('mdBig');if(o)o.remove();const x=$('mdHand');if(x)x.remove();const e2=mdEl();if(e2)e2.classList.remove('mdOn');mdId=null;});
+  T(4100,()=>magDemo2(tip));}
+function magDemo2(tip){mdT.push(setTimeout(()=>magEnd(),3500));}
+$('hand').addEventListener('pointerdown',e=>{const b=e.target.closest('.lc');if(!b)return;if($('mdBig')||$('mdHand'))magEnd();pvOn=false;clearTimeout(pvT);pvT=setTimeout(()=>pvShow(+b.dataset.id),380);});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$('hand').addEventListener(t,pvHide));
 $('hand').addEventListener('contextmenu',e=>e.preventDefault());
 $('hand').addEventListener('click',e=>{if(pvOn){pvOn=false;e.preventDefault();return;}const b=e.target.closest('.lc');if(b)tapCard(+b.dataset.id);});
