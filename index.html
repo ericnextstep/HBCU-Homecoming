@@ -1140,7 +1140,7 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     sw('.wtitle','GO','MUSTANGS!');sw('.ihc','GO','MUSTANGS!');{const wt=document.querySelector('.wtag');if(wt)wt.lastElementChild.textContent='to cross the finish line.';}
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Darnestown Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2B705');else if(f==='#D85D49')r.setAttribute('fill','#FBF7EE');});
-    document.title='Go Mustangs! The Darnestown Card Game';{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/ms_poster.jpg';wi.alt='Gold horseshoe with Go Mustangs';}const ii=$('iimg');if(ii)ii.src='art/ms_poster.jpg';}
+    document.title='Go Mustangs! The Darnestown Card Game';{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/ms_poster.jpg';wi.alt='Darnestown ES Mustangs seal';}const ii=$('iimg');if(ii)ii.src='art/ms_poster.jpg';}
     {const bar=document.querySelector('.startbar');if(bar){const ln=bar.querySelector('p');if(ln)ln.textContent='You vs. 3 school helpers · 4 categories a game · lowest score wins';const ne=document.createElement('p');ne.className='nonendorse';ne.textContent='Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.1.';bar.appendChild(ne);}}}}catch(e){}
 if(SMALL){const ln=document.querySelector('.startbar p');if(ln)ln.textContent=ln.textContent.replace('6 categories','4 categories');}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../">
 <title>Go Mustangs! The Darnestown Card Game</title>
-<meta name="description" content="A Darnestown Elementary school spirit deck. Test version.">
+<meta name="description" content="A Darnestown Elementary school spirit deck. Prototype, not for sale.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Go Mustangs! The Darnestown Card Game">
-<meta property="og:description" content="A Darnestown Elementary school spirit deck. Test version.">
+<meta property="og:description" content="A Darnestown Elementary school spirit deck. Prototype, not for sale.">
 <meta property="og:image" content="https://ericnextstep.github.io/HBCU-Homecoming/art/og/mustangs.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://ericnextstep.github.io/HBCU-Homecoming/darnestown/">
@@ -547,6 +547,7 @@ body.mustangs .fan .fc{background:#14264A;border-color:#F2B705}
 body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
 @media (prefers-reduced-motion: reduce){.fan .fc.in,.fan .fc.tuck{animation:none}}
 .dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}
+body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -575,20 +576,20 @@ body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
   <div class="welcome">
     <h1 class="wtitle wm"><span>GO</span><span>MUSTANGS!</span></h1>
     <div class="wsub wm">The Darnestown Card Game</div>
-    <div class="wcard" id="wcard"><img src="art/ms_poster.jpg" alt="Gold horseshoe with three stars"></div>
+    <div class="wcard" id="wcard"><img src="art/ms_poster.jpg" alt="Darnestown ES Mustangs seal with Mustang Strong"></div>
     <div class="wtag wm"><span>Play your cards.</span><span>Lead the herd.</span></div>
   </div>
   <div class="startbar">
     <button class="btn play" id="playBtn" type="button">Play</button>
     <div class="srow"><button class="btn alt dailyb" id="dailyBtn" type="button"><span id="dailyLbl">Daily Deal</span></button><button class="me-pick" id="meBtn" type="button"><span id="meAv"></span><span>Your player<b id="meName">Tap to choose</b></span></button></div>
     <div class="srow"><button class="btn alt" id="howBtn" type="button">How to play</button><button class="btn alt" id="dictBtn" type="button">Dictionary</button></div>
-    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Test version 1.4.</p>
+    <p>You vs. 3 classmates · 6 categories a game · lowest score wins</p><p class="nonendorse">Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.5, not for sale.</p>
   </div>
 </div>
 <div class="intro" id="intro" aria-hidden="true">
   <svg class="istripe" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-28 200 400)"><rect class="ib b1" x="-300" y="300" width="1000" height="46" fill="#F4B223"/><rect class="ib b2" x="-300" y="358" width="1000" height="16" fill="#D85D49"/><rect class="ib b3" x="-300" y="386" width="1000" height="10" fill="#F4B223"/></g></svg>
   <div class="ihc wm"><span>GO</span><span>MUSTANGS!</span></div>
-  <img class="iimg" id="iimg" src="art/ms_poster.jpg" alt="Gold horseshoe with three stars">
+  <img class="iimg" id="iimg" src="art/ms_poster.jpg" alt="Darnestown ES Mustangs seal with Mustang Strong">
   <button class="iskip" id="iskip" type="button" aria-label="Skip the intro">Skip</button>
 </div>
 <div class="vs" id="vs" aria-hidden="true"></div>

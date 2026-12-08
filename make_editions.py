@@ -6,7 +6,7 @@ E={'kappa':('kappa',"In the Kut: The Card Game",'Kappa Alpha Psi edition. Play y
    'howard':('howard','Howard University: The Card Game','The Howard edition. Play your cards to run the Yard.','howard'),
    'gamecocks':('gamecocks','Spurs Up: The Gamecocks Card Game','The South Carolina edition. Play your cards to throw Spurs Up.','gamecocks'),
    'rutgers-law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law'),
-   'darnestown':('mustangs','Go Mustangs! The Darnestown Card Game','A Darnestown Elementary school spirit deck. Test version.','mustangs'),
+   'darnestown':('mustangs','Go Mustangs! The Darnestown Card Game','A Darnestown Elementary school spirit deck. Prototype, not for sale.','mustangs'),
    'law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law')}
 src=open('index.html').read()
 a=src.index('<title>');b=src.index('\n',src.index('<meta name="twitter:image"'))
