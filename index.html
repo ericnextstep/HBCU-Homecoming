@@ -862,8 +862,11 @@ function rkTag(c){const m=S.match||{};
   if(c.t==='power')return m.kind&&c.kind===m.kind?'Same power':'Category';
   const col=m.color&&c.color===m.color,cat=m.cat&&c.cat===m.cat;
   return col&&cat?'Color + category':col?'Color':'Category';}
+// A penalty draw says what happened and how many, in the deck's own card names.
+function rkPen(alt){const st=S.stack,n=st.n,c=st.top==='Final Exam'?'+4 '+KN('Final Exam'):KN('Pop Quiz')+' +2';
+  return (st.back?`Sent back to you: you must draw ${n}`:(st.k||0)>=2?`${c} stacked: you must draw ${n}`:`${c} on you: you must draw ${n}`).replace('you must draw',alt?'stack or draw':'you must draw');}
 function rkWhy(){const m=S.match||{},sn=k=>SHORT[k]||k,cn=k=>COL[k]?COL[k].name:'';
-  if(S.stack.n>0)return 'Stack it or draw';
+  if(S.stack.n>0)return rkPen(true);
   if(m.mode==='cat')return `Match the category: ${sn(m.cat)}`;
   if(m.mode==='color')return `Match the color: ${cn(m.color)}`;
   if(m.kind)return `Match ${sn(m.cat)} or another ${KN(m.kind)}`;
@@ -1293,14 +1296,14 @@ function render(){
   const sortKey=c=>(c.t==='special'?9:c.t==='power'?8:ORDER.indexOf(c.color))*1000+c.id;
   const shown=S.phase==='deal'?S.hands[0].slice(0,S.dealt):S.hands[0];
   const rkOn=rookieOn&&!S.daily&&mine&&!S.busy&&S.phase==='play'&&!S.over;
-  const anyCard=rkOn&&(S.free||!S.match)&&!S.drew;
+  const anyCard=rkOn&&(S.free||!S.match)&&!S.drew&&!S.stack.n;
   const okC=c=>{try{return S.drew?(c===S.drew&&canPlay(c)):canPlay(c)}catch(e){return false}};
   const okIds=new Set(rkOn&&!anyCard?S.hands[0].filter(okC).map(c=>c.id):[]);
   const rk=rkOn&&!anyCard;
   $('hand').classList.toggle('rookie',rk);
   document.querySelector('.handwrap').classList.toggle('rk',rkOn);
   const hint=$('rkHint');hint.hidden=!rkOn;
-  if(rkOn)hint.textContent=anyCard?'Any card':okIds.size?rkWhy():S.drew?'No match. Keep it and pass.':'No match. Tap the deck to draw.';
+  if(rkOn)hint.textContent=anyCard?'Any card':okIds.size?rkWhy():S.stack.n>0?`${rkPen()}`:S.drew?'No match. Keep it and pass.':'No match. Tap the deck to draw.';
   $('drawPile').classList.toggle('rkdraw',rkOn&&!anyCard&&!okIds.size&&!S.drew);
   $('hand').innerHTML=[...shown].sort((a,b)=>sortKey(a)-sortKey(b)).map(c=>{let h=cardHTML(c,'var(--hw)',`data-id="${c.id}"`).replace('class="lc',(c===S.drew?'class="lc picked':'class="lc')+(okIds.has(c.id)?' ok':''));
     if(okIds.has(c.id)){const i=h.indexOf('>')+1;h=h.slice(0,i)+`<span class="rktag">${esc(rkTag(c))}</span>`+h.slice(i);}return h;}).join('');

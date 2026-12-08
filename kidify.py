@@ -62,7 +62,7 @@ ROSTER = [('Ace', 'Line leader', 'kid-ace'), ('Sunny', 'Book worm', 'kid-sunny')
           ('Star', 'Class artist', 'kid-star'), ('Scout', 'Science whiz', 'kid-scout'), ('Pixel', 'Math champ', 'kid-pixel')]
 TAGLINE = ('Play your cards.', 'Lead the herd.')
 HOWTO = 'You vs. 3 classmates · 6 categories a game · lowest score wins'
-NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.8, not for sale.'
+NOTE = 'Made for the Darnestown Elementary PTA. Not an MCPS product. MCPS does not endorse this product. Prototype 1.9, not for sale.'
 HERO_ALT = 'Darnestown ES Mustangs seal with Mustang Strong'
 
 def js(v):
