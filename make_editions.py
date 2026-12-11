@@ -4,6 +4,7 @@ import re
 B='https://ericnextstep.github.io/HBCU-Homecoming/'
 E={'kappa':('kappa',"In the Kut: The Card Game",'Kappa Alpha Psi edition. Play your cards to run the Yard.','kappa'),
    'howard':('howard','Howard University: The Card Game','The Howard edition. Play your cards to run the Yard.','howard'),
+   'tuskegee':('tuskegee','Tuskegee University: The Card Game','The Tuskegee edition. Play your cards to run the Yard.','tuskegee'),
    'gamecocks':('gamecocks','Spurs Up: The Gamecocks Card Game','The South Carolina edition. Play your cards to throw Spurs Up.','gamecocks'),
    'rutgers-law':('law',"The People's Electric: The Rutgers Law Card Game",'The Rutgers Law edition. Play your cards to win the case.','law'),
    'darnestown':('mustangs','Go Mustangs! The Darnestown Card Game','A Darnestown Elementary school spirit deck. Prototype, not for sale.','mustangs'),

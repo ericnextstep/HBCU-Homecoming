@@ -105,7 +105,7 @@ def kidify(s):
     # ---- deck data: only the school deck ships
     cats_js = 'const CATS=[\n' + ',\n'.join(f'[{js(c)},{js(items)}]' for c, items in CATS) + '];\n'
     s = block(s, 'const CATS=[', ']];\n', cats_js, 'default CATS')
-    for name in ['KAPPA_CATS', 'HOWARD_CATS', 'GAMECOCK_CATS', 'LAW_CATS', 'MUSTANG_CATS']:
+    for name in ['KAPPA_CATS', 'HOWARD_CATS', 'TUSKEGEE_CATS', 'GAMECOCK_CATS', 'LAW_CATS', 'MUSTANG_CATS']:
         s = block(s, f'const {name}=[', ']];\n', '', name)
     s = re.sub(r"\n(?:KAPPA|HOWARD|GAMECOCK|LAW|MUSTANG)_CATS\.push\(.*?\]\]\);", '', s, flags=re.S)
     s = re.sub(r"if\(EDITION==='\w+'\)CATS\.splice\(0,CATS\.length,\.\.\.\w+\);\n", '', s)
@@ -132,13 +132,13 @@ def kidify(s):
     s = re.sub(r"'yard(?=[A-Z])", "'ms", s)
 
     # ---- the walkthrough: school cards only
-    tern = r"M\?('(?:[^'\\]|\\.)*')(?::(?:K|H|GC|L)\?'(?:[^'\\]|\\.)*')*:'(?:[^'\\]|\\.)*'"
+    tern = r"M\?('(?:[^'\\]|\\.)*')(?::(?:K|H|T|GC|L)\?'(?:[^'\\]|\\.)*')*:'(?:[^'\\]|\\.)*'"
     s = re.sub(tern, r'\1', s)
     for old, new in [("'Mustangs'", "'Mascot'"), ("'Pumpkin Palooza'", "'Field Day'"), ("face:'Library'", "face:'Media Center'"), ("face:'Recess'", "face:'Bus Ride'"),
                      ("'part of the School Day'", "'part of the School Day'")]:
         s = s.replace(old, new)
 
-    s = re.sub(r"\$\{K\|\|H\|\|M\?'Each tile.*?only matches Sigma\.'\}", 'Each tile is its own category, so a Big Events card only matches Big Events.', s, count=1, flags=re.S)
+    s = re.sub(r"\$\{K\|\|H\|\|T\|\|M\?'Each tile.*?only matches Sigma\.'\}", 'Each tile is its own category, so a Big Events card only matches Big Events.', s, count=1, flags=re.S)
     s = s.replace('Know the culture, get more moves.', 'Know your school, get more moves.')
 
     # ---- the start screen setup that used to run in the browser
