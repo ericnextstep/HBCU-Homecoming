@@ -32,6 +32,14 @@ for folder,(deck,t,d,img) in E.items():
         if bad:
             for x in bad[:40]:print('LEFTOVER',x)
             raise SystemExit(f'darnestown: {len(bad)} college/Greek words left')
+    if folder=='tuskegee':
+        for o,n in [('<meta name="apple-mobile-web-app-title" content="Homecoming">','<meta name="apple-mobile-web-app-title" content="Tuskegee">'),
+                    ('<link rel="manifest" href="manifest.webmanifest">','<link rel="manifest" href="tuskegee/manifest.webmanifest">'),
+                    ('<h1 class="wtitle wm"><span>HBCU</span><span>HOMECOMING</span></h1>','<h1 class="wtitle wm"><span>TUSKEGEE</span><span>UNIVERSITY</span></h1>'),
+                    ('<div class="ihc wm"><span>HBCU</span><span>HOMECOMING</span></div>','<div class="ihc wm"><span>TUSKEGEE</span><span>UNIVERSITY</span></div>')]:
+            assert out.count(o)==1,o
+            out=out.replace(o,n)
+        out=out.replace('/* VOICE: homecoming game night','/* VOICE: Tuskegee game night',1).replace('<meta name="theme-color" content="#1F2125">','<meta name="theme-color" content="#3A0A14">',1)
     import os;os.makedirs(folder,exist_ok=True)
     open(folder+'/index.html','w').write(out)
 print('built',list(E))
