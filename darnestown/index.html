@@ -1085,7 +1085,7 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     const sw=(sel,a,b)=>{const el=document.querySelector(sel);if(el){const sp=el.querySelectorAll('span');if(sp[0])sp[0].textContent=a;if(sp[1])sp[1].textContent=b;}};
     sw('.wtitle','TUSKEGEE','UNIVERSITY');sw('.ihc','TUSKEGEE','UNIVERSITY');
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Card Game';
-    const wi=document.querySelector('#wcard img');if(wi){wi.src='art/tk_poster.jpg';wi.alt='Red-tailed fighter plane over a crimson and gold sky';}
+    const wi=document.querySelector('#wcard img');if(wi){wi.src='art/tk_poster.jpg';wi.alt='Aviator in a leather flight cap under a red-tailed plane';}
     const ii=$('iimg');if(ii)ii.src='art/tk_poster.jpg';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#D4A93A');else if(f==='#D85D49')r.setAttribute('fill','#A51C30');});
     document.title='Tuskegee University: The Card Game';}
