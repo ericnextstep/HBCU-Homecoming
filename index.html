@@ -419,7 +419,6 @@ body.slamming #hand,body.slamming .fly{visibility:hidden}
 .ihc span:last-child{font-size:clamp(40px,12.5vw,72px)}
 .ihc span{opacity:0}
 .iimg{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:cover;opacity:0;border:0 solid #F4B223;box-sizing:border-box}
-.ivid{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:2;background:#3A0A14}
 .iskip{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:3;background:rgba(0,0,0,.45);color:var(--cr);border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 18px;font:700 italic 18px 'Barlow Condensed',sans-serif;cursor:pointer;min-height:40px}
 #start.pre .wcard,#start.pre .wtitle,#start.pre .wsub,#start.pre .wtag,#start.pre .startbar{opacity:0}
 @media(max-height:620px){.wcard{height:32vh}.wtitle{font-size:48px}}
@@ -611,7 +610,6 @@ body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
   <svg class="istripe" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g transform="rotate(-28 200 400)"><rect class="ib b1" x="-300" y="300" width="1000" height="46" fill="#F4B223"/><rect class="ib b2" x="-300" y="358" width="1000" height="16" fill="#D85D49"/><rect class="ib b3" x="-300" y="386" width="1000" height="10" fill="#F4B223"/></g></svg>
   <div class="ihc wm"><span>HBCU</span><span>HOMECOMING</span></div>
   <img class="iimg" id="iimg" src="art/hero2.jpg" alt="">
-  <video class="ivid" id="ivid" muted playsinline preload="auto" hidden></video>
   <button class="iskip" id="iskip" type="button">Skip</button>
 </div>
 <div class="vs" id="vs" aria-hidden="true"></div>
@@ -1417,39 +1415,28 @@ function runIntro(){
   const anims=[],timers=[];let done=false;
   const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'forwards',easing:'cubic-bezier(.2,.7,.2,1)'},o));anims.push(a);return a;};
   const T=(ms,f)=>timers.push(setTimeout(()=>{if(!done)f();},ms));
-  const finish=()=>{if(done)return;done=true;setTimeout(afterIntro,0);timers.forEach(clearTimeout);anims.forEach(a=>{try{a.cancel()}catch(e){}});ov.classList.remove('show');st.classList.remove('pre');{const v=$('ivid');if(v){try{v.pause()}catch(e){}v.hidden=true;}}
+  const finish=()=>{if(done)return;done=true;setTimeout(afterIntro,0);timers.forEach(clearTimeout);anims.forEach(a=>{try{a.cancel()}catch(e){}});ov.classList.remove('show');st.classList.remove('pre');
     ['.wcard','.wtitle','.wsub','.wtag','.startbar'].forEach(q=>{const e=st.querySelector(q);if(e)e.style.opacity='';});};
   $('iskip').onclick=finish;
-  const head=()=>{
   // 1. stripes sweep + HBCU HOMECOMING
   ov.querySelectorAll('.ib').forEach((b,i)=>A(b,[{transform:'translateX(-110%)'},{transform:'translateX(0)'}],{duration:900,delay:300+i*140}));
   ov.querySelectorAll('.ihc span').forEach((t,i)=>A(t,[{opacity:0,transform:'translateY(30px) scale(.96)'},{opacity:1,transform:'none'}],{duration:650,delay:1100+i*260}));
   // 2. trumpet player
   T(2900,()=>{A(ov.querySelector('.ihc'),[{opacity:1},{opacity:0}],{duration:450});
     A($('iimg'),[{opacity:0,transform:'scale(1.18)'},{opacity:1,transform:'scale(1.04)'}],{duration:1500,easing:'ease-out'});});
-};
-  const rest=o=>{
   // pull back into the card
-  T(o+4700,()=>{const r=$('wcard').getBoundingClientRect(),im=$('iimg');
+  T(4700,()=>{const r=$('wcard').getBoundingClientRect(),im=$('iimg');
     A(ov.querySelector('.istripe'),[{opacity:1},{opacity:0}],{duration:900});
     {const bc=getComputedStyle(ov).backgroundColor,m=bc.match(/\d+/g)||[32,33,36];A(ov,[{backgroundColor:`rgba(${m[0]},${m[1]},${m[2]},1)`},{backgroundColor:`rgba(${m[0]},${m[1]},${m[2]},0)`}],{duration:1100,delay:400});}
     st.classList.remove('pre');['.wtitle','.wsub','.wtag','.startbar','.wcard'].forEach(q=>st.querySelector(q).style.opacity='0');
     A(im,[{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0px',borderWidth:'0px',transform:'scale(1.04) rotate(0deg)',opacity:1},
           {left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'14px',borderWidth:'3px',transform:'scale(1) rotate(0deg)',opacity:1}],{duration:1300,easing:'cubic-bezier(.65,0,.25,1)'});});
   // 3. welcome text
-  T(o+6050,()=>{$('wcard').style.opacity='1';A($('iimg'),[{opacity:1},{opacity:0}],{duration:200});
+  T(6050,()=>{$('wcard').style.opacity='1';A($('iimg'),[{opacity:1},{opacity:0}],{duration:200});
     [['.wtitle',0],['.wsub',380],['.wtag',760]].forEach(([q,d])=>{const e=st.querySelector(q);A(e,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,delay:d});});});
   // 4. controls
-  T(o+7700,()=>{A(st.querySelector('.startbar'),[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:650});});
-  T(o+8500,finish);};
-  const V=EDITION==='tuskegee'?$('ivid'):null;
-  if(V){let gone=false;const im=$('iimg');ov.querySelector('.ihc').style.display='none';ov.querySelector('.istripe').style.opacity='0';
-    im.style.opacity='1';im.style.transform='scale(1.04)';
-    const go=()=>{if(gone||done)return;gone=true;A(V,[{opacity:1},{opacity:0}],{duration:350});rest(-4300);};
-    const fail=()=>{if(gone||done)return;gone=true;V.hidden=true;ov.querySelector('.ihc').style.display='';ov.querySelector('.istripe').style.opacity='';im.style.opacity='';im.style.transform='';head();rest(0);};
-    V.poster='art/tk_poster.jpg';V.src='art/tk_intro.mp4';V.hidden=false;V.onended=go;V.onerror=fail;T(12500,go);
-    const pr=V.play();if(pr&&pr.catch)pr.catch(fail);
-  }else{head();rest(0);}}
+  T(7700,()=>{A(st.querySelector('.startbar'),[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:650});});
+  T(8500,finish);}
 runIntro();
 $('dailyBtn').addEventListener('click',startDaily);
 {const sb=$('studyBtn');if(STUDY[EDITION||'main']){sb.hidden=false;$('studyName').textContent=STUDYNAME;sb.addEventListener('click',openStudy);}}
