@@ -105,11 +105,12 @@ def kidify(s):
     # ---- deck data: only the school deck ships
     cats_js = 'const CATS=[\n' + ',\n'.join(f'[{js(c)},{js(items)}]' for c, items in CATS) + '];\n'
     s = block(s, 'const CATS=[', ']];\n', cats_js, 'default CATS')
-    for name in ['KAPPA_CATS', 'HOWARD_CATS', 'TUSKEGEE_CATS', 'GAMECOCK_CATS', 'LAW_CATS', 'MUSTANG_CATS']:
+    for name in ['KAPPA_CATS', 'HOWARD_CATS', 'TUSKEGEE_CATS', 'GAMECOCK_CATS', 'LAW_CATS', 'MUSTANG_CATS', 'LINCOLN_CATS']:
         s = block(s, f'const {name}=[', ']];\n', '', name)
     s = re.sub(r"\n(?:KAPPA|HOWARD|GAMECOCK|LAW|MUSTANG)_CATS\.push\(.*?\]\]\);", '', s, flags=re.S)
     s = re.sub(r"if\(EDITION==='\w+'\)CATS\.splice\(0,CATS\.length,\.\.\.\w+\);\n", '', s)
     s = block(s, 'const STUDY={', '};\n', 'const STUDY={};\n', 'STUDY')
+    s = block(s, 'STUDY.lincoln={', '};\n', '', 'STUDY.lincoln')
     s = block(s, 'STUDY.mustangs={', '};\n', 'STUDY.mustangs=' + js({k: [v, ''] for k, v in DEFS.items()}) + ';\n', 'STUDY.mustangs')
     s = block(s, 'const ROSTER=[', "['Ms. Valerie','Front office','valerie'],['Coach Evan','Recess coach','evan'],['Mr. Micah','Science club','micah'],['Ms. Marisol','Field trip guide','marisol']);\n",
               'const ROSTER=' + js([list(r) for r in ROSTER]) + ';\n', 'ROSTER')
@@ -132,16 +133,25 @@ def kidify(s):
     s = re.sub(r"'yard(?=[A-Z])", "'ms", s)
 
     # ---- the walkthrough: school cards only
+    s = re.sub(r"LN\?'(?:[^'\\]|\\.)*':", '', s)
     tern = r"M\?('(?:[^'\\]|\\.)*')(?::(?:K|H|T|GC|L)\?'(?:[^'\\]|\\.)*')*:'(?:[^'\\]|\\.)*'"
     s = re.sub(tern, r'\1', s)
     for old, new in [("'Mustangs'", "'Mascot'"), ("'Pumpkin Palooza'", "'Field Day'"), ("face:'Library'", "face:'Media Center'"), ("face:'Recess'", "face:'Bus Ride'"),
                      ("'part of the School Day'", "'part of the School Day'")]:
         s = s.replace(old, new)
 
-    s = re.sub(r"\$\{K\|\|H\|\|T\|\|M\?'Each tile.*?only matches Sigma\.'\}", 'Each tile is its own category, so a Big Events card only matches Big Events.', s, count=1, flags=re.S)
+    s = re.sub(r"\$\{LN\|\|K\|\|H\|\|T\|\|M\?'Each tile.*?only matches Sigma\.'\}", 'Each tile is its own category, so a Big Events card only matches Big Events.', s, count=1, flags=re.S)
     s = s.replace('Know the culture, get more moves.', 'Know your school, get more moves.')
 
+    # ---- no Lincoln styles or walkthrough cards in the school deck
+    s = re.sub(r"\n(?:@media\(max-height:700px\)\{)?body\.lincoln[^\n]*", '', s)
+    s = s.replace("const LN=EDITION==='lincoln',", 'const ')
     # ---- the start screen setup that used to run in the browser
+    a = s.find("if(EDITION==='lincoln'){document.body.classList.add('lincoln');")
+    b = s.find("bar.appendChild(pt);}}}", a)
+    if a < 0 or b < 0:
+        raise SystemExit('kidify: missing lincoln start block')
+    s = s[:a] + s[b + len("bar.appendChild(pt);}}}"):]
     a = s.find("if(EDITION==='mustangs'){document.body.classList.add('mustangs');")
     if a < 0:
         raise SystemExit('kidify: missing mustangs start block')
