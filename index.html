@@ -589,6 +589,19 @@ body.lincoln .startbar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 body.lincoln .proto{display:block;flex:none;text-align:center;font:700 10px/1 Inter,sans-serif;letter-spacing:.1em;color:#14213D;background:#C4B775;padding:5px 8px calc(5px + env(safe-area-inset-bottom));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.lincoln .startbar .proto{border-radius:999px;padding:4px 10px;margin-top:2px}
 body.lincoln .startbar p.nonendorse{font-size:10px!important;opacity:.85;margin-top:4px;line-height:1.35}
+
+.tup{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 38%,#2C2D32 0,#17181B 60%,#0c0c0e 100%);text-align:center;padding:20px;overflow:hidden}
+.tup .tz{font:800 italic clamp(80px,17svh,130px)/.85 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 8px 0 #000;animation:wzoom .6s cubic-bezier(.2,1.5,.4,1) both}
+.tup .tl{font:800 italic 18px/1 'Barlow Condensed',sans-serif;color:var(--cr);letter-spacing:.08em;animation:wfade .4s .3s both}
+.tup .th{font:800 italic clamp(34px,7svh,52px)/.95 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 5px 0 #000;transform:rotate(-3deg);margin-top:8px;animation:wzoom .5s .6s cubic-bezier(.2,1.5,.4,1) both}
+.tup .ts{font:600 15px/1.3 Inter,sans-serif;color:#E6E0D4;animation:wfade .4s .9s both}
+.tup .tr{display:flex;flex-direction:column;gap:6px;width:min(320px,90vw);margin-top:8px}
+.tup .tp{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;background:#26272B;border:2px solid #3A3B40;border-radius:12px;padding:5px 12px 5px 6px;color:var(--cr);font:800 italic 20px/1 'Barlow Condensed',sans-serif;text-align:left;animation:wfade .35s both}
+.tup .tp b{color:var(--mg)}
+.tup .tp.top{border-color:var(--mg);box-shadow:0 0 18px rgba(244,178,35,.35)}
+.tup .tw{font:800 italic clamp(30px,6svh,44px)/1 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 4px 0 #000;margin-top:8px;animation:wzoom .5s 2.3s cubic-bezier(.2,1.5,.4,1) both}
+.tup .tap{position:absolute;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 14px);color:rgba(255,255,255,.6);font:600 14px Inter,sans-serif;animation:wfade .4s 2.6s both}
+@media(prefers-reduced-motion:reduce){.tup *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -932,7 +945,7 @@ function draw(p,n){const got=[];
   for(let i=0;i<n;i++){
     if(!S.deck.length){
       if(!S.reshuffled&&S.discard.length>1){const top=S.discard.pop();S.deck=shuffle(S.discard);S.discard=[top];S.reshuffled=true;toast('Deck reshuffled. Next time it runs out, the game ends.');}
-      else{finish(null);return got;}}
+      else{timeUp('deck');return got;}}
     const c=S.deck.pop();S.hands[p].push(c);got.push(c);}
   return got;}
 
@@ -942,13 +955,14 @@ function startTurn(){clearTimeout(idleT);if(S.over)return;
   if(S.cur===0&&!S.tipped&&store('yardHeld')!=='1'){S.tipped=true;setTimeout(()=>{if(S&&!S.over&&S.cur===0)magDemo();},700);}
   
   if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),sp(1500));return;}
-  if(S.moves<=0){finish(null);return;}
+  if(S.moves<=0){timeUp('moves');return;}
   S.moves--;S.drew=null;
   // Test link (?demo=clearwin): your first hand is a clear-all card plus two cards of its category, so one play wins.
   if(S.cur===0&&!S.demoDone&&!S.daily&&DEMO==='clearwin'){S.demoDone=true;const cat=S.cats[0],pw=POWER.find(x=>x[0]==='Clear the Yard');
     const bs=build().filter(x=>x.t==='base'&&x.cat===cat).slice(0,2).map((x,i)=>({...x,id:90000+i}));
     S.hands[0]=[{id:90100,t:'power',kind:pw[0],fx:pw[1],cat},...bs];S.match={mode:'normal',color:null,cat,kind:null};S.stack={n:0,top:null};
     setTimeout(()=>toast('Test hand: play the gray card to clear your hand and win.',4500),400);}
+  if(S.cur===0&&!S.demoDone&&!S.daily&&DEMO==='deckout'){S.demoDone=true;S.moves=0;setTimeout(()=>toast('Test: this is the last move. Play a card or draw.',4500),400);}
   render();
   if(S.cur!==0){timer=setTimeout(botTurn,sp(1600));return;}
   render();buzz('turn');
@@ -1156,6 +1170,18 @@ function menu(){
     else if(b.dataset.talk!==undefined){talkOn=!talkOn;try{localStorage.setItem('yardTalk',talkOn?'on':'off');}catch(e){}b.textContent='Trash talk: '+(talkOn?'On':'Off');}
     else closeSheet();});}
 
+// Out of moves or out of cards: freeze the table, show who's lowest, then the score screen.
+function timeUp(why){if(!S||S.over)return;S.over=true;S.busy=false;clearTimeout(timer);clearTimeout(idleT);render();
+  const pts=p=>S.hands[p].reduce((x,c)=>x+PTS[c.t],0);
+  const order=[0,1,2,3].sort((a,b)=>pts(a)-pts(b)||S.turns[a]-S.turns[b]),lead=order[0];
+  const nm=p=>p===0?(myName()||'You'):NAMES[p];
+  const o=document.createElement('div');o.className='tup';o.setAttribute('role','dialog');o.setAttribute('aria-label',why==='deck'?'The deck ran out':'All moves played');
+  o.innerHTML=`<div class="tz">${why==='deck'?'0':'0'}</div><div class="tl">${why==='deck'?'CARDS LEFT IN THE DECK':'MOVES LEFT'}</div>
+<div class="th">${why==='deck'?'THE DECK RAN OUT':'ALL MOVES PLAYED'}</div><div class="ts">Nobody emptied their hand. Lowest score wins.</div>
+<div class="tr">${order.map((p,i)=>`<div class="tp${i===0?' top':''}" style="animation-delay:${(1.1+i*.25).toFixed(2)}s">${avHTML(p,44)}<span>${esc(nm(p))}</span><b>${pts(p)} pts</b></div>`).join('')}</div>
+<div class="tw">${lead===0?(myName()?esc(myName())+' wins!':'You win!'):esc(NAMES[lead])+' wins'}</div><div class="tap">Tap to see the scores</div>`;
+  document.body.appendChild(o);let gone=false;const next=()=>{if(gone)return;gone=true;o.remove();S.over=false;finish(null);};
+  o.onclick=next;setTimeout(next,sp(6500));}
 function finish(w){if(w!==null&&w!==undefined)react(w,'happy');
   if(S.over)return;S.over=true;clearTimeout(timer);render();
   const sum=(p,t)=>S.hands[p].filter(c=>c.t===t).reduce((x,c)=>x+PTS[t],0);
