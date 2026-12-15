@@ -1147,6 +1147,7 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     document.title="The People's Electric: The Rutgers Law Card Game";{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/law_poster.jpg';wi.alt='Scales of justice with a lightning bolt';}const ii=$('iimg');if(ii)ii.src='art/law_poster.jpg';}}
 
   
+  
   if(EDITION==='mustangs'){document.body.classList.add('mustangs');document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2B705');else if(f==='#D85D49')r.setAttribute('fill','#FBF7EE');});}}catch(e){}
 if(SMALL){const ln=document.querySelector('.startbar p');if(ln)ln.textContent=ln.textContent.replace('6 categories','4 categories');}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
@@ -1295,7 +1296,7 @@ function render(){
   fitHand();fitCardText();}
 window.addEventListener('resize',()=>{if(S){fitHand();fitCardText();}});
 
-const DEFAV=EDITION==='lincoln'?['Y','#14213D']:EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
+const DEFAV=EDITION==='newburgh'?['Y','#0B2A6F']:EDITION==='lincoln'?['Y','#14213D']:EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;
 let vsT=[];
 function vsThenPlay(){
