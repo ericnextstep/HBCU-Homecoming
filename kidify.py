@@ -175,6 +175,45 @@ def kidify(s):
     s = sub1(s, old, new, 'dictionary rows')
     s = sub1(s, "<p>Every card and the category it belongs to. Study up before you play. It won't show during a game.</p>",
              "<p>Every card, its category and what it means. Read up before you play.</p>", 'dictionary intro')
+    # ---- plain words for young readers: "take" instead of "draw", no "opponent" or "discard"
+    for old, new in [
+        ('aria-label="Draw a card"', 'aria-label="Take a card"'),
+        ('Next player draws 2 unless they stack.', 'Next player takes 2 cards unless they stack.'),
+        ('Discard every card in your hand from this category.', 'Put down every card in your hand from this category.'),
+        ('Every opponent draws 1.', 'Every other player takes 1 card.'),
+        ('Next player draws 4 unless they stack.', 'Next player takes 4 cards unless they stack.'),
+        ('End your turn without drawing. A draw stack aimed at you goes back to whoever started it.', 'End your turn without taking cards. A +2 or +4 pile aimed at you goes back to whoever started it.'),
+        ('Pick one opponent. They draw 2 and sit out their next turn.', 'Pick one player. They take 2 cards and miss their next turn.'),
+        ('you must draw', 'you must take'),
+        ('stack or draw', 'stack or take'),
+        ('stacked. Draw ${S.stack.n}', 'stacked. Take ${S.stack.n}'),
+        ('Next player draws 2 or stacks', 'Next player takes 2 or stacks'),
+        ('Next player draws 4 or stacks', 'Next player takes 4 or stacks'),
+        ('Everyone else draws 1', 'Everyone else takes 1'),
+        ('Everyone but ${who} draws 1', 'Everyone but ${who} takes 1'),
+        ('`Draw ${S.stack.n} passed on`', '`+${S.stack.n} passed on`'),
+        ("'You draw 2':NAMES[target]+' draws 2'", "'You take 2':NAMES[target]+' takes 2'"),
+        ("Draw 1.`", "Take 1.`"),
+        ('Play a card or draw.', 'Play a card or take one.'),
+        ('You draw 1 automatically', 'You take 1 automatically'),
+        ('play the drawn card if it matches', 'play the new card if it matches'),
+        ('you pick who draws 2', 'you pick who takes 2'),
+        ('same draws', 'same cards'),
+        ('costs you a draw', 'costs you a card'),
+        ('Tap the deck to draw a card.', 'Tap the deck to take a card.'),
+        ("'Draw, stack, win'", "'Take, stack, win'"),
+        ('Tap the deck to draw.', 'Tap the deck to take a card.'),
+        ('<span class="dlabel">DRAW</span>', '<span class="dlabel">TAKE</span>'),
+        ('can go on a draw stack.', 'can go on a +2 or +4 pile.'),
+        ('<p>Who draws 2?</p>', '<p>Who takes 2?</p>'),
+        ('<h2>Called Out</h2>', '<h2>Time Out</h2>'),
+        ("'Called out: '", "'Time out: '"),
+        ('Skip all three opponents.', 'Skip all three other players.'),
+        ("show up as an opponent.", "show up as a player you play against."),
+    ]:
+        if old not in s:
+            raise SystemExit(f'kidify: plain-words anchor missing: {old}')
+        s = s.replace(old, new)
     s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}\nbody::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}\nbody.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}\n</style>', 1)
     return s
 
