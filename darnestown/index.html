@@ -659,6 +659,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 
+const DEMO=(()=>{try{return new URLSearchParams(location.search).get('demo')||'';}catch(e){return '';}})();
 const EDITION=(()=>{try{return (window.FORCE_DECK||new URLSearchParams(location.search).get('deck')||'').toLowerCase();}catch(e){return '';}})();
 // Darnestown Elementary school spirit deck. Places and S.T.R.O.N.G. are placeholders until the school confirms.
 const STUDY={};
@@ -838,7 +839,13 @@ function startTurn(){clearTimeout(idleT);if(S.over)return;
   
   if(S.skipNext.includes(S.cur)){const v=S.cur;S.skipNext=S.skipNext.filter(x=>x!==v);satDown(v);flash(v,'Sat out',true);splash('X',(v===0?'You sit':NAMES[v]+' sits')+' out');render();timer=setTimeout(()=>endTurn(),sp(1500));return;}
   if(S.moves<=0){finish(null);return;}
-  S.moves--;S.drew=null;render();
+  S.moves--;S.drew=null;
+  // Test link (?demo=clearwin): your first hand is a clear-all card plus two cards of its category, so one play wins.
+  if(S.cur===0&&!S.demoDone&&!S.daily&&DEMO==='clearwin'){S.demoDone=true;const cat=S.cats[0],pw=POWER.find(x=>x[0]==='Clean Up');
+    const bs=build().filter(x=>x.t==='base'&&x.cat===cat).slice(0,2).map((x,i)=>({...x,id:90000+i}));
+    S.hands[0]=[{id:90100,t:'power',kind:pw[0],fx:pw[1],cat},...bs];S.match={mode:'normal',color:null,cat,kind:null};S.stack={n:0,top:null};
+    setTimeout(()=>toast('Test hand: play the gray card to clear your hand and win.',4500),400);}
+  render();
   if(S.cur!==0){timer=setTimeout(botTurn,sp(1600));return;}
   render();buzz('turn');
   const nag=()=>{if(S&&S.cur===0&&!S.over&&S.phase==='play'&&!S.drew){bubble(0,"It's your turn!",2200);render();idleT=setTimeout(nag,12000);}};
