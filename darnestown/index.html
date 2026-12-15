@@ -583,6 +583,17 @@ body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
 .tup .tw{font:800 italic clamp(30px,6svh,44px)/1 'Barlow Condensed',sans-serif;color:var(--mg);text-shadow:0 4px 0 #000;margin-top:8px;animation:wzoom .5s 2.3s cubic-bezier(.2,1.5,.4,1) both}
 .tup .tap{position:absolute;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 14px);color:rgba(255,255,255,.6);font:600 14px Inter,sans-serif;animation:wfade .4s 2.6s both}
 @media(prefers-reduced-motion:reduce){.tup *{animation:none!important}}
+.rcats{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:20px}
+.rcats.show{display:flex;animation:rcin .25s ease-out}
+.rcats .rbox{background:var(--ch);border:3px solid var(--mg);border-radius:20px;padding:20px 22px 18px;width:min(92vw,380px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.rcats h2{margin:0 0 4px;font:800 italic 30px/1 'Barlow Condensed',sans-serif;color:var(--mg);text-transform:uppercase}
+.rcats .rsub{margin:0 0 14px;font-size:14px;color:var(--cr);opacity:.85}
+.rcats ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rcats li{background:var(--cr);color:var(--ch);border-radius:12px;padding:9px 12px;font:800 italic 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.rcats .rgo{margin:14px 0 0;font:800 italic 20px/1 'Barlow Condensed',sans-serif;color:var(--mg)}
+.rcats .rtap{margin:6px 0 0;font-size:12px;color:var(--cr);opacity:.7}
+@keyframes rcin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rcats.show{animation:none}}
 .dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}
 body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}
 body.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
@@ -603,7 +614,7 @@ body.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!
     <div class="trow r1"><div></div><div id="seat2"></div><div class="moves"><small>MOVES</small><b id="movesN">50</b></div></div>
     <div class="trow r2"><div id="seat1"></div><div class="center"><svg id="dirArrows" class="dirarr" viewBox="0 0 200 160" aria-hidden="true"><path d="M40 52 Q100 4 160 52" fill="none" stroke="#F4B223" stroke-width="9" stroke-linecap="round"/><path d="M146 30 L164 56 L134 60" fill="none" stroke="#F4B223" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 108 Q100 156 40 108" fill="none" stroke="#F4B223" stroke-width="9" stroke-linecap="round"/><path d="M54 130 L36 104 L66 100" fill="none" stroke="#F4B223" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="chips" id="chips"></div><div class="piles"><div id="pile" class="pilecard" aria-live="polite"></div><button class="drawpile" id="drawPile" type="button" aria-label="Take a card"></button></div></div><div id="seat3"></div></div>
     <div class="trow r3"><div></div><div id="seat0"></div><div id="actions" class="acts"></div></div>
-    <div class="splash" id="splash"></div>
+    <div class="splash" id="splash"></div><div class="rcats" id="rcats" role="dialog" aria-live="polite" aria-label="Categories this round"></div>
     <div class="tip hide" id="tip">Lower score is better!</div>
   </section>
   <section class="handwrap" aria-label="Your hand"><div class="rkhint" id="rkHint" hidden aria-live="polite"></div><div class="hand" id="hand"></div></section>
@@ -782,7 +793,7 @@ home:["Giddy up!","Go Mustangs!","Again!"],wrong:["Oops!","Try again!","Check th
 let talkUntil=0;
 function talk(p,key,delay=1500){if(!talkOn)return;const now=Date.now();if(now<talkUntil)return;talkUntil=now+delay+2600;const l=TALK[key];const line=l[Math.floor(Math.random()*l.length)];setTimeout(()=>{if(S&&!S.over){bubble(p,line,2500);render();}},delay);}
 function newGame(){
-  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];closeSheet();
+  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];$('rcats').classList.remove('show');closeSheet();
   starter=(starter+1)%4;
   if(DAILY){RNG=seedRNG(dSeed()+'|deal');starter=Math.floor(RNG()*4);}else RNG=Math.random;
   const cats=pickCats();
@@ -793,10 +804,17 @@ function newGame(){
   render();
   const at=(ms,f)=>introT.push(setTimeout(()=>{if(S&&!S.over)f();},ms));
   for(let i=1;i<=HAND;i++)at(i*140,()=>{S.dealt=i;render();});
-  at(1200,()=>splash('3',''));at(1900,()=>splash('2',''));at(2600,()=>splash('1',''));
+  // Show this round's categories while the cards are dealt, with the countdown inside.
+  const rc=$('rcats'),rcHide=()=>rc.classList.remove('show');
+  rc.innerHTML=`<div class="rbox"><h2>This round's categories</h2><p class="rsub">Match the top card by color, or by one of these.</p><ul>${cats.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="rgo" id="rgo">Starting in 3</p><p class="rtap">They stay at the top of the screen. Tap to close.</p></div>`;
+  rc.onclick=rcHide;
+  at(300,()=>rc.classList.add('show'));
+  at(1500,()=>{const g=$('rgo');if(g)g.textContent='Starting in 2';});at(2400,()=>{const g=$('rgo');if(g)g.textContent='Starting in 1';});
+  at(3300,()=>{rcHide();splash('GO!','');});
+  introT.push(setTimeout(rcHide,3400));
   if(DAILY)at(900,()=>toast('Daily Deal #'+dayNo()+': everyone gets this same deal today.',3600));
-  at(3300,()=>{bubble(starter,starter===0?'You lead. Any card!':'I go first!',1800);$('tip').classList.remove('hide');render();});
-  at(4500,()=>{$('tip').classList.add('hide');const go=()=>{if(!S||S.over)return;S.phase='play';startTurn();};go();});}
+  at(3700,()=>{bubble(starter,starter===0?'You lead. Any card!':'I go first!',1800);$('tip').classList.remove('hide');render();});
+  at(4900,()=>{$('tip').classList.add('hide');const go=()=>{if(!S||S.over)return;S.phase='play';startTurn();};go();});}
 
 function canPlay(c){
   if(S.free||!S.match)return true;
@@ -1020,7 +1038,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('pointerdown',()=>{if(inGame())keepAwake();else if(!S||S.over)letSleep();},true);
 const IDLE_MS=15*60*1000;let lastAct=Date.now();
 function idleCheck(){const gap=Date.now()-lastAct;if(gap<IDLE_MS||!S||S.over||$('start').classList.contains('hide')===false)return false;
-  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];S.over=true;letSleep();
+  clearTimeout(timer);clearTimeout(idleT);introT.forEach(clearTimeout);introT=[];$('rcats').classList.remove('show');S.over=true;letSleep();
   ['pick','end'].forEach(id=>{const el=$(id);if(el)el.classList.remove('show');});document.querySelectorAll('.win').forEach(w=>w.remove());
   $('start').classList.remove('hide');const m=Math.round(gap/60000);
   openSheet(`<h2>Game timed out</h2><p>You were away ${m>=60?'over an hour':m+' minutes'}, so your last game was ended. Tap Play to start a fresh one.</p><div style="margin-top:14px"><button class="btn" type="button" data-cancel>OK</button></div>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});return true;}
