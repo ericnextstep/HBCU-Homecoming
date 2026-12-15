@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" fill="#14264A"/>
+<g transform="translate(-14,10)">
+<!-- mane: wild, windblown -->
+<path fill="#FBF7EE" stroke="#0B1A36" stroke-width="8" stroke-linejoin="round" d="M326 92 C380 70 440 96 476 150 C450 146 430 150 414 160 C460 176 492 216 500 268 C476 252 452 248 432 252 C470 284 486 334 480 384 C462 362 440 352 418 350 C440 390 440 430 428 470 L330 470 C352 360 368 230 326 92 Z"/>
+<path fill="#D99A00" d="M344 112 C384 100 424 118 448 150 C428 152 414 158 400 170 C436 186 460 214 470 250 C450 242 432 242 414 248 C442 280 454 318 452 356 C438 342 420 336 402 338 C418 376 418 420 410 470 L346 470 C364 360 376 236 344 112 Z"/>
+<!-- head -->
+<path fill="#F2B705" stroke="#0B1A36" stroke-width="10" stroke-linejoin="round" d="M300 56 L312 124 C262 146 204 204 150 286 C128 316 112 350 126 372 C140 394 176 398 206 386 C226 378 244 362 268 354 C288 374 298 420 290 470 L396 470 C398 380 384 270 354 158 L370 76 L336 112 Z"/>
+<!-- forelock -->
+<path fill="#FBF7EE" stroke="#0B1A36" stroke-width="7" stroke-linejoin="round" d="M330 108 C300 118 276 140 262 170 C284 158 296 160 306 168 C302 150 316 128 340 118 Z"/>
+<!-- blaze -->
+<path fill="#FBF7EE" d="M246 186 C218 214 186 256 162 300 C180 288 200 268 216 246 C232 224 242 206 246 186 Z"/>
+<!-- eye -->
+<path fill="#0B1A36" d="M240 218 C254 204 276 204 288 214 C276 232 254 236 240 218 Z"/>
+<circle cx="270" cy="216" r="4.5" fill="#FBF7EE"/>
+<path fill="none" stroke="#0B1A36" stroke-width="6" stroke-linecap="round" d="M244 204 C256 194 272 192 286 198"/>
+<!-- nostril + mouth -->
+<path fill="none" stroke="#0B1A36" stroke-width="9" stroke-linecap="round" d="M140 338 C150 332 162 334 166 344"/>
+<path fill="none" stroke="#0B1A36" stroke-width="8" stroke-linecap="round" d="M150 378 C168 380 186 376 200 368"/>
+<!-- cheek -->
+<path fill="none" stroke="#0B1A36" stroke-width="9" stroke-linecap="round" d="M306 290 C304 324 290 344 268 354"/>
+<path fill="#0B1A36" d="M304 84 L314 122 L328 114 Z"/>
+</g>
+</svg>
