@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EK Studios founder launcher</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7E1A1A">
+<meta name="apple-mobile-web-app-title" content="EK Games">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--iv:#EFE6D9;--ox:#7E1A1A;--oc:#B98431;--ch:#151413;
+--bg:light-dark(#EFE6D9,#151413);--ink:light-dark(#151413,#EFE6D9);--card:light-dark(#F7F1E8,#201E1C);--line:light-dark(#DCCFBD,#34302C);--mute:light-dark(#5E5750,#B3A897)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ox);color:var(--iv);padding:calc(env(safe-area-inset-top) + 22px) 18px 20px;position:relative;overflow:hidden}
+header svg{position:absolute;right:-30px;top:-20px;width:190px;opacity:.16}
+h1{font:700 40px/1.02 "Cormorant Garamond",Georgia,serif;margin:0}
+header p{margin:6px 0 0;font-size:14px;color:#E9D7BE}
+main{max-width:620px;margin:0 auto;padding:6px 12px calc(env(safe-area-inset-bottom) + 28px)}
+h2{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:22px 4px 8px;color:var(--ox)}
+:root[data-theme=dark] h2{color:var(--oc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--oc)}}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.n{font-weight:600;font-size:16px;line-height:1.2}
+.s{font-size:13px;color:var(--mute);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--ox);background:light-dark(#EAD9C2,#3A2620);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+:root[data-theme=dark] .tag{color:var(--oc)}
+.b{display:flex;gap:6px}
+.b a,.b button{font:600 14px Jost,sans-serif;min-height:44px;min-width:52px;padding:0 10px;border-radius:10px;border:1.5px solid var(--ox);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;background:transparent;color:var(--ox)}
+:root[data-theme=dark] .b a,:root[data-theme=dark] .b button{color:var(--iv);border-color:var(--oc)}
+.b a{background:var(--ox);color:var(--iv)!important;border-color:var(--ox)!important}
+.b button:focus-visible,.b a:focus-visible,#all:focus-visible{outline:3px solid var(--oc);outline-offset:2px}
+@media(max-width:380px){li{grid-template-columns:1fr}.b>*{flex:1}}
+#all{display:block;width:100%;margin:22px 0 6px;min-height:48px;border-radius:12px;border:0;background:var(--ch);color:var(--iv);font:600 15px Jost,sans-serif;cursor:pointer}
+:root[data-theme=dark] #all{background:var(--oc);color:var(--ch)}
+.foot{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+#t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);background:var(--ch);color:var(--iv);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+#t.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#t{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EFE6D9" stroke-width="3"><rect x="18" y="14" width="46" height="66" rx="6" transform="rotate(-12 41 47)"/><rect x="36" y="18" width="46" height="66" rx="6" transform="rotate(8 59 51)"/></g></svg>
+<h1>EK Studios games</h1>
+<p>Founder launcher. Open, copy or send any game.</p>
+</header>
+<main id="m"><p class="s" style="margin:16px 4px">Loading games…</p></main>
+<div id="t" role="status" aria-live="polite"></div>
+<script>
+{
+const P='https://ericnextstep.github.io/HBCU-Homecoming/';
+const H='https://heat-check-production.up.railway.app/';
+const groups=[
+ ['Card games',[
+  ['HBCU Homecoming','The flagship deck. Run the Yard.',P],
+  ['Howard University','Howard edition',P+'howard/'],
+  ['Tuskegee University','Tuskegee edition',P+'tuskegee/'],
+  ['In the Kut','Kappa Alpha Psi edition',P+'kappa/'],
+  ['Spurs Up','South Carolina Gamecocks edition',P+'gamecocks/'],
+  ["The People's Electric",'Rutgers Law edition',P+'rutgers-law/'],
+  ['Pins & Poker','Bowling game',P+'bowling/']
+ ]],
+ ['Pitch prototypes',[
+  ['Lincoln University','For the LU Alumni Association',P+'lincoln/',1],
+  ['Newburgh, New York','City deck for Ward 3',P+'newburgh/',1],
+  ['Go Mustangs!','Darnestown edition',P+'darnestown/',1]
+ ]],
+ ['Heat Check',[
+  ['Heat Check','Couples game',H+'welcome/']
+ ]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=[];
+document.getElementById('m').innerHTML=groups.map(([g,items])=>'<h2>'+g+'</h2><ul>'+items.map(([n,s,u,proto])=>{const i=all.push([n,u])-1;return '<li><div><div class="n">'+esc(n)+(proto?'<span class="tag">Prototype</span>':'')+'</div><div class="s">'+esc(s)+'</div></div><div class="b"><a href="'+u+'" target="_blank" rel="noopener">Open</a><button data-c="'+i+'">Copy</button><button data-s="'+i+'">Share</button></div></li>'}).join('')+'</ul>').join('')+'<button id="all">Copy every link</button><p class="foot">Prototype decks are pitch mockups, not for sale.</p>';
+const t=document.getElementById('t');let tm;
+const toast=m=>{t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){toast('Copy blocked here. Press and hold Open to copy.')}};
+document.addEventListener('click',async e=>{
+ const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]');
+ if(e.target.id==='all'){copy(all.map(([n,u])=>n+': '+u).join('\n'),'All '+all.length+' links copied');return}
+ if(c){const[n,u]=all[c.dataset.c];copy(u,n+' link copied');return}
+ if(s){const[n,u]=all[s.dataset.s];const text='Play '+n+' from EK Studios';
+  try{if(!navigator.share)throw 0;await navigator.share({title:n,text,url:u})}
+  catch(err){if(err&&err.name==='AbortError')return;copy(text+': '+u,'Message copied. Paste it in a text.')}}
+});
+}
+</script>
+</body>
+</html>
