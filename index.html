@@ -964,7 +964,7 @@ function play(p,c,choice,target){
     if(c.kind==='Sit Down'){skip=1;const v=next(0);say=sk(v);flash(v,'Sat down!',true);satDown(v);talk(v,'skipped');splash('X','Sit down');}
     if(c.kind==='Pop Quiz'){if(!S.stack.n){S.stack.from=p;S.stack.k=0;}S.stack.k=(S.stack.k||0)+1;S.stack.sentBy=p;S.stack.n+=2;S.stack.top='Pop Quiz';say=S.stack.n>2?`+2 stacked. Draw ${S.stack.n}`:'Next player draws 2 or stacks';}
     if(c.kind==='Roll Call'){say=p===0?'Everyone else draws 1':`Everyone but ${who} draws 1`;talk([0,1,2,3].filter(o=>o!==p)[Math.floor(Math.random()*3)],'rollcall');if(p!==0)buzz('draw');for(let o=0;o<4;o++)if(o!==p){draw(o,1);flash(o,'+1',true);flyDraw(o,1);}}
-    if(c.kind==='Clear the Yard'){const out=hand.filter(x=>x.t!=='special'&&x.cat===c.cat);for(const x of out)hand.splice(hand.indexOf(x),1);S.discard.splice(S.discard.length-1,0,...out);splash('×'+(out.length+1),KN('Clear the Yard'));if(out.length)react(p,'happy',400);say=`${out.length+1} card${out.length?'s':''} cleared`;}
+    if(c.kind==='Clear the Yard'){const out=hand.filter(x=>x.t!=='special'&&x.cat===c.cat);S.clearFly={out,rs:out.map(x=>{const el=p===0&&document.querySelector(`#hand [data-id="${x.id}"]`);return el?el.getBoundingClientRect():null;})};for(const x of out)hand.splice(hand.indexOf(x),1);S.discard.splice(S.discard.length-1,0,...out);splash('×'+(out.length+1),KN('Clear the Yard'));if(out.length)react(p,'happy',400);say=`${out.length+1} card${out.length?'s':''} cleared`;}
   } else {
     if(CALLS.includes(c.kind)){S.match=choice.type==='cat'?{mode:'cat',cat:choice.val,color:null,kind:null}:{mode:'color',color:choice.val,cat:null,kind:null};}
     if(c.kind==='Final Exam'){if(!S.stack.n){S.stack.from=p;S.stack.k=0;}S.stack.k=(S.stack.k||0)+1;S.stack.sentBy=p;S.stack.n+=4;S.stack.top='Final Exam';say=S.stack.n>4?`+4 stacked. Draw ${S.stack.n}`:'Next player draws 4 or stacks';}
@@ -975,10 +975,16 @@ function play(p,c,choice,target){
     if(c.kind==='Called Out'){if(target===0)buzz('draw');S.skipNext.push(target);talk(target,'targeted');draw(target,2);flyDraw(target,2,()=>react(target,'frustration'));flash(target,'+2',true);splash('+2','Called out: '+NAMES[target]);say=target===0?'You draw 2':NAMES[target]+' draws 2';}
   }
   if(S.over)return;
+  // Cleared cards fly from the hand to the pile one at a time, so a win by a clear-all card is seen before the win screen.
+  const cf=S.clearFly;S.clearFly=null;let hold=0;
+  if(cf&&cf.out.length){S.busy=true;render();
+    cf.out.forEach((x,i)=>setTimeout(()=>{if(!S||S.over)return;const r=cf.rs[i];fly(r?{getBoundingClientRect:()=>r}:seatEl(p),$('pile'),cardHTML(x,110),620,()=>{if(S.over||hand.length)return;const j=S.discard.indexOf(x);if(j>=0){S.discard.splice(j,1);S.discard.push(x);render();}},'play');},sp(300+i*320)));
+    hold=sp(300+cf.out.length*320+700);
+    if(!hand.length){setTimeout(()=>{if(S.over)return;S.busy=false;finish(p);},hold+sp(800));return;}}
   if(!hand.length)return finish(p);
   if(hand.length===1)talk(p,'last',600);
   const go=()=>{if(S.over)return;if(jumpTo!==null){S.cur=jumpTo;startTurn();return;}if(again){S.free=true;flash(p,'Go again');startTurn();return;}endTurn(skip);};
-  if(c.t!=='base'){S.busy=true;render();setTimeout(()=>{S.busy=false;go();},sp(1300));}else go();}
+  if(c.t!=='base'){S.busy=true;render();setTimeout(()=>{S.busy=false;go();},Math.max(sp(1300),hold));}else go();}
 
 function takeStack(p){const n=S.stack.n;if(p===0)buzz('draw');splash('+'+n,(p===0?'You take ':NAMES[p]+' takes ')+n);talk(p,n>=4?'stacked':'small');S.stack={n:0,top:null};flash(p,'+'+n,true);flyDraw(p,n,()=>{if(S.over)return;draw(p,n);react(p,'surprise');S.turns[p]++;endTurn();});}
 
