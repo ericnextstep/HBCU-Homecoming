@@ -568,6 +568,8 @@ body.mustangs .startbar p.nonendorse{font-size:10px!important;opacity:.8;margin-
 body.mustangs .fan .fc{background:#14264A;border-color:#F2B705}
 body.mustangs .fan .fc::after{background:rgba(242,183,5,.4)}
 @media (prefers-reduced-motion: reduce){.fan .fc.in,.fan .fc.tuck{animation:none}}
+
+.proto{display:none}
 .dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}
 body::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}
 body.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
@@ -592,6 +594,7 @@ body.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!
     <div class="tip hide" id="tip">Lower score is better!</div>
   </section>
   <section class="handwrap" aria-label="Your hand"><div class="rkhint" id="rkHint" hidden aria-live="polite"></div><div class="hand" id="hand"></div></section>
+  <div class="proto">PROTOTYPE · UNOFFICIAL · NOT FOR SALE</div>
 </div>
 
 <div class="screen" id="start">
@@ -1103,6 +1106,8 @@ try{if(EDITION==='kappa'){document.body.classList.add('kappa');
     const ws=document.querySelector('.wsub');if(ws)ws.textContent='The Rutgers Law Card Game';
     document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F4F1EA');else if(f==='#D85D49')r.setAttribute('fill','#CC0033');});
     document.title="The People's Electric: The Rutgers Law Card Game";{const wi=document.querySelector('#wcard img');if(wi){wi.src='art/law_poster.jpg';wi.alt='Scales of justice with a lightning bolt';}const ii=$('iimg');if(ii)ii.src='art/law_poster.jpg';}}
+
+  
   if(EDITION==='mustangs'){document.body.classList.add('mustangs');document.querySelectorAll('.wstripe rect,.istripe rect').forEach(r=>{const f=(r.getAttribute('fill')||'').toUpperCase();if(f==='#F4B223')r.setAttribute('fill','#F2B705');else if(f==='#D85D49')r.setAttribute('fill','#FBF7EE');});}}catch(e){}
 if(SMALL){const ln=document.querySelector('.startbar p');if(ln)ln.textContent=ln.textContent.replace('6 categories','4 categories');}
 const avImg=(file,size,cls)=>`<div class="av ${cls||''}" style="${size?`width:${size}px;height:${size}px`:''}"><img src="av/${file}.jpg" alt=""></div>`;
@@ -1251,7 +1256,7 @@ function render(){
   fitHand();fitCardText();}
 window.addEventListener('resize',()=>{if(S){fitHand();fitCardText();}});
 
-const DEFAV=EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
+const DEFAV=EDITION==='lincoln'?['Y','#14213D']:EDITION==='mustangs'?['M','#14264A']:['Y','#9E1B32'];
 const avRaw=(t,col,size,cls)=>`<div class="av wm ${cls||''}" style="background:${col};width:${size}px;height:${size}px;font-size:${size*(t.length>1?.42:.55)}px">${t}</div>`;
 let vsT=[];
 function vsThenPlay(){
