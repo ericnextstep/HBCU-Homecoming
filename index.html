@@ -713,7 +713,7 @@ const CATS=[
 const POWER=[['Stroll Back','Reverse the direction of play.'],['Sit Down','Skip the next player.'],['Pop Quiz','Next player draws 2 unless they stack.'],['Clear the Yard','Discard every card in your hand from this category.'],['Roll Call','Every opponent draws 1.']];
 const BOOSTS=[['cheat','Cheat Sheet'],['swap','Add/Drop'],['pass','Hall Pass']];
 function dealBoosts(){return {cheat:0,swap:0,pass:0};}
-const SPECIAL=[['Change the Subject','Call a new category.',4,'?'],['Final Exam','Call a new category. Next player draws 4 unless they stack.',2,'+4'],['New Direction','Call a new category and reverse play.',2,'⇄'],['Takeover','Call a new category and skip the next player.',2,'⊘'],['Homecoming','Skip all three opponents. Take another turn.',2,'♛'],['Return to Sender','End your turn without drawing. A draw stack aimed at you goes back to whoever started it.',2,'⤺'],['Called Out','Pick one opponent. They draw 2 and sit out their next turn.',2,'+2']];
+const SPECIAL=[['Change the Subject','Call a new category.',4,'?'],['Final Exam','Call a new category. Next player draws 4 unless they stack.',2,'+4'],['New Direction','Call a new category and reverse play.',2,'⇄'],['Takeover','Call a new category and skip the next player.',2,'⊘'],['Homecoming','Skip all three opponents. Take another turn.',2,'♛'],['Return to Sender','Reverse play. A draw stack aimed at you goes back to whoever started it.',2,'⤺'],['Called Out','Pick one opponent. They draw 2 and sit out their next turn.',2,'+2']];
 const CALLS=['Change the Subject','Final Exam','New Direction','Takeover'];
 const ROSTER=[['Coach Ward','Football coach','coach-ward'],['Bri','Drum major','bri'],['Malik','Quarterback','malik'],['Jada','Cheer captain','jada'],['Ms. Jo','Hall director','ms-jo'],['Nia','Spoken-word host','nia'],['Simone','Campus queen','simone'],['Darius','Radio host','darius'],['Nora','Photographer','nora'],['Evan','Athletic trainer','evan'],['Mina','SGA treasurer','mina'],['Dev','Student DJ','dev'],['Tasha','Student journalist','tasha'],['Denise','Tailgate pitmaster','denise'],['Micah','Engineering student','micah'],['Valerie','Alumni organizer','valerie'],['Marisol','Tour guide','marisol'],['Imani','Hoops captain','imani'],['Mr. Leon','Campus barber','mr-leon'],['Nico','Percussionist','nico'],['Kendra','Costume designer','kendra'],['Professor Ellis','History professor','prof-ellis'],['Zuri','Sneaker customizer','zuri'],['Andre','Debate captain','andre']];
 if((window.FORCE_DECK||new URLSearchParams(location.search).get('deck')||'').toLowerCase()==='mustangs')ROSTER.splice(0,ROSTER.length,
@@ -1032,7 +1032,7 @@ function play(p,c,choice,target){
     if(c.kind==='New Direction'){S.dir*=-1;say='Direction reversed';}
     if(c.kind==='Takeover'){skip=1;const v=next(0);say=sk(v);flash(v,'Sat down!',true);satDown(v);talk(v,'skipped',1500);splash('X','Takeover');}
     if(c.kind==='Homecoming'){again=true;const others=[0,1,2,3].filter(o=>o!==p);satDown(others);others.forEach(o=>flash(o,'Sat down!',true));say=p===0?'Everyone skipped. Go again, any card':`Everyone skipped. ${who} goes again`;splash('♛',KN('Homecoming'));talk(p,'home',1500);}
-    if(c.kind==='Return to Sender'){if(S.stack.n>0){let t=S.stack.from;if(t===p)t=S.stack.sentBy;if(t===undefined||t===p)t=(p-S.dir+4)%4;S.stack.sentBy=p;jumpTo=t;S.stack.back=true;}say=S.stack.n>0?`Draw ${S.stack.n} passed on`:'Turn passed';if(S.stack.n>0)splash('⤺','Sent back');if(S.stack.n>0)talk(p,'deflect');}
+    if(c.kind==='Return to Sender'){if(S.stack.n>0){let t=S.stack.from;if(t===p)t=S.stack.sentBy;if(t===undefined||t===p)t=(p-S.dir+4)%4;S.stack.sentBy=p;jumpTo=t;S.stack.back=true;}S.dir*=-1;say=S.stack.n>0?`Draw ${S.stack.n} passed on. Direction reversed`:'Direction reversed';splash('⤺',S.stack.n>0?'Sent back':'Reversed');if(S.stack.n>0)talk(p,'deflect');}
     if(c.kind==='Called Out'){if(target===0)buzz('draw');S.skipNext.push(target);talk(target,'targeted');draw(target,2);flyDraw(target,2,()=>react(target,'frustration'));flash(target,'+2',true);splash('+2','Called out: '+NAMES[target]);say=target===0?'You draw 2':NAMES[target]+' draws 2';}
   }
   if(S.over)return;
@@ -1194,7 +1194,7 @@ function showRules(){
 <li>Every game deals a mix: 3 of the 5 power card types and 8 of the 16 special cards, so most of the deck is answer cards and the mix changes game to game.</li>
 <li>Gray power cards belong to a category, printed on top. Play one on its category or on the same power. The next player follows its category or plays the same power.</li>
 <li>Black cards are wild. ?, +4, ⇄ and ⊘ let you pick the next category from the ${GAME_CATS} in play. It shows on the card.</li>
-<li>+2 stacks on +2. +4 stacks on either. Return to Sender sends the whole stack back to the player who started it. Nothing to stack? The cards come to you automatically.</li>
+<li>+2 stacks on +2. +4 stacks on either. Return to Sender reverses play and sends the whole stack back to the player who started it. Nothing to stack? The cards come to you automatically.</li>
 <li>Empty your hand to win. If 50 moves run out, or the deck runs out twice, lowest score wins: regular 5, power 20, wild 50.</li></ol>
 <button class="btn" type="button" data-cancel>Got it</button>`,e=>{if(e.target.closest('[data-cancel]'))closeSheet();});}
 function menu(){
