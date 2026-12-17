@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heat Check · Ficha del juego</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2A0A15">
+<meta property="og:title" content="Heat Check · 13 juegos para dos, o más">
+<meta property="og:description" content="Póngale picante a la cita. Coqueteen juntos o a distancia.">
+<link rel="icon" href="../flame.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2A0A15;--bg2:#3D1020;--plum:#34112A;--line:#5C2338;--ink:#FFF4F2;--mute:#D9A2B0;--soft:#F4A9B8;--acc:#FF5A5F;--h1:#FF7A59;--h2:#FF2E4D;--lav:#D7B5EE;--card:#FFF4F2;--cardink:#2A0A15}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.wrap{max-width:900px;margin:0 auto}
+.kick{font:800 11px/1 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:#1d0710}
+.split{display:grid;grid-template-columns:1fr 1fr;height:min(118vw,620px)}
+.split img{width:100%;height:100%;object-fit:cover;display:block}
+.split img:first-child{object-position:62% 30%}
+.split img:last-child{object-position:40% 30%}
+.split::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,10,21,.55) 0%,rgba(42,10,21,0) 22%,rgba(42,10,21,0) 42%,rgba(42,10,21,.86) 70%,var(--bg) 100%)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(180deg,transparent,rgba(255,122,89,.9) 20%,rgba(255,46,77,.9) 40%,transparent 56%);z-index:1}
+.spark{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFD3A6 0%,#FF7A59 40%,rgba(255,46,77,0) 72%);filter:blur(.3px)}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 0}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:8px;font:400 22px/1 "DM Serif Display",serif}
+.brand img{width:20px;height:auto}
+.new{white-space:nowrap;font:800 10px/1 Outfit;letter-spacing:.18em;padding:7px 10px;border-radius:99px;background:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(255,90,95,.25)}
+.herotext{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 18px 20px}
+.herotext h1{margin:6px 0 0;font:400 clamp(44px,13vw,84px)/.92 "DM Serif Display",serif;letter-spacing:-.01em}
+.herotext h1 em{font-style:italic;color:var(--h1)}
+.herotext p{margin:10px 0 0;font-size:clamp(16px,4.4vw,20px);color:var(--soft);max-width:30ch}
+
+/* SPEC STRIP */
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{background:var(--bg2);padding:12px 14px}
+.specs div:first-child{grid-column:1/-1}
+.specs b{display:block;font:800 10px/1 Outfit;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.specs span{font-weight:600;font-size:15px}
+.specs .wide{grid-column:1/-1}
+@media(min-width:640px){.specs{grid-template-columns:repeat(5,1fr)}.specs div:first-child{grid-column:auto}}
+
+section{padding:34px 16px 6px}
+h2{margin:6px 0 14px;font:400 clamp(30px,8.4vw,46px)/1 "DM Serif Display",serif}
+h2 em{color:var(--h1)}
+.lead{color:var(--mute);margin:-4px 0 18px;max-width:52ch}
+
+/* SUITE */
+.suite{display:flex;align-items:center;gap:18px;margin:0 16px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#FF2E4D 0%,#FF7A59 100%);color:#fff;box-shadow:0 18px 40px -18px rgba(255,46,77,.7)}
+.suite .n{flex:0 0 auto;font:400 72px/.85 "DM Serif Display",serif;letter-spacing:.02em;white-space:nowrap;padding-right:16px;border-right:2px solid rgba(255,255,255,.45)}
+.suite .t{flex:1 1 auto}
+.suite .t{font-weight:700;font-size:19px;line-height:1.15}
+.suite .t small{display:block;font-weight:500;font-size:14px;opacity:.92;margin-top:4px}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.feat{grid-template-columns:1fr 1fr}}
+.f{display:flex;gap:14px;align-items:flex-start;padding:15px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.f .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,122,89,.14);color:var(--h1)}
+.f .ic svg{width:22px;height:22px}
+.f h3{margin:1px 0 3px;font-size:17px;font-weight:700}
+.f p{margin:0;color:var(--mute);font-size:15px}
+
+/* HEAT */
+.heat{margin-top:12px;padding:16px;border-radius:18px;background:var(--plum);border:1px solid var(--line)}
+.meter{display:flex;gap:6px;margin:10px 0 8px}
+.meter i{flex:1;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--h0,#F4A9B8),#FF7A59)}
+.meter i:nth-child(2){background:linear-gradient(90deg,#FF7A59,#FF2E4D)}
+.meter i:nth-child(3){background:repeating-linear-gradient(45deg,#4a1a2e 0 6px,#3d1020 6px 12px);border:1px dashed #7a3550}
+.heatlbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.heat p{margin:10px 0 0;font-size:15px;color:var(--ink)}
+
+/* LINEUP */
+.lineup{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.lineup{grid-template-columns:1fr 1fr}}
+.g{position:relative;padding:16px 16px 15px;border-radius:20px;background:var(--card);color:var(--cardink);overflow:hidden}
+.g.star{grid-column:1/-1;background:linear-gradient(140deg,#FFF4F2 0%,#FFE1D8 100%)}
+.g .hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.g .hd svg{width:24px;height:24px;color:var(--h2);flex:0 0 24px}
+.g h3{margin:0;font:400 23px/1.05 "DM Serif Display",serif}
+.g p{margin:0;font-size:15px;color:#5a2a38}
+.tag{margin-left:auto;font:800 9.5px/1 Outfit;letter-spacing:.16em;text-transform:uppercase;padding:6px 8px;border-radius:99px;background:#2A0A15;color:#FFD3C7;white-space:nowrap}
+.tag.v{background:#FF2E4D;color:#fff}.tag.q{background:#D7B5EE;color:#2A0A15}.tag.p{background:#FF7A59;color:#fff}
+.g.star.give{background:linear-gradient(135deg,#2A0A15 0%,#5C2338 100%)!important;color:#FFF4F2;border:1px solid #FF7A59}.g.star.give .tag{background:#FF2E4D;color:#fff}.g.star.give .feature{color:#FFD3C7!important;background:rgba(255,122,89,.18)!important}
+.g.star.hunt{background:linear-gradient(135deg,#D7B5EE 0%,#F4A9B8 100%)!important;color:#2A0A15}.g.star.hunt p{color:#2A0A15}.g.star.hunt .hd svg{background:rgba(42,10,21,.12);color:#2A0A15}.g.star.hunt .tag{background:#FF2E4D;color:#fff}.g.star.hunt .feature{color:#2A0A15!important;background:rgba(255,255,255,.5)!important}
+.g.star .feature{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:#FF2E4D}
+
+/* HOW */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:s}
+@media(min-width:640px){.how{grid-template-columns:repeat(4,1fr)}}
+.st{padding:14px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-bottom:10px}
+.st h3{margin:0 0 4px;font-size:16px}
+.st p{margin:0;font-size:14px;color:var(--mute)}
+
+/* SHOP */
+.shop{display:flex;flex-wrap:wrap;gap:8px}
+.cp{position:relative;padding:10px 14px 10px 16px;border-radius:12px;background:var(--card);color:var(--cardink);font-weight:600;font-size:14px;border:2px dashed #F4A9B8;display:flex;gap:10px;align-items:center}
+.cp b{font:800 12px/1 Outfit;color:#fff;background:#FF2E4D;border-radius:99px;padding:5px 7px}
+
+/* CTA */
+.cta{margin:30px 16px 0;padding:20px;border-radius:24px;background:var(--plum);border:1px solid var(--line);display:flex;gap:18px;align-items:center}
+.cta img{width:108px;height:108px;border-radius:12px;flex:0 0 108px;image-rendering:pixelated}
+.cta h3{margin:0 0 4px;font:400 28px/1 "DM Serif Display",serif}
+.cta p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.btn{display:inline-block;padding:12px 18px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.ultra{margin:16px 16px 0;padding:14px 16px;border-radius:16px;border:1px solid #4a2638;background:#160610;color:var(--mute);font-size:14px}
+.ultra b{color:var(--ink);letter-spacing:.04em}
+footer{padding:26px 16px calc(env(safe-area-inset-bottom) + 30px);text-align:center;color:#a57a87;font-size:12px}
+footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+
+.stk{position:absolute;z-index:3;font:800 12px/1.05 Outfit;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:9px 11px;border-radius:14px;box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
+.s1{left:10px;top:41%;background:#FFF4F2;color:#2A0A15;transform:rotate(-8deg)}
+.s2{right:12px;top:40%;background:#D7B5EE;color:#2A0A15;transform:rotate(7deg)}
+.s3{right:22px;top:20%;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;padding:0;background:#FF2E4D;color:#fff;transform:rotate(-10deg);font-size:11.5px;box-shadow:0 0 0 4px rgba(255,46,77,.3)}
+/* compact infographic overrides */
+.feat{grid-template-columns:1fr 1fr!important;gap:8px}
+@media(min-width:640px){.feat{grid-template-columns:repeat(3,1fr)!important}}
+.f{flex-direction:column;gap:8px;padding:14px 13px;text-align:left}
+.f .ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FF2E4D,#FF7A59);color:#fff}
+.f h3{font-size:16px;line-height:1.15}
+.f p{font-size:13.5px;line-height:1.35}
+.f:nth-child(3n+2) .ic{background:#D7B5EE;color:#2A0A15}
+.f:nth-child(3n) .ic{background:#FFF4F2;color:#FF2E4D}
+.lineup{grid-template-columns:1fr 1fr!important;gap:8px}
+@media(min-width:640px){.lineup{grid-template-columns:repeat(3,1fr)!important}}
+.g{padding:13px 13px 14px;border-radius:18px}
+.g .hd{flex-wrap:wrap;gap:6px 8px;margin-bottom:6px}
+.g .hd svg{width:30px;height:30px;flex-basis:30px;padding:5px;border-radius:9px;background:rgba(255,46,77,.12)}
+.g h3{font-size:20px;flex-basis:100%;order:2}
+.g .tag{order:1;margin-left:auto}
+.g p{font-size:13.5px;line-height:1.35}
+.g:nth-child(4n+2){background:#FFD9CF}
+.g:nth-child(4n+3){background:#EBDDF7}
+.g:nth-child(4n){background:#FFE8EC}
+.g.star{background:linear-gradient(135deg,#FF2E4D 0%,#FF7A59 100%)!important;color:#fff}
+.g.star p{color:#fff;font-size:15px}
+.g.star h3{font-size:26px}
+.g.star .hd svg{background:rgba(255,255,255,.2);color:#fff}
+.g.star .tag{background:#2A0A15;color:#FFD3C7}
+.g.star .feature{color:#FFF4F2;background:rgba(42,10,21,.35);padding:6px 10px;border-radius:99px}
+.shop{gap:10px;justify-content:center}
+.cp:nth-child(odd){transform:rotate(-2.5deg)}.cp:nth-child(even){transform:rotate(2deg)}
+.cp:nth-child(3n){background:#EBDDF7}.cp:nth-child(3n+2){background:#FFD9CF}
+.gauge{position:relative;height:26px;border-radius:99px;margin:12px 0 8px;background:linear-gradient(90deg,#F4A9B8,#FF7A59 45%,#FF2E4D 66%,#4a1a2e 67%)}
+.gauge::after{content:"🔥";position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.cta{flex-wrap:wrap}.cta>div{flex:1 1 170px}.cta h3{white-space:normal}
+@media(max-width:374px){.feat,.lineup{grid-template-columns:1fr!important}.suite{flex-direction:column;align-items:flex-start;gap:10px}.suite .n{border-right:0;padding-right:0}.cta{justify-content:center;text-align:center}}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="topbar">
+    <div class="brand"><img src="../flame.svg" alt="">Heat Check</div>
+    <span class="new">YA DISPONIBLE</span>
+  </div>
+  <div class="split" role="img" aria-label="Dos personas en una cita, cada una sonriendo a su teléfono a la luz de las velas">
+    <img src="../her.jpg" alt="">
+    <img src="../him.jpg" alt="">
+  </div>
+  <div class="seam"></div><span class="stk s1">¡Sin cuenta!</span><span class="stk s2">EN · ES</span><span class="stk s3">2 teléfonos<br>o 1</span><div class="spark"></div>
+  <div class="herotext">
+    <div class="kick">Una colección de juegos para dos, o más</div>
+    <h1 class="serif">Póngale picante <em>a la cita.</em></h1>
+    <p>Coqueteen juntos o a distancia. Solo entre ustedes.</p>
+  </div>
+</header>
+
+<div class="specs">
+  <div><b>Jugadores</b><span>2 por juego · Noche de parejas: hasta 4 parejas</span></div>
+  <div><b>Género</b><span>Juegos coquetos para dos</span></div>
+  <div><b>Se juega en</b><span>Cualquier teléfono, sin tienda de apps</span></div>
+  <div><b>Idiomas</b><span>Español · English</span></div>
+  <div><b>Nivel</b><span>De Tranqui a Gente grande</span></div>
+</div>
+
+<section>
+  <div class="suite"><div class="n">13</div><div class="t">juegos en un toque.<small>Y una Tienda de puntos que paga en favores de verdad.</small></div></div>
+</section>
+
+<section>
+  <div class="kick">Lo principal</div>
+  <h2>Hecho para <em>dos.</em><br>Con espacio para más.</h2>
+  <div class="feat">
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="15" rx="2"/><rect x="13.5" y="4" width="8" height="15" rx="2"/><path d="M10.5 11.5h3"/></svg></div><div><h3>Dos teléfonos o uno</h3><p>En el mismo sillón o a kilómetros. Jueguen en vivo o sigan después.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>¿A quién le toca? Siempre claro.</h3><p>Las dos pantallas muestran a quién le toca. Nada de "¿me toca a mí?"</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3 .5-6 1-8.5z"/></svg></div><div><h3>El calor va subiendo</h3><p>Las cartas se calientan poco a poco, con aviso antes.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></div><div><h3>Su idioma</h3><p>Español o inglés en cada teléfono. Las respuestas llegan traducidas.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.5-7.5-10.5A4.5 4.5 0 0 1 12 7.6a4.5 4.5 0 0 1 7.5 2.9C19.5 16.5 12 21 12 21z"/></svg></div><div><h3>Decir "no" siempre se vale</h3><p>Pase, guárdelo para después o un no rotundo, que siempre es gratis.</p></div></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><div><h3>Privado desde el inicio</h3><p>Sin cuenta, sin correo, sin registro. Solo jueguen.</p></div></div>
+  </div>
+  <div class="heat">
+    <div class="kick">El nivel de calor</div>
+    <div class="gauge"></div>
+    <div class="heatlbl"><span>Tranqui</span><span>Gente grande</span><span>&nbsp;</span></div>
+    <p>Empieza dulce y termina sugerente. Bájelo cuando quiera, y nunca va más rápido que quien está menos listo.</p>
+  </div>
+</section>
+
+<section>
+  <div class="kick">Los juegos</div>
+  <h2>Escoja su <em>juego.</em></h2>
+  <p class="lead">Cada modo tiene una meta y un final. Cualquiera de los dos puede cambiar cuando quiera.</p>
+  <div class="lineup">
+    <div class="g star"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><h3>Esta noche</h3><span class="tag p">Noche guiada</span></div><p>Una noche de principio a fin. Quince cartas que van de la primera chispa a fuego lento. En el camino, cada uno sella un deseo secreto, y la última carta revela los dos.</p><span class="feature">★ Empiece aquí</span></div>
+
+    <div class="g star hunt"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path d="M8.5 11h5M11 8.5v5"/></svg><h3>Búsqueda del tesoro</h3><span class="tag">Nuevo</span></div><p>Cada uno escoge en secreto 5 misiones para el otro. Treinta minutos en el reloj. Con foto de prueba, o no pasó.</p><span class="feature">Está dentro de De paseo</span></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><h3>Suyo, mío, nuestro</h3><span class="tag v">Uno contra uno</span></div><p>Tire los dados por fichas. Regale una, robe una o échela al pozo. Si se queda sin fichas, pierde. Quien gana se lleva todo en puntos.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M10 7.8a2 2 0 1 1 2.9 1.8c-.6.3-.9.8-.9 1.4"/><path d="M12 13.2h.01"/></svg><h3>Verdad o reto</h3><span class="tag">Clásico</span></div><p>Conteste o hágalo. Si escoge verdad dos veces seguidas, lo siguiente es reto.</p></div>
+
+    <div class="g star give"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg><h3>Dé un poquito, reciba un poquito</h3><span class="tag">Nuevo</span></div><p>Pregunte lo que de verdad quiere saber y ponga su precio: que le contesten una de vuelta, puntos o un favor, como un abrazo de 30 segundos. La otra persona acepta, pide más o pasa. Las dos respuestas quedan selladas hasta cerrar el trato.</p><span class="feature">Una pregunta por ronda. Las contraofertas solo suben.</span></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="9" width="8" height="8" rx="2"/><rect x="13.5" y="9" width="8" height="8" rx="2"/><rect x="8" y="2.5" width="8" height="5.5" rx="1.8"/><path d="M6.5 13h.01M17.5 11.5h.01M17.5 14.5h.01M12 5.2h.01"/></svg><h3>Dados</h3><span class="tag">Suerte</span></div><p>Tire una acción, un lugar y un cómo. Una tirada extra por turno. Si saca dobles, cuenta doble.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11L10 21.5l8.5-11H12z"/></svg><h3>Duelo</h3><span class="tag v">Uno contra uno</span></div><p>Minijuegos rápidos, el primero en llegar a 3. Quien pierde paga, o va por doble o nada.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.6A8 8 0 1 1 21 11.5z"/></svg><h3>Dígame</h3><span class="tag">Charla</span></div><p>Pregunte lo que sea. Tienen que contestar, y usted tiene una pregunta más.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20V8a2.5 2.5 0 0 1 5 0v12M9.5 20V8a2.5 2.5 0 0 1 5 0v12M16.5 20V8a2.5 2.5 0 0 1 5 0v12M1.5 20h21"/></svg><h3>Escoja una puerta</h3><span class="tag q">Rápido</span></div><p>La otra persona llena tres puertas. Usted escoge una a ciegas. ¿Dormir hasta tarde? ¿Un fin de semana fuera? Sorpresa.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M12 2.5V6"/></svg><h3>Control remoto</h3><span class="tag">Con reloj</span></div><p>Uno da las órdenes. El otro obedece. El reloj corre.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5a2.1 2.1 0 0 1 3 3L7 18l-4 1 1-4z"/><path d="M13.5 5.5l3 3"/></svg><h3>Poesía</h3><span class="tag">Crear</span></div><p>Escríbale unas líneas. Le dan una nota. Atrévase.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>De paseo</h3><span class="tag q">Afuera</span></div><p>Misiones coquetas para la cena, el bar o el súper.</p></div>
+
+    <div class="g"><div class="hd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0"/></svg><h3>Noche de parejas</h3><span class="tag p">Fiesta</span></div><p>De dos a cuatro parejas, cada quien en su teléfono. La última ronda vale doble.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">Cómo se juega</div>
+  <h2>Listo en <em>30 segundos.</em></h2>
+  <div class="how">
+    <div class="st"><h3>Abra el enlace</h3><p>Sin descargas ni registro. Si quiere, agréguelo a la pantalla de inicio.</p></div>
+    <div class="st"><h3>Comparta el código</h3><p>Mándele a su pareja el código (tipo <span style="white-space:nowrap">ABCD-EFGH</span>) o el enlace, o jueguen en un teléfono.</p></div>
+    <div class="st"><h3>Túrnense</h3><p>Los dos teléfonos muestran a quién le toca. Contesten, reten, tiren, califiquen.</p></div>
+    <div class="st"><h3>Cobre</h3><p>Cada juego da puntos. Gástelos en la Tienda.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kick">La Tienda de puntos</div>
+  <h2>Gane puntos. <em>Cóbrelos.</em></h2>
+  <p class="lead">Cupones que de verdad se usan.</p>
+  <div class="shop">
+    <span class="cp"><b>3</b>Usted escoge la película</span>
+    <span class="cp"><b>3</b>El control remoto es suyo toda la noche</span>
+    <span class="cp"><b>4</b>Se salva de un oficio de la casa</span>
+    <span class="cp"><b>5</b>Duerma hasta tarde. Yo me encargo de la mañana.</span>
+    <span class="cp"><b>6</b>Desayuno en la cama</span>
+    <span class="cp"><b>15</b>Cita, yo escojo, usted invita</span>
+  </div>
+</section>
+
+<div class="cta">
+  <img src="../qr.png" alt="Código QR para jugar Heat Check">
+  <div><h3>Juegue esta noche.</h3><p>Escanee o toque. Gratis, sin instalar nada.</p><a class="btn" href="https://heat-check-production.up.railway.app/welcome/">Abrir Heat Check</a></div>
+</div>
+
+<div class="ultra"><b>HEAT CHECK ULTRA</b> · Una edición aparte, solo para mayores de 18.</div>
+
+<footer><span class="ek">Un juego de EK Studios</span>Heat Check · Ficha v5 (ES) · Diciembre 2026</footer>
+</div>
+</body>
+</html>
