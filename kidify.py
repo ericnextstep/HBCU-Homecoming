@@ -175,6 +175,11 @@ def kidify(s):
     s = sub1(s, old, new, 'dictionary rows')
     s = sub1(s, "<p>Every card and the category it belongs to. Study up before you play. It won't show during a game.</p>",
              "<p>Every card, its category and what it means. Read up before you play.</p>", 'dictionary intro')
+    # ---- Blanche, Dec 17: all Mustang Strong cards share one color (blue)
+    s = sub1(s, 'const color=ORDER[i++%4];', "const color=cat==='Mustang Strong'?(i++,'B'):ORDER[i++%4];", 'STRONG color')
+    # ---- Blanche, Dec 17: How to play stands out on the start screen; the tutorial opens by itself on the first visit
+    s = sub1(s, 'function afterIntro(){dailyLbl();', "function afterIntro(){dailyLbl();if(!tourDone()&&location.hash!=='#daily')setTimeout(()=>{if(!tourDone()&&!$('start').classList.contains('hide'))showGuide();},500);", 'auto tutorial')
+    s = sub1(s, '<button class="btn alt" id="howBtn" type="button">How to play</button>', '<button class="btn alt" id="howBtn" type="button">How to play <span class="hs">Start here</span></button>', 'how button')
     # ---- plain words for young readers: "take" instead of "draw", no "opponent" or "discard"
     for old, new in [
         ('aria-label="Draw a card"', 'aria-label="Take a card"'),
@@ -182,7 +187,9 @@ def kidify(s):
         ('Discard every card in your hand from this category.', 'Put down every card in your hand from this category.'),
         ('Every opponent draws 1.', 'Every other player takes 1 card.'),
         ('Next player draws 4 unless they stack.', 'Next player takes 4 cards unless they stack.'),
-        ('End your turn without drawing. A draw stack aimed at you goes back to whoever started it.', 'End your turn without taking cards. A +2 or +4 pile aimed at you goes back to whoever started it.'),
+        ('Reverse play. A draw stack aimed at you goes back to whoever started it.', 'Turn play around. A +2 or +4 pile aimed at you goes back to whoever started it.'),
+        ('`Draw ${S.stack.n} passed on. Direction reversed`', '`+${S.stack.n} sent back. Play turns around`'),
+        (":'Direction reversed';splash('⤺'", ":'Play turns around';splash('⤺'"),
         ('Pick one opponent. They draw 2 and sit out their next turn.', 'Pick one player. They take 2 cards and miss their next turn.'),
         ('you must draw', 'you must take'),
         ('stack or draw', 'stack or take'),
@@ -214,7 +221,7 @@ def kidify(s):
         if old not in s:
             raise SystemExit(f'kidify: plain-words anchor missing: {old}')
         s = s.replace(old, new)
-    s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}.dd b{display:block;font-weight:700}\nbody::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}\nbody.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}\n</style>', 1)
+    s = s.replace('</style>', '.dd{font:400 15px/1.4 Inter,sans-serif;color:#202124;margin:6px 0}\nbody.mustangs .srow:has(#howBtn){flex-wrap:wrap}body.mustangs #howBtn{flex:1 1 100%;order:-1;min-height:58px;font-size:25px;background:#FBF7EE!important;color:#14264A!important;border:3px solid #F2B705!important;display:flex;align-items:center;justify-content:center;gap:10px}body.mustangs #howBtn .hs{font:800 13px/1 Inter,sans-serif;font-style:normal;background:#F2B705;color:#14264A;border-radius:999px;padding:5px 9px;text-transform:uppercase;letter-spacing:.04em}.dd b{display:block;font-weight:700}\nbody::after{content:"PROTOTYPE · NOT FOR SALE";position:fixed;bottom:calc(env(safe-area-inset-bottom) + 3px);left:50%;transform:translateX(-50%);z-index:99999;pointer-events:none;font:700 9px/1 Inter,sans-serif;letter-spacing:.12em;color:#14264A;background:rgba(242,183,5,.8);padding:2px 7px;border-radius:999px;white-space:nowrap}\nbody.mustangs .handwrap{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}\n</style>', 1)
     return s
 
 BANNED = re.compile(r'hbcu|homecoming|yard|divine|campus|grad|greek|frat|soror|band', re.I)
