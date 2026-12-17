@@ -23,19 +23,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system
 .kick{font:800 11px/1 Outfit,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 
 /* HERO */
-.hero{position:relative;overflow:hidden;background:#1d0710}
-.split{display:grid;grid-template-columns:1fr 1fr;height:min(118vw,620px)}
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.split{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(104vw,560px)}
 .split img{width:100%;height:100%;object-fit:cover;display:block}
 .split img:first-child{object-position:62% 30%}
 .split img:last-child{object-position:40% 30%}
-.split::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,10,21,.55) 0%,rgba(42,10,21,0) 22%,rgba(42,10,21,0) 42%,rgba(42,10,21,.86) 70%,var(--bg) 100%)}
-.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(180deg,transparent,rgba(255,122,89,.9) 20%,rgba(255,46,77,.9) 40%,transparent 56%);z-index:1}
-.spark{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFD3A6 0%,#FF7A59 40%,rgba(255,46,77,0) 72%);filter:blur(.3px)}
+.split::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,10,21,.55) 0%,rgba(42,10,21,0) 22%,rgba(42,10,21,0) 55%,rgba(42,10,21,.8) 85%,var(--bg) 100%)}
+.seam{position:absolute;left:50%;top:0;height:min(104vw,560px);width:2px;transform:translateX(-1px);background:linear-gradient(180deg,transparent,rgba(255,122,89,.9) 20%,rgba(255,46,77,.9) 40%,transparent 56%);z-index:1}
+.spark{position:absolute;left:50%;top:min(40vw,215px);transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFD3A6 0%,#FF7A59 40%,rgba(255,46,77,0) 72%);filter:blur(.3px)}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 0}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:8px;font:400 22px/1 "DM Serif Display",serif}
 .brand img{width:20px;height:auto}
 .new{white-space:nowrap;font:800 10px/1 Outfit;letter-spacing:.18em;padding:7px 10px;border-radius:99px;background:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(255,90,95,.25)}
-.herotext{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 18px 20px}
+.herotext{position:relative;z-index:3;margin-top:-56px;padding:0 18px 22px}
 .herotext h1{margin:6px 0 0;font:400 clamp(44px,13vw,84px)/.92 "DM Serif Display",serif;letter-spacing:-.01em}
 .herotext h1 em{font-style:italic;color:var(--h1)}
 .herotext p{margin:10px 0 0;font-size:clamp(16px,4.4vw,20px);color:var(--soft);max-width:30ch}
@@ -119,9 +119,9 @@ footer{padding:26px 16px calc(env(safe-area-inset-bottom) + 30px);text-align:cen
 footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 
 .stk{position:absolute;z-index:3;font:800 12px/1.05 Outfit;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:9px 11px;border-radius:14px;box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
-.s1{left:10px;top:41%;background:#FFF4F2;color:#2A0A15;transform:rotate(-8deg)}
-.s2{right:12px;top:40%;background:#D7B5EE;color:#2A0A15;transform:rotate(7deg)}
-.s3{right:22px;top:20%;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;padding:0;background:#FF2E4D;color:#fff;transform:rotate(-10deg);font-size:11.5px;box-shadow:0 0 0 4px rgba(255,46,77,.3)}
+.s1{left:10px;top:min(64vw,330px);background:#FFF4F2;color:#2A0A15;transform:rotate(-8deg)}
+.s2{right:12px;top:min(54vw,290px);background:#D7B5EE;color:#2A0A15;transform:rotate(7deg)}
+.s3{right:18px;top:min(22vw,120px);width:74px;height:74px;border-radius:50%;display:grid;place-items:center;padding:0;background:#FF2E4D;color:#fff;transform:rotate(-10deg);font-size:11.5px;box-shadow:0 0 0 4px rgba(255,46,77,.3)}
 /* compact infographic overrides */
 .feat{grid-template-columns:1fr 1fr!important;gap:8px}
 @media(min-width:640px){.feat{grid-template-columns:repeat(3,1fr)!important}}
@@ -274,7 +274,7 @@ footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing
 
 <div class="ultra"><b>HEAT CHECK ULTRA</b> · A separate 18+ edition for grown folks only.</div>
 
-<footer><span class="ek">An EK Studios game</span>Heat Check · Fact sheet v5 · December 2026</footer>
+<footer><span class="ek">An EK Studios game</span>Heat Check · Fact sheet v6 · December 2026</footer>
 </div>
 </body>
 </html>
