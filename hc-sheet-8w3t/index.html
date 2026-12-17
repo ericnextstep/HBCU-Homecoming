@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2A0A15">
-<meta property="og:title" content="Heat Check · 11 games for two">
+<meta property="og:title" content="Heat Check · 11 games for two, or more">
 <meta property="og:description" content="Spice up date night. Flirt together or apart.">
 <link rel="icon" href="flame.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +32,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system
 .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(180deg,transparent,rgba(255,122,89,.9) 20%,rgba(255,46,77,.9) 40%,transparent 56%);z-index:1}
 .spark{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:2;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#FFD3A6 0%,#FF7A59 40%,rgba(255,46,77,0) 72%);filter:blur(.3px)}
 .topbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 16px 0}
-.brand{display:flex;align-items:center;gap:8px;font:400 22px/1 "DM Serif Display",serif}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:8px;font:400 22px/1 "DM Serif Display",serif}
 .brand img{width:20px;height:auto}
-.new{font:800 10px/1 Outfit;letter-spacing:.18em;padding:7px 10px;border-radius:99px;background:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(255,90,95,.25)}
+.new{white-space:nowrap;font:800 10px/1 Outfit;letter-spacing:.18em;padding:7px 10px;border-radius:99px;background:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(255,90,95,.25)}
 .herotext{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 18px 20px}
 .herotext h1{margin:6px 0 0;font:400 clamp(44px,13vw,84px)/.92 "DM Serif Display",serif;letter-spacing:-.01em}
 .herotext h1 em{font-style:italic;color:var(--h1)}
@@ -43,10 +43,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system
 /* SPEC STRIP */
 .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .specs div{background:var(--bg2);padding:12px 14px}
+.specs div:first-child{grid-column:1/-1}
 .specs b{display:block;font:800 10px/1 Outfit;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
 .specs span{font-weight:600;font-size:15px}
 .specs .wide{grid-column:1/-1}
-@media(min-width:640px){.specs{grid-template-columns:repeat(5,1fr)}.specs .wide{grid-column:auto}}
+@media(min-width:640px){.specs{grid-template-columns:repeat(5,1fr)}.specs div:first-child{grid-column:auto}}
 
 section{padding:34px 16px 6px}
 h2{margin:6px 0 14px;font:400 clamp(30px,8.4vw,46px)/1 "DM Serif Display",serif}
@@ -54,8 +55,9 @@ h2 em{color:var(--h1)}
 .lead{color:var(--mute);margin:-4px 0 18px;max-width:52ch}
 
 /* SUITE */
-.suite{display:flex;align-items:center;gap:16px;margin:0 16px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#FF2E4D 0%,#FF7A59 100%);color:#fff;box-shadow:0 18px 40px -18px rgba(255,46,77,.7)}
-.suite .n{font:400 76px/.8 "DM Serif Display",serif}
+.suite{display:flex;align-items:center;gap:18px;margin:0 16px;padding:18px;border-radius:22px;background:linear-gradient(135deg,#FF2E4D 0%,#FF7A59 100%);color:#fff;box-shadow:0 18px 40px -18px rgba(255,46,77,.7)}
+.suite .n{flex:0 0 auto;font:400 72px/.85 "DM Serif Display",serif;letter-spacing:.02em;white-space:nowrap;padding-right:16px;border-right:2px solid rgba(255,255,255,.45)}
+.suite .t{flex:1 1 auto}
 .suite .t{font-weight:700;font-size:19px;line-height:1.15}
 .suite .t small{display:block;font-weight:500;font-size:14px;opacity:.92;margin-top:4px}
 
@@ -115,7 +117,7 @@ footer{padding:26px 16px calc(env(safe-area-inset-bottom) + 30px);text-align:cen
 footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
 
 .stk{position:absolute;z-index:3;font:800 12px/1.05 Outfit;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:9px 11px;border-radius:14px;box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
-.s1{left:12px;top:46%;background:#FFF4F2;color:#2A0A15;transform:rotate(-8deg)}
+.s1{left:10px;top:41%;background:#FFF4F2;color:#2A0A15;transform:rotate(-8deg)}
 .s2{right:12px;top:40%;background:#D7B5EE;color:#2A0A15;transform:rotate(7deg)}
 .s3{right:22px;top:20%;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;padding:0;background:#FF2E4D;color:#fff;transform:rotate(-10deg);font-size:11.5px;box-shadow:0 0 0 4px rgba(255,46,77,.3)}
 /* compact infographic overrides */
@@ -149,6 +151,8 @@ footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing
 .cp:nth-child(3n){background:#EBDDF7}.cp:nth-child(3n+2){background:#FFD9CF}
 .gauge{position:relative;height:26px;border-radius:99px;margin:12px 0 8px;background:linear-gradient(90deg,#F4A9B8,#FF7A59 45%,#FF2E4D 66%,#4a1a2e 67%)}
 .gauge::after{content:"🔥";position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.cta{flex-wrap:wrap}.cta>div{flex:1 1 170px}.cta h3{white-space:nowrap}
+@media(max-width:374px){.feat,.lineup{grid-template-columns:1fr!important}.suite{flex-direction:column;align-items:flex-start;gap:10px}.suite .n{border-right:0;padding-right:0}.cta{justify-content:center;text-align:center}}
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.btn{display:none}}
 </style>
 </head>
@@ -160,24 +164,24 @@ footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing
     <div class="brand"><img src="flame.svg" alt="">Heat Check</div>
     <span class="new">NOW PLAYING</span>
   </div>
-  <div class="split" role="img" aria-label="A Black couple on a date night, each smiling at their own phone by candlelight">
+  <div class="split" role="img" aria-label="Two partners on a date night, each smiling at their own phone by candlelight">
     <img src="her.jpg" alt="">
     <img src="him.jpg" alt="">
   </div>
   <div class="seam"></div><span class="stk s1">No login!</span><span class="stk s2">EN · ES</span><span class="stk s3">2 phones<br>or 1</span><div class="spark"></div>
   <div class="herotext">
-    <div class="kick">A suite of games for two</div>
+    <div class="kick">A suite of games for two, or more</div>
     <h1 class="serif">Spice up <em>date night.</em></h1>
     <p>Flirt together or apart. Only you two will know.</p>
   </div>
 </header>
 
 <div class="specs">
-  <div><b>Players</b><span>2 · up to 4 couples</span></div>
-  <div><b>Genre</b><span>Flirty party games</span></div>
+  <div><b>Players</b><span>2 per game · Couples Night: up to 4 couples</span></div>
+  <div><b>Genre</b><span>Flirty games for partners</span></div>
   <div><b>Plays on</b><span>Any phone, no app store</span></div>
   <div><b>Languages</b><span>English · Español</span></div>
-  <div class="wide"><b>Heat</b><span>Friendly to Grown Folks</span></div>
+  <div><b>Heat</b><span>Friendly to Grown Folks</span></div>
 </div>
 
 <section>
@@ -186,7 +190,7 @@ footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing
 
 <section>
   <div class="kick">Key features</div>
-  <h2>Built for <em>two.</em></h2>
+  <h2>Built for <em>two.</em><br>Room for more.</h2>
   <div class="feat">
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="15" rx="2"/><rect x="13.5" y="4" width="8" height="15" rx="2"/><path d="M10.5 11.5h3"/></svg></div><div><h3>Two phones or one</h3><p>Same couch or miles apart. Play live or pick it up later.</p></div></div>
     <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Whose turn? Always clear.</h3><p>Both screens show who's up. No "wait, is it me?"</p></div></div>
@@ -264,7 +268,7 @@ footer .ek{display:block;margin-bottom:6px;font:600 11px/1 Outfit;letter-spacing
 
 <div class="ultra"><b>HEAT CHECK ULTRA</b> · A separate 18+ edition for grown folks only.</div>
 
-<footer><span class="ek">An EK Studios game</span>Heat Check · Fact sheet v1 · December 2026</footer>
+<footer><span class="ek">An EK Studios game</span>Heat Check · Fact sheet v2 · December 2026</footer>
 </div>
 </body>
 </html>
